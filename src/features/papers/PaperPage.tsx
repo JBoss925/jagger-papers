@@ -50,6 +50,7 @@ function PaperPage() {
       <EditorialHeader
         mode="papers"
         projectSlug={paper.slug}
+        hasDocs={paper.hasDocs !== false}
         query={searchQuery}
         onQueryChange={setSearchQuery}
         onSearchSubmit={(query) => {
@@ -76,7 +77,9 @@ function PaperPage() {
             <div className="paper-byline">
               <span>{paper.authors.join(", ")}</span>
               <span>{paper.date}</span>
-              <a href={docsUrl(`/${paper.slug}`)}>Project documentation</a>
+              {paper.hasDocs !== false ? (
+                <a href={docsUrl(`/${paper.slug}`)}>Project documentation</a>
+              ) : null}
               <a href={paper.repoUrl} target="_blank" rel="noreferrer">
                 Source repository
               </a>

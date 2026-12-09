@@ -3,12 +3,14 @@ import { getPaperBySlug, papers } from "./papers";
 import { docHref } from "./editorial";
 
 describe("jagger-papers catalog", () => {
-  it("builds all 8 project essays with sections", () => {
-    expect(papers.length).toBe(8);
+  it("builds all 10 project essays with sections", () => {
+    expect(papers.length).toBe(10);
     for (const paper of papers) {
       expect(getPaperBySlug(paper.slug)).toBe(paper);
       expect(paper.sections.length).toBeGreaterThan(0);
     }
+    expect(getPaperBySlug("boss-rush")?.hasDocs).toBe(false);
+    expect(getPaperBySlug("pipsnet")?.hasDocs).toBe(false);
   });
 
   it("links every documentation reference to docs.jaggerbrulato.com", () => {
