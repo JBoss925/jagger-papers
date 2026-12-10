@@ -3,11 +3,15 @@ import { getPaperBySlug, papers } from "./papers";
 import { docHref } from "./editorial";
 
 describe("jagger-papers catalog", () => {
-  it("builds all 10 project essays with sections", () => {
+  it("builds all 10 project papers with rich sections and Roman eyebrows", () => {
     expect(papers.length).toBe(10);
     for (const paper of papers) {
       expect(getPaperBySlug(paper.slug)).toBe(paper);
-      expect(paper.sections.length).toBeGreaterThan(0);
+      expect(paper.sections.length).toBeGreaterThanOrEqual(5);
+      for (const section of paper.sections) {
+        expect(section.eyebrow).toBeTruthy();
+        expect(section.blocks.length).toBeGreaterThan(0);
+      }
     }
     expect(getPaperBySlug("boss-rush")?.hasDocs).toBe(false);
     expect(getPaperBySlug("pipsnet")?.hasDocs).toBe(false);
@@ -24,30 +28,44 @@ describe("jagger-papers catalog", () => {
       for (const section of paper.sections) {
         for (const block of section.blocks) {
           if (block.kind === "doc-link") {
-            expect(block.href.startsWith("https://docs.jaggerbrulato.com/")).toBe(
-              true,
-            );
+            expect(
+              block.href.startsWith("https://docs.jaggerbrulato.com/"),
+            ).toBe(true);
           }
         }
       }
     }
   });
 
-  it("keeps detailed grammars and catalogs out of the narrative", () => {
+  it("gives every paper substantive technical blocks instead of doc-link stubs", () => {
+    const technicalKinds = new Set([
+      "equation",
+      "example",
+      "diagram",
+      "graph",
+      "image",
+      "audio-samples",
+    ]);
+
     for (const paper of papers) {
-      expect(
-        paper.sections
-          .flatMap((s) => s.blocks)
-          .some((b) => b.kind === "bullets"),
-      ).toBe(false);
-      expect(
-        paper.sections
-          .flatMap((s) => s.blocks)
-          .some((b) => b.kind === "equation" && /grammar/i.test(b.label)),
-      ).toBe(false);
-      expect(
-        paper.sections.flatMap((s) => s.blocks).some((b) => b.kind === "flow"),
-      ).toBe(true);
+      const allBlocks = paper.sections.flatMap((s) => s.blocks);
+      expect(allBlocks.some((b) => b.kind === "flow")).toBe(true);
+
+      const technicalCount = allBlocks.filter((b) =>
+        technicalKinds.has(b.kind),
+      ).length;
+      expect(technicalCount).toBeGreaterThanOrEqual(4);
+
+      const paragraphCount = allBlocks.filter(
+        (b) => b.kind === "paragraph",
+      ).length;
+      expect(paragraphCount).toBeGreaterThanOrEqual(10);
+
+      // Projects with docs should retain tasteful companion links without spamming every section.
+      if (paper.hasDocs !== false) {
+        const docLinks = allBlocks.filter((b) => b.kind === "doc-link");
+        expect(docLinks.length).toBeGreaterThanOrEqual(2);
+      }
     }
   });
 });

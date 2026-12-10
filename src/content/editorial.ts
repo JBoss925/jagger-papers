@@ -25,6 +25,22 @@ export const editorialPlans = {
   rengine: rengineNarrative,
   "tsxlight-renderer": tsxlightNarrative,
 };
+
+const ROMAN = [
+  "I",
+  "II",
+  "III",
+  "IV",
+  "V",
+  "VI",
+  "VII",
+  "VIII",
+  "IX",
+  "X",
+  "XI",
+  "XII",
+];
+
 const projectCaptions: Record<string, string> = {
   ojaml:
     "Source is parsed, checked, and emitted as WebAssembly before local execution.",
@@ -68,16 +84,34 @@ function essayVisual(block: PaperSectionBlock): PaperSectionBlock {
 export function makeEssay(source: PaperDocument): PaperDocument {
   const plan = editorialPlans[source.slug as keyof typeof editorialPlans];
   const used = new Set<string>();
-  const sections = plan.sections.map((part) => {
+
+  const sections = plan.sections.map((part, index) => {
     const original = source.sections.find((s) => s.id === part.sourceId)!;
     const supporting = (part.relatedSourceIds ?? []).map((id) =>
       source.sections.find((section) => section.id === id)!,
     );
     const chapterSources = [original, ...supporting];
+    chapterSources.forEach((section) => used.add(section.id));
+
+    const eyebrow = ROMAN[index] ?? String(index + 1);
+
+    // Rich self-contained chapters control their own block pacing and companion doc links.
+    if (part.blocks) {
+      const blocks: PaperSectionBlock[] = part.blocks.map(essayVisual);
+      for (const link of part.docLinks ?? []) {
+        blocks.push({
+          kind: "doc-link",
+          label: link.label,
+          href: docHref(source.slug, link.sourceId),
+        });
+      }
+      return { id: original.id, eyebrow, title: part.title, blocks };
+    }
+
+    // Legacy paragraph-only assembly (used by LiveBoard).
     const visuals = chapterSources.flatMap((section) =>
       section.blocks.filter(isNarrativeVisual).map(essayVisual),
     );
-    chapterSources.forEach((section) => used.add(section.id));
     const blocks: PaperSectionBlock[] = part.paragraphs.map((text) => ({
       kind: "paragraph",
       text,
@@ -126,30 +160,36 @@ export function makeEssay(source: PaperDocument): PaperDocument {
         href: docHref(source.slug, section.id),
       }),
     );
-    return { id: original.id, title: part.title, blocks };
+    return { id: original.id, eyebrow, title: part.title, blocks };
   });
-  // Retain every existing visual, including ones outside the planned chapters.
-  const gallery = source.sections
-    .filter((s) => !used.has(s.id))
-    .flatMap((s) => {
-      const visuals = s.blocks.filter(isNarrativeVisual);
-      return visuals.length
-        ? [
-            ...visuals,
-            {
-              kind: "doc-link" as const,
-              label: s.title,
-              href: docHref(source.slug, s.id),
-            },
-          ]
-        : [];
-    });
-  if (gallery.length)
-    sections.push({
-      id: "visual-notes",
-      title: "Additional Diagrams",
-      blocks: gallery,
-    });
+
+  // Retain every existing visual from unused source sections (only if not already covered by rich chapters).
+  const isRichPlan = plan.sections.every((part) => Boolean(part.blocks));
+  if (!isRichPlan) {
+    const gallery = source.sections
+      .filter((s) => !used.has(s.id))
+      .flatMap((s) => {
+        const visuals = s.blocks.filter(isNarrativeVisual);
+        return visuals.length
+          ? [
+              ...visuals,
+              {
+                kind: "doc-link" as const,
+                label: s.title,
+                href: docHref(source.slug, s.id),
+              },
+            ]
+          : [];
+      });
+    if (gallery.length)
+      sections.push({
+        id: "visual-notes",
+        eyebrow: ROMAN[sections.length] ?? String(sections.length + 1),
+        title: "Additional Diagrams",
+        blocks: gallery,
+      });
+  }
+
   return {
     ...source,
     subtitle: plan.subtitle,
@@ -158,21 +198,23 @@ export function makeEssay(source: PaperDocument): PaperDocument {
     sections,
   };
 }
+
 export function docHref(slug: string, id: string) {
-  return docsUrl(`/${slug}/${explanationIds.has(id) ? "explanation" : "reference"}/${id}`);
+  return docsUrl(
+    `/${slug}/${explanationIds.has(id) ? "explanation" : "reference"}/${id}`,
+  );
 }
+
 export const explanationIds = new Set([
   "thesis",
   "motivation",
   "system-object",
   "tradeoffs",
   "design-lessons",
-  "design-lessons",
   "results",
   "fit",
   "inference-proof",
   "compression-economics",
-  "design-lessons",
 ]);
 
 export const projectFlows: Record<string, string[]> = {
@@ -222,7 +264,7 @@ export const projectFlows: Record<string, string[]> = {
   ],
 };
 
-// One concrete technical example per story; exhaustive definitions stay in reference.
+// One concrete technical example per legacy story; exhaustive definitions stay in reference.
 const storyDetails: Record<
   string,
   { attachTo: string; sectionId: string; label: string }

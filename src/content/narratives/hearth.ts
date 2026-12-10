@@ -1,96 +1,226 @@
-import { chapter, type NarrativePlan } from "./types";
+import {
+  audioSamplesBlock,
+  bullets,
+  diagram,
+  eq,
+  flow,
+  graph,
+  p,
+  richChapter,
+  type NarrativePlan,
+} from "./types";
+
 export const hearthNarrative: NarrativePlan = {
   name: "Hearth",
   subtitle:
-    "A Max for Live saturation device with tube curvature, flux memory, and adaptive tone control.",
+    "How a low-latency Max for Live saturation device combines anti-aliased tube curvature, quasi-hysteretic flux memory, transient bloom, and an adaptive Warmth Servo to add density without harshness.",
   abstract:
-    "Hearth is a Max for Live saturation device designed to add harmonic density while preserving transient definition and controlling glare. Its GenExpr core combines tube-style curvature, direction-dependent flux memory, and transient-gated bloom within an emphasis and compensation path. A slow, bounded Warmth Servo uses source-analysis proxies to moderate selected parameters, while a macro couples drive, tone, and character. Local anti-aliasing and limited memory state keep the design suited to low-latency processing. Wet/dry recordings illustrate the complete device’s response; the design remains a musical approximation rather than a detailed magnetic model or an automatic assessment of perceived warmth.",
+    "Hearth is a Max for Live audio effect written in GenExpr and packaged as a live-safe Ableton Live device. Rather than exposing a single static waveshaper that turns vocals, guitars, or drum buses brittle as soon as you push the drive, Hearth separates warmth into three specialized nonlinear lanes—an anti-aliased asymmetric tube lane, a direction-sensitive quasi-hysteretic flux lane, and a transient-gated bloom lane—supervised by a slow, bounded Warmth Servo. The servo monitors inexpensive spectral brightness, roughness, level, and transient proxies, automatically backing off upper-band drive and shifting work toward body and flux before glare sets in. Local antiderivative anti-aliasing (ADAA) keeps aliasing controlled without full-path oversampling latency, and macro-first controls let you dial in musical warmth in seconds.",
   sections: [
-    chapter(
+    richChapter(
       "motivation",
-      "Warmth Without Losing the Attack",
-      `
-Turning up saturation can add body and dull an attack in the same gesture. A bright source can become brittle; stereo processing can disturb the image. Hearth is a Max for Live audio effect designed around that balance: harmonic density with restrained glare, recognizable transients, and stable stereo behavior.
-
-Warmth is the musical target, not a single measured quantity. A vocal’s sibilance and a guitar’s picked attack put different demands on the processor. Hearth divides those jobs among tube curvature, flux memory, transient bloom, and adaptive tone control instead of relying on one transfer curve.
-`,
+      "Warmth Is a Signal Path, Not One Transfer Curve",
+      [
+        p(
+          "If you drop a plain tanh waveshaper onto a vocal, picked guitar, or bright synth pad and turn up the drive, you find out pretty quickly why most naive distortion sounds cheap. Peaks flatten, upper-mid harmonics stack into gritty digital aliasing, asymmetric clipping sneaks DC offset into downstream compressors, and uneven stereo energy starts pulling the center image sideways.",
+        ),
+        flow(
+          "Hearth at a glance",
+          [
+            "Condition & analyze",
+            "Pre-emphasis",
+            "Tube / Flux / Bloom",
+            "Warmth Servo",
+            "De-emphasis & protect",
+          ],
+          "Input conditioning and sidechain analysis surround three parallel nonlinear lanes, complementary de-emphasis, and stereo-safe output limiting.",
+        ),
+        p(
+          "Commercial saturation tools like Decapitator, Saturn, Roar, and tape/transformer emulations all converge on the same core lesson: pleasant warmth is just as much about restraint and compensation as it is about distortion. You shape the spectrum going into the nonlinearity, manage dynamics around it, suppress aliasing, and undo your pre-emphasis afterward so the added harmonics read as weight and closeness instead of glare.",
+        ),
+        p(
+          "Hearth takes that insight and focuses it tightly. It isn't trying to be a brutal fuzz box or a 12-band sound-destruction lab. Version 1.0 is built to be a live-safe Max for Live saturation device you can put on a track or mix bus with low latency and push with one knob—getting body, low-order harmonic glue, and rounded attacks while a built-in guard rail actively fights harshness.",
+        ),
+        bullets([
+          "Primary targets: lead vocals, clean DI guitars, bright synths, drum buses, and mix glue.",
+          "Core design constraint: density and perceived weight without brittle upper-band roughness.",
+          "Runtime target: a compact GenExpr DSP core compiled into a zero-oversampling-latency Max for Live device.",
+        ]),
+      ],
     ),
-    chapter(
-      "audio-samples",
-      "The Sound of the Device",
-      `
-The wet/dry comparisons include the complete device, including compensation and output gain. The player starts both buffers together and switches the audible path, allowing comparison at the same point in the passage. Comparable output levels help distinguish added texture from a louder presentation.
-
-Vocals expose upper-band roughness; drums expose changes to attacks. These recordings offer specific material for hearing the balance between density, definition, and audible adaptation. They do not establish one useful setting for every source.
-`,
-    ),
-    chapter(
+    richChapter(
       "architecture",
-      "The Signal Path",
-      `
-Input conditioning removes DC before a pre-emphasized audio path feeds the tube, flux, and bloom contributions. They recombine before de-emphasis, stereo protection, output trim, and a soft safety stage. A parallel analysis bus drives selected parameters rather than adding processing stages in series.
-
-The emphasis pair shapes how the nonlinear core is driven as well as its final tonal balance. Generated harmonics prevent pre- and de-emphasis from simply cancelling. Adjusting the input spectrum therefore changes the character produced by the lanes, not only the EQ heard at the output.
-`,
+      "Three Cooperating Nonlinear Lanes",
+      [
+        p(
+          "Audio entering Hearth hits a DC blocker and input gain stage, then splits into two paths: a lightweight sidechain analysis bus and a pre-emphasized main path. The main signal feeds three parallel nonlinear lanes, each responsible for a different physical aspect of warmth, before recombining through complementary de-emphasis, stereo-image protection, wet/dry blend, and a soft safety ceiling.",
+        ),
+        graph({
+          kind: "signal-flow",
+          title: "Hearth processing graph",
+          description:
+            "The sidechain analysis bus steers pre-emphasis, lane drive, de-emphasis, and stereo protection without adding latency to the main audio path.",
+        }),
+        p(
+          "Splitting saturation into three narrow white-box lanes solves a problem single-shaper plugins always run into. When one waveshaper does everything, backing off drive to save a sibilant vocal also throws away all your low-mid weight and transient glue. In Hearth, the tube lane supplies steady low-order curvature, the flux lane supplies path-dependent magnetic density, and the bloom lane reacts strictly to attacks. The adaptive layer can dial back high-frequency tube harmonics on a bright cymbal hit while letting flux density and transient rounding keep doing their job.",
+        ),
+      ],
     ),
-    chapter(
+    richChapter(
       "tube-lane",
-      "The Tube Lane",
-      `
-The tube lane uses smooth curvature with controllable asymmetry to produce even as well as odd harmonics. Its chart illustrates the intended low-order emphasis; the bars are conceptual rather than measured device output.
-
-ADAA-style antiderivative anti-aliasing evaluates the tube response over the interval between sample values. The quality selector changes local evaluation density over that segment. Anti-aliasing is confined to this lane rather than achieved by globally oversampling the device, leaving the other stages’ numerical limits intact.
-
-Bias-point subtraction reduces DC introduced by asymmetry. Later DC and stereo protection address residual drift, keeping the operating-point change from becoming an uncontrolled output offset.
-`,
+      "Anti-Aliased Tube Curvature Without Full-Path Oversampling",
+      [
+        p(
+          "The tube lane does the heavy lifting for harmonic richness. It uses a smooth saturating curve with a small, controllable bias term so the waveform bends slightly asymmetrically—generating musical 2nd-order even harmonics alongside warm 3rd-order odd harmonics, while higher partials drop off fast instead of spraying harsh energy across the top octave.",
+        ),
+        graph({
+          kind: "harmonic-profile",
+          title: "Low-order harmonic emphasis",
+          description:
+            "A conceptual low-order harmonic profile showing the intended tube character. Bar heights are illustrative, not device measurements.",
+        }),
+        eq(
+          "Driven and biased tube input",
+          "u[n] = g[n]\\,x[n] + b[n]",
+          "The tube shaper sees the pre-emphasized sample scaled by dynamic drive g[n] and shifted by a slowly moving bias offset b[n].",
+        ),
+        p(
+          "Two details keep this lane clean in a live session. First, global 4× or 8× oversampling would burn CPU and introduce linear-phase filter latency across the entire device. Instead, Hearth uses local Antiderivative Anti-Aliasing (ADAA) inside the tube lane, with the Quality switch (Eco, Live, High) selecting how many internal ADAA evaluations run per sample segment. That knocks down foldover glare right where the nonlinearity happens without delaying the rest of the graph.",
+        ),
+        eq(
+          "Bias-compensated ADAA output",
+          "y_T[n] = f_{\\mathrm{ADAA}}\\bigl(u[n]\\bigr) - f_{\\mathrm{ADAA}}\\bigl(b[n]\\bigr)",
+          "Evaluating the same transfer function at the bias point b[n] and subtracting it cancels DC offset before it can accumulate downstream.",
+        ),
+        p(
+          "That subtraction matters more than it looks. Without it, modulating bias dynamically with program level pumps sub-audible DC straight into your bus compressor and meters. Subtracting f_ADAA(b[n]) keeps the asymmetry purely harmonic, leaving only tiny residual drift for the final DC filter and stereo protector.",
+        ),
+      ],
     ),
-    chapter(
+    richChapter(
       "flux-memory",
-      "Flux Memory",
-      `
-The flux lane adds a direction-dependent approach rate to a small memory state. Blending that state into the nonlinear input gives rising and falling portions of a picked note different responses, adding density and rounding without relying entirely on tube drive.
-
-Damping bounds the memory contribution. This is a compact hysteresis approximation, not a physical tape or transformer model. The limited state keeps realtime cost predictable while leaving detailed magnetic behavior outside its scope.
-`,
+      "Quasi-Hysteretic Flux Memory and Transient Bloom",
+      [
+        p(
+          "Real analog transformers and magnetic tape don't just map an input voltage x[n] to an output y[n]—their output depends on where the signal just came from. Full physical Jiles-Atherton hysteresis models are expensive and finicky to stabilize in GenExpr, so Hearth uses a lighter quasi-hysteretic memory abstraction that captures the audible payoff: thicker lower mids, slightly softened attack edges, and distinct rising-versus-falling return paths.",
+        ),
+        eq(
+          "Direction-sensitive memory state",
+          "m[n] = m[n-1] + \\alpha_{\\mathrm{dir}}\\!\\bigl(u[n] - m[n-1]\\bigr)",
+          "The memory state chases the driven input using a different slew coefficient α_dir depending on whether the waveform is rising or falling.",
+        ),
+        eq(
+          "Flux lane output",
+          "y_F[n] = f_{\\mathrm{soft}}\\!\\bigl(u[n] + h\\,m[n]\\bigr) - \\eta\\,m[n]",
+          "A loop-area gain h folds memory back into the soft nonlinearity while damping term η prevents runaway resonance on sustained notes.",
+        ),
+        diagram(
+          "Why the three lanes feel different on a drum hit",
+          `Transient attack (first few ms)     Sustain / body tail
+  Tube lane   --> steady 2nd/3rd harmonics throughout the whole hit
+  Flux lane   --> asymmetric rise vs. fall lag thickens lower-mid weight
+  Bloom lane  --> transient-gated burst rounds the spike, then steps back`,
+          "Keeping Bloom transient-gated lets you add punch and perceived size to snare cracks or picked guitars without crushing the sustain tail.",
+        ),
+        p(
+          "Alongside Flux, the Bloom lane runs a parallel transient-gated saturation path. Because it opens primarily on rapid level jumps and closes again during steady sustain, turning up Bloom makes picked strings and drum hits feel rounder and wider without turning the whole track into a flat brick.",
+        ),
+      ],
     ),
-    chapter(
+    richChapter(
       "warmth-servo",
-      "Bloom and the Warmth Servo",
-      `
-Bloom adds a transient-gated contribution alongside the tube and flux lanes. The gate limits its duration, allowing attack-local character without sustaining another layer of distortion across the passage.
-
-The Warmth Servo uses level, brightness, roughness, and transient-density proxies to adjust selected parameters slowly and within bounds. Higher brightness or roughness reduces upper-band drive and emphasis; a dull, peaky source can favor bloom or mild bias. An already dense bus can favor flux behavior instead of more high-band tube drive. Those adjustments moderate the user’s setting rather than replacing it. Slow movement limits audible modulation, while bounded range keeps the detector response from overtaking the macro’s chosen balance.
-
-The brightness equation uses estimated high-, low-, and mid-band energies, with epsilon guarding the denominator near silence. It is a glare proxy rather than a direct warmth measurement. The response plot illustrates the direction of control, not a calibrated response for every source.
-`,
+      "The Warmth Servo: Adaptive Spectral Guard Rails",
+      [
+        p(
+          "Most saturation plugins sound great on the exact bar you tuned them on, then bite your head off two bars later when the singer hits a loud 's' or a synth filter opens up. The Warmth Servo is Hearth's answer to that problem. Instead of forcing you to automate drive curves by hand, the analysis bus tracks four cheap proxies—level, spectral brightness, roughness, and transient density—and applies conservative, smooth corrections to the nonlinear core.",
+        ),
+        graph({
+          kind: "servo-response",
+          title: "Upper-band drive response",
+          description:
+            "A conceptual response showing upper-band drive decreasing as brightness rises. The curve is illustrative, not a calibrated device measurement.",
+        }),
+        eq(
+          "Spectral brightness proxy",
+          "B[n] = \\frac{E_{\\mathrm{high}}[n]}{E_{\\mathrm{low}}[n] + E_{\\mathrm{mid}}[n] + \\epsilon}",
+          "A lightweight three-band energy ratio approximates spectral centroid without FFT frame latency; ε keeps the denominator well-behaved near silence.",
+        ),
+        eq(
+          "Bounded upper-band servo gain",
+          "G_{\\mathrm{upper}}[n] = 1 - A\\,\\sigma\\!\\bigl(B[n] - B_0\\bigr) - R\\,\\sigma\\!\\bigl(\\rho[n] - \\rho_0\\bigr)",
+          "Once brightness B[n] or roughness ρ[n] crosses its comfort threshold, smooth sigmoids pull back upper-band drive automatically.",
+        ),
+        p(
+          "The key to making the servo musical is restraint. It runs slowly and stays tightly bounded so you never hear it pumping like a compressor or acting like an aggressive auto-EQ. On dark, peaky material it leaves drive alone and lets mild bias and bloom open up; on bright, already-dense material it backs off upper-band tube drive and lets the flux lane supply warmth instead. It behaves like good gain staging and tone placement built right into the box.",
+        ),
+      ],
+      {
+        docLinks: [
+          {
+            sourceId: "warmth-servo",
+            label: "Warmth Servo reference and parameter interactions",
+          },
+        ],
+      },
     ),
-    chapter(
+    richChapter(
       "controls",
-      "The Controls",
-      `
-The main macro couples drive, tone, and character along a chosen mapping. Independently increasing those parameters would not necessarily preserve the same balance. Secondary controls refine the lanes and adaptation without exposing every internal DSP parameter.
-
-The interface follows the path from input preparation and emphasis through density and adaptive tone to blend and output safety. That grouping separates remedies for excess brightness from changes to transient character.
-`,
-      ["ui-controls"],
+      "Macro-First Controls, GenExpr Build, and Tradeoffs",
+      [
+        p(
+          "Hearth's front panel is laid out left-to-right in the exact order audio flows—and also grouped by risk. On the left sit Input dB, the primary Hearth macro, and Body dB so your very first move dials the device straight into a warm operating region. The middle exposes the character lanes (Bias, Bloom, Flux, plus optional Patina texture starting at 0 so clean buses stay clean). The right holds the guard rails and output finishing: Adapt (servo authority), Dyn, Recovery, Velvet (upper-band softening), Detail (presence recovery), Stereo protection, Quality, Mix, Output dB, and Auto gain matching.",
+        ),
+        diagram(
+          "Source-driven Max for Live build workflow",
+          `hearth_core.genexpr        ;; hand-written DSP source (lanes + servo + ADAA)
+         |
+         v  node tools/build_max_files.js
+Hearth-Core.gendsp         ;; generated Gen DSP patch
+         +
+Hearth.maxpat              ;; Max for Live UI wrapper, presets, and metering
+         |
+         v  Save as Max Audio Effect (Max 10+)
+Hearth.1.0.amxd            ;; drop-in Ableton Live device`,
+          "Keeping every line of audio math in plain GenExpr makes the DSP version-controllable and reviewable instead of buried inside binary Max patch coordinates.",
+        ),
+        p(
+          "Every engineering choice here accepts a clear tradeoff in favor of real-time playability:",
+        ),
+        bullets([
+          "Local ADAA vs. global oversampling: keeps latency and CPU low enough for live tracking, even though an offline 8× linear-phase oversampler can suppress extreme high-frequency aliasing even further.",
+          "Macro-first panel vs. lab instrument: one Hearth knob gets you 80% there immediately, at the cost of hiding raw filter cutoffs and detector time constants.",
+          "Guard rail, not autopilot: the Warmth Servo dramatically narrows the zone where saturation sounds ugly, but proper input gain staging and ear-checked output matching still matter.",
+        ]),
+      ],
+      {
+        relatedSourceIds: ["ui-controls", "implementation", "tradeoffs"],
+        docLinks: [
+          {
+            sourceId: "ui-controls",
+            label: "Complete 17-control panel guide",
+          },
+          {
+            sourceId: "implementation",
+            label: "Max for Live build and loading instructions",
+          },
+        ],
+      },
     ),
-    chapter(
-      "implementation",
-      "The DSP Core and Device Wrapper",
-      `
-The GenExpr source generates the Gen DSP core and Max for Live wrapper. Hearth.maxpat and Hearth-Core.gendsp connect that core to the device controls inside Ableton Live; the documented loading workflow requires Max 10 or newer.
-
-The build script regenerates the Max files. Editing a generated patch separately can leave source and device out of sync or lose the change on regeneration. The DSP source therefore remains the implementation to modify and review.
-`,
-    ),
-    chapter(
-      "tradeoffs",
-      "A Live Device’s Limits",
-      `
-Local anti-aliasing and bounded flux state suit the device’s low-latency target. Global oversampling or a detailed magnetic model would change both numerical behavior and runtime cost. The chosen approximations leave limits that cannot be removed by increasing the quality selector.
-
-The full listening path remains the test of a setting. Curvature, memory, and gating create character; emphasis and compensation determine how it survives at the output. The servo can restrain glare within its range, but cannot establish whether more saturation belongs in a particular mix.
-`,
+    richChapter(
+      "audio-samples",
+      "Wet / Dry Listening Examples",
+      [
+        p(
+          "Numbers and graphs only go so far for an audio plugin—you have to hear what happens when you flip between dry and processed audio at matched levels. Each player below starts both synchronized buffers together so toggling Dry / Wet lets you compare tone, transient shape, and upper-band control cleanly.",
+        ),
+        bullets([
+          "Lead vocal: listen for fuller chest weight while sibilant 's' and 't' consonants stay smooth instead of spitting.",
+          "Clean guitar DI: notice how sharp pick attacks round off and feel more sitting-in-the-mix without dulling the strings.",
+          "Saw pad: a deliberately bright synth where static saturation turns fizzy—listen for the Warmth Servo keeping the top end composed.",
+          "Full drum loop: listen to the snare and kick picking up low-mid density and transient bloom while hi-hats stay clean.",
+        ]),
+        audioSamplesBlock(),
+      ],
     ),
   ],
 };
