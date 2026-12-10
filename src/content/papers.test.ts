@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseInlineText } from "@jagger-ui/components/editorial/PaperInlineText";
 import { getPaperBySlug, papers } from "./papers";
 import { docHref } from "./editorial";
 
@@ -65,6 +66,41 @@ describe("jagger-papers catalog", () => {
       if (paper.hasDocs !== false) {
         const docLinks = allBlocks.filter((b) => b.kind === "doc-link");
         expect(docLinks.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("parses inline code and inline LaTeX math cleanly across all papers", () => {
+    expect(
+      parseInlineText("Call `RunState.validate_invariants()` in $O(N)$ using `$heap`."),
+    ).toEqual([
+      { kind: "text", value: "Call " },
+      { kind: "code", value: "RunState.validate_invariants()" },
+      { kind: "text", value: " in " },
+      { kind: "math", value: "O(N)" },
+      { kind: "text", value: " using " },
+      { kind: "code", value: "$heap" },
+      { kind: "text", value: "." },
+    ]);
+
+    // Verify no stray unclosed backticks or dollar delimiters leaked into any text segment.
+    for (const paper of papers) {
+      const texts: string[] = [paper.subtitle, paper.abstract, paper.description];
+      for (const section of paper.sections) {
+        for (const block of section.blocks) {
+          if (block.kind === "paragraph") texts.push(block.text);
+          else if (block.kind === "bullets") texts.push(...block.items);
+          else if ("caption" in block) texts.push(block.caption);
+        }
+      }
+      for (const t of texts) {
+        const segments = parseInlineText(t);
+        for (const seg of segments) {
+          if (seg.kind === "text") {
+            expect(seg.value).not.toContain("`");
+            expect(seg.value).not.toContain("$");
+          }
+        }
       }
     }
   });

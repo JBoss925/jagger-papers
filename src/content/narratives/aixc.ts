@@ -14,7 +14,7 @@ export const aixcNarrative: NarrativePlan = {
   subtitle:
     "How a deterministic predictor-based compression format turns shared next-unit models into exact lossless archives—and where the math actually beats zstd and xz.",
   abstract:
-    "AIXC explores a clean systems question: if encoder and decoder share the exact same deterministic next-unit predictor, how little of the original file do you actually have to store? The codec writes a short seed, packs hit/miss decisions from the predictor, and stores residuals—either raw literals or compact top-k rank codes—only when the predictor misses, optionally entropy-coding each section with Huffman or zstd. Surrounding that loop is a 96-byte section-addressed binary container, canonical predictor manifest hashing (SHA-256), CRC32 integrity verification, native C hot paths, and a local benchmarking workbench. Across five LogHub server-log datasets, self-contained AIXC LZP trails native zstd/xz, while out-of-band order-64 shared corpus models beat the best native codecs on all five logs (reaching 1.2%–2.2% of original size)—making clear exactly where predictor-contract compression earns its keep.",
+    "AIXC explores a clean systems question: if encoder and decoder share the exact same deterministic next-unit predictor, how little of the original file do you actually have to store? The codec writes a short seed, packs hit/miss decisions from the predictor, and stores residuals—either raw literals or compact top-k rank codes—only when the predictor misses, optionally entropy-coding each section with Huffman or `zstd`. Surrounding that loop is a 96-byte section-addressed binary container, canonical predictor manifest hashing (SHA-256), CRC32 integrity verification, native C hot paths, and a local benchmarking workbench. Across five LogHub server-log datasets, self-contained AIXC LZP trails native `zstd`/`xz`, while out-of-band order-64 shared corpus models beat the best native codecs on all five logs (reaching 1.2%–2.2% of original size)—making clear exactly where predictor-contract compression earns its keep.",
   sections: [
     richChapter(
       "motivation",
@@ -59,12 +59,12 @@ Decoded output:      B     B     A     -> exact ABBA`,
       "The Lockstep Codec State Machine",
       [
         p(
-          "The reference codec is easiest to understand as two state machines marching in strict lockstep. Both hold a context window, a predictor instance, and stream cursors. At position i, the encoder asks for the deterministic top prediction (argmax), writes decision bit d_i = 1 on a match or d_i = 0 plus a residual on a miss.",
+          "The reference codec is easiest to understand as two state machines marching in strict lockstep. Both hold a context window, a predictor instance, and stream cursors. At position $i$, the encoder asks for the deterministic top prediction (`argmax`), writes decision bit $d_i = 1$ on a match or $d_i = 0$ plus a residual on a miss.",
         ),
         eq(
           "Encoder decision and decoder reconstruction",
           "d_i = \\mathbb{1}\\!\\left[\\operatorname*{argmax}_u\\,p(u \\mid u_{<i}) = u_i\\right], \\qquad \\hat{u}_i = d_i\\,\\operatorname*{argmax}_u\\,p(u \\mid \\hat{u}_{<i}) + (1 - d_i)\\,r_i",
-          "On a hit (d_i = 1), the decoder accepts the predictor's argmax; on a miss (d_i = 0), it pops the next stored residual r_i.",
+          "On a hit ($d_i = 1$), the decoder accepts the predictor's `argmax`; on a miss ($d_i = 0$), it pops the next stored residual $r_i$.",
         ),
         p(
           "One tiny detail makes lossless decoding airtight: on a miss, both encoder and decoder feed the actual true unit back into the predictor context—never the wrong prediction. That single rule guarantees that a miss is strictly local and can never cascade into permanent drift.",
@@ -82,12 +82,12 @@ Decoded output:      B     B     A     -> exact ABBA`,
       residuals.push(u)                  out.push(u)
     context.push(u)                      context.push(u)
                                          dCur += 1`,
-          "Because both loops always advance context with the exact same true unit u, induction guarantees pred_decoder == pred_encoder at every step.",
+          "Because both loops always advance context with the exact same true unit $u$, induction guarantees $\\mathrm{pred}_{\\mathrm{decoder}} = \\mathrm{pred}_{\\mathrm{encoder}}$ at every step.",
         ),
         eq(
           "Cursor and induction invariants",
           "j_i = \\sum_{t < i}(1 - d_t), \\qquad \\hat{u}_{<i} = u_{<i} \\implies \\operatorname{pred}(\\hat{u}_{<i}) = \\operatorname{pred}(u_{<i})",
-          "The residual cursor before step i equals the exact count of prior misses; matching prefixes guarantee matching next predictions.",
+          "The residual cursor before step $i$ equals the exact count of prior misses; matching prefixes guarantee matching next predictions.",
         ),
       ],
       {
@@ -99,20 +99,20 @@ Decoded output:      B     B     A     -> exact ABBA`,
       "Compression Economics, Rank Residuals, and Entropy Sections",
       [
         p(
-          "If you stop at the bare v0 reference loop in byte mode—1 raw decision bit per byte plus 8 literal bits on every miss—the math is brutally simple. You beat uncompressed text as soon as the miss rate drops below 7/8 (87.5%), which is an easy sanity bar but nowhere near competitive compression.",
+          "If you stop at the bare v0 reference loop in byte mode—1 raw decision bit per byte plus 8 literal bits on every miss—the math is brutally simple. You beat uncompressed text as soon as the miss rate drops below $7/8$ (87.5%), which is an easy sanity bar but nowhere near competitive compression.",
         ),
         eq(
           "Naive byte-mode cost and binary decision entropy",
           "C_{\\mathrm{raw}} \\approx 1 + 8m \\;\\text{bits/byte}, \\qquad H_2(p) = -p\\log_2 p - (1 - p)\\log_2(1 - p)",
-          "Raw packing spends 1 full bit per position even when hits happen 95% of the time; entropy coding pushes the decision stream toward H_2(p).",
+          "Raw packing spends 1 full bit per position even when hits happen 95% of the time; entropy coding pushes the decision stream toward $H_2(p)$.",
         ),
         p(
-          "Real compression happens by squeezing two places where the naive scheme leaves huge wins on the table. First, hit/miss streams from a strong predictor are heavily biased and clustered—long runs of 1s broken by occasional 0s—so coding the decision stream as a Huffman or zstd section shrinks it way below 1 bit per unit. Second, even when a predictor misses #1, the true unit is often sitting at rank #2 or #3 in its distribution. Storing a compact rank code instead of a raw literal uses far more of what the predictor actually knows.",
+          "Real compression happens by squeezing two places where the naive scheme leaves huge wins on the table. First, hit/miss streams from a strong predictor are heavily biased and clustered—long runs of `1`s broken by occasional `0`s—so coding the decision stream as a Huffman or `zstd` section shrinks it way below 1 bit per unit. Second, even when a predictor misses #1, the true unit is often sitting at rank #2 or #3 in its distribution. Storing a compact rank code instead of a raw literal uses far more of what the predictor actually knows.",
         ),
         eq(
           "Rank residual and top-k bound",
           "r_i = \\operatorname{rank}_{p(\\cdot \\mid u_{<i})}(u_i), \\qquad u_i \\in \\operatorname{TopK}\\!\\bigl(p(\\cdot \\mid u_{<i})\\bigr) \\implies C(r_i) \\le \\lceil \\log_2 k \\rceil",
-          "When the true unit lands inside the top-k predictions, its residual costs at most log2(k) bits instead of a full byte or token ID.",
+          "When the true unit lands inside the top-$k$ predictions, its residual costs at most $\\lceil \\log_2 k \\rceil$ bits instead of a full byte or token ID.",
         ),
         diagram(
           "Progressive residual decision tree",
@@ -123,7 +123,7 @@ Decoded output:      B     B     A     -> exact ABBA`,
           "Every residual mode keeps a literal escape hatch so even wild surprises decode bit-for-bit identically.",
         ),
         p(
-          "AIXC also supports sparse top-k residual coding for very high hit-rate regimes (storing miss offsets alongside compact ranks) and treats section entropy coding (raw, canonical Huffman, or zstd) as an explicit container setting so decoders never guess how a section is packed.",
+          "AIXC also supports sparse top-$k$ residual coding for very high hit-rate regimes (storing miss offsets alongside compact ranks) and treats section entropy coding (`raw`, canonical `huffman`, or `zstd`) as an explicit container setting so decoders never guess how a section is packed.",
         ),
       ],
       {
@@ -144,7 +144,7 @@ Decoded output:      B     B     A     -> exact ABBA`,
           "The unglamorous problem that actually breaks neural or model-backed codecs isn't bit packing—it's reproducibility. If two machines disagree on floating-point rounding, tie-breaking, quantization, or special-token handling on even one byte out of a million, the decoder silently drifts and produces garbage.",
         ),
         p(
-          "AIXC treats the predictor as part of the file format contract rather than an informal side dependency. Every predictor implements a narrow interface separating reset, observe, and argmax/topK so prediction calls can never sneak hidden state mutations, and ties always break by lowest unit ID.",
+          "AIXC treats the predictor as part of the file format contract rather than an informal side dependency. Every predictor implements a narrow interface separating `reset`, `observe`, and `argmax`/`topK` so prediction calls can never sneak hidden state mutations, and ties always break by lowest unit ID.",
         ),
         code(
           "Deterministic predictor interface",
@@ -157,7 +157,7 @@ type Predictor = {
   argmax(): Unit;
   topK?(k: number): Unit[];
 };`,
-          "Separating observe() from argmax() keeps encoder/decoder equivalence testable across byte and token backends.",
+          "Separating `observe()` from `argmax()` keeps encoder/decoder equivalence testable across byte and token backends.",
           "typescript",
         ),
         eq(
@@ -166,10 +166,10 @@ type Predictor = {
           "Hashing the canonical manifest lets a decoder reject mismatched runtimes immediately before wasting cycles on a doomed decode.",
         ),
         p(
-          "Token-level Hugging Face models add one more sharp edge: the tokenizer itself must satisfy decode(encode(x)) = x on the exact input bytes. Many subword tokenizers normalize whitespace or Unicode subtly, so token mode has to verify lossless round-tripping up front or fall back to raw passthrough—whereas byte-mode predictors dodge tokenizer loss entirely.",
+          "Token-level Hugging Face models add one more sharp edge: the tokenizer itself must satisfy $\\operatorname{decode}(\\operatorname{encode}(x)) = x$ on the exact input bytes. Many subword tokenizers normalize whitespace or Unicode subtly, so token mode has to verify lossless round-tripping up front or fall back to raw passthrough—whereas byte-mode predictors dodge tokenizer loss entirely.",
         ),
         bullets([
-          "Always run predictors in eval mode with sampling disabled (pure argmax / fixed top-k order).",
+          "Always run predictors in eval mode with sampling disabled (pure `argmax` / fixed `topK` order).",
           "Pin model weights, tokenizer files, runtime version, tie-break rule, and quantization switches inside the manifest.",
           "Reject mismatched manifest SHA-256 fingerprints before decoding begins.",
         ]),
@@ -183,7 +183,7 @@ type Predictor = {
       "The 96-Byte Binary Container and Trust Boundaries",
       [
         p(
-          "On disk, every archive uses a fixed-prefix section-addressed binary layout starting with the 4-byte magic AIXC and a 96-byte little-endian header. Recording exact section offsets and lengths up front means a decoder can sanity-check bounds, verify CRC32 / SHA-256 integrity metadata, and confirm the predictor manifest hash before allocating decode buffers or touching any predictor.",
+          "On disk, every archive uses a fixed-prefix section-addressed binary layout starting with the 4-byte magic `AIXC` and a 96-byte little-endian header. Recording exact section offsets and lengths up front means a decoder can sanity-check bounds, verify CRC32 / SHA-256 integrity metadata, and confirm the predictor manifest hash before allocating decode buffers or touching any predictor.",
         ),
         diagram(
           "Section-addressed AIXC archive layout",
@@ -215,7 +215,7 @@ residualOffset,  residualLength:  u64, u64
 metadataOffset,  metadataLength:  u64, u64
 bodyCrc32:       optional u32
 manifestSha256:  optional bytes32`,
-          "Every section range is validated against archive size (0 <= offset < offset + length <= |A|) before decoding starts.",
+          "Every section range is validated against archive size ($0 \\le \\mathrm{offset}_s < \\mathrm{offset}_s + \\mathrm{length}_s \\le |A|$) before decoding starts.",
           "text",
         ),
       ],
@@ -244,7 +244,7 @@ manifestSha256:  optional bytes32`,
           "Hugging Face causal LM token models: high-overhead experiments exploring pretrained LLM priors alongside exact tokenizer round-trip checks.",
         ]),
         p(
-          "The repo ships with a CLI, pytest round-trip/varint/bit-packing suites, repeatable benchmark runners, and a local web workbench that lets you manage corpora, train byte or neural sidecar models, inspect binary headers, and regenerate comparison reports.",
+          "The repo ships with a CLI, `pytest` round-trip/varint/bit-packing suites, repeatable benchmark runners, and a local web workbench that lets you manage corpora, train byte or neural sidecar models, inspect binary headers, and regenerate comparison reports.",
         ),
       ],
       {
@@ -259,12 +259,12 @@ manifestSha256:  optional bytes32`,
           "Benchmarks on five LogHub system-log datasets (Linux, Zookeeper, Apache, Mac, Proxifier) and Shakespeare make the engineering tradeoff crystal clear—no hand-waving:",
         ),
         bullets([
-          "Self-contained archives (no shared model): mature native codecs win hands down. Best native zstd/xz ratios land around 0.025 (Zookeeper) to 0.047 (Linux, Proxifier), while AIXC's self-contained LZP profile lands between 0.050 and 0.109 and runs slower.",
-          "Shared out-of-band corpus models: AIXC order-64 trained byte models beat the best native archive ratio on all five logs—Linux hits 0.012 (1.2% of original size), Zookeeper 0.018, Apache 0.020, Mac 0.022, and Proxifier 0.022.",
-          "Extreme upper bound: on Shakespeare with an order-64 shared model, the archive itself shrinks to just 3,760 bytes (~0.0007 of the original text), backed by an 11.3 MB shared sidecar model.",
+          "Self-contained archives (no shared model): mature native codecs win hands down. Best native `zstd`/`xz` ratios land around `0.025` (Zookeeper) to `0.047` (Linux, Proxifier), while AIXC's self-contained LZP profile lands between `0.050` and `0.109` and runs slower.",
+          "Shared out-of-band corpus models: AIXC order-64 trained byte models beat the best native archive ratio on all five logs—Linux hits `0.012` (1.2% of original size), Zookeeper `0.018`, Apache `0.020`, Mac `0.022`, and Proxifier `0.022`.",
+          "Extreme upper bound: on Shakespeare with an order-64 shared model, the archive itself shrinks to just 3,760 bytes (~`0.0007` of the original text), backed by an 11.3 MB shared sidecar model.",
         ]),
         p(
-          "That split tells you exactly where AIXC belongs. If you are compressing random one-off files, use zstd or xz—they are faster, self-contained, and battle-tested. Where AIXC shines is repeated, strongly structured text streams in environments that already hold a shared predictor manifest and sidecar: fleet log archives, recurring telemetry exports, protocol traces, or corpus distributions where one sidecar model amortizes across thousands of tiny archives.",
+          "That split tells you exactly where AIXC belongs. If you are compressing random one-off files, use `zstd` or `xz`—they are faster, self-contained, and battle-tested. Where AIXC shines is repeated, strongly structured text streams in environments that already hold a shared predictor manifest and sidecar: fleet log archives, recurring telemetry exports, protocol traces, or corpus distributions where one sidecar model amortizes across thousands of tiny archives.",
         ),
       ],
       {

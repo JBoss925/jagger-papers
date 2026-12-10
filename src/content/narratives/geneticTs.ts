@@ -14,7 +14,7 @@ export const geneticTsNarrative: NarrativePlan = {
   subtitle:
     "How an interactive browser physics simulator turns elitism, rank-biased crossover, mutation, and random resets into trajectories you can watch adapt in real time.",
   abstract:
-    "GeneticTS is a browser-native evolutionary optimizer built in TypeScript and Matter.js where every genome is simply a two-dimensional launch velocity (vx, vy) trying to hit a draggable target inside a walled arena with gravity, wind, drag, and bounce restitution. Rather than burying evolutionary dynamics inside console logs, each generation replays its entire population through isolated 60 Hz Matter.js worlds, scores candidates with a deliberately discontinuous hit-versus-miss fitness landscape, and breeds the next generation via clamped elitism, rank-biased parent selection, blend crossover, field-scaled mutation, and an ~8% random-reset exploration tail. Changing gravity, wind, population size, mutation rate, or dragging the target mid-run resizes and re-evaluates the population immediately while resetting the 3-generation, 75%-hit-rate solved streak.",
+    "GeneticTS is a browser-native evolutionary optimizer built in TypeScript and Matter.js where every genome is simply a two-dimensional launch velocity $(v_x, v_y)$ trying to hit a draggable target inside a walled arena with gravity, wind, drag, and bounce restitution. Rather than burying evolutionary dynamics inside console logs, each generation replays its entire population through isolated 60 Hz Matter.js worlds, scores candidates with a deliberately discontinuous hit-versus-miss fitness landscape, and breeds the next generation via clamped elitism, rank-biased parent selection, blend crossover, field-scaled mutation, and an ~8% random-reset exploration tail. Changing gravity, wind, population size, mutation rate, or dragging the target mid-run resizes and re-evaluates the population immediately while resetting the 3-generation, 75%-hit-rate solved streak.",
   sections: [
     richChapter(
       "motivation",
@@ -38,9 +38,9 @@ export const geneticTsNarrative: NarrativePlan = {
           "GeneticTS isn't arguing that you need a genetic algorithm to throw a ball at a circle—a numerical or closed-form projectile solver would find a clean arc far faster. Projectile motion inside a bounced, windy physics box is valuable precisely because every evolutionary tradeoff shows up immediately as geometry on screen. A lucky bank shot off the top wall, an overly narrow elite clique getting stuck after you drag the target across the room, or a burst of random resets rediscovering a lower trajectory all become obvious in seconds.",
         ),
         bullets([
-          "Genome: just two continuous scalars—initial launch velocity g = (vx, vy) with zero mid-flight steering.",
-          "Physics oracle: a bounded 760 × 460 Matter.js arena with walls, restitution, air drag, gravity, and configurable wind.",
-          "Success bar: not one lucky hit, but >= 75% of the population hitting the target for 3 consecutive generations.",
+          "Genome: just two continuous scalars—initial launch velocity $g = (v_x, v_y)$ with zero mid-flight steering.",
+          "Physics oracle: a bounded $760 \\times 460$ Matter.js arena with walls, restitution, air drag, gravity, and configurable wind.",
+          "Success bar: not one lucky hit, but $\\ge 75\\%$ of the population hitting the target for 3 consecutive generations.",
         ]),
       ],
     ),
@@ -49,12 +49,12 @@ export const geneticTsNarrative: NarrativePlan = {
       "Isolated Physics Rollouts and the Fitness Landscape",
       [
         p(
-          "Evaluating a genome means spinning up a brand-new Matter.js engine, inserting the four arena walls with restitution, combining gravity and wind into one acceleration field, placing the ball at the launch point q0 = (84, 368), applying g = (vx, vy), and stepping forward at 60 Hz for up to 200 frames.",
+          "Evaluating a genome means spinning up a brand-new Matter.js engine, inserting the four arena walls with restitution, combining gravity and wind into one acceleration field, placing the ball at the launch point $q_0 = (84, 368)$, applying $g = (v_x, v_y)$, and stepping forward at 60 Hz for up to 200 frames.",
         ),
         eq(
           "Genome, net field, and target clearance",
           "g = (v_x, v_y), \\qquad \\vec{a} = (0, g) + w(\\cos\\theta, \\sin\\theta), \\qquad d_t = \\lVert p_t - q \\rVert_2 - (r_{\\text{target}} + r_{\\text{ball}})",
-          "Every frame tracks signed clearance d_t between the ball and target; non-positive clearance registers an immediate hit.",
+          "Every frame tracks signed clearance $d_t$ between the ball and target; non-positive clearance ($d_t \\le 0$) registers an immediate hit.",
         ),
         diagram(
           "Isolated per-genome rollout",
@@ -76,7 +76,7 @@ export const geneticTsNarrative: NarrativePlan = {
           "Near misses form a smooth hill pointing toward the target; any true hit jumps above 10,000, and faster hits outrank slower looping ones.",
         ),
         p(
-          "That cliff at 10,000 is completely intentional. Before anyone hits the target, 5000 / (1 + d_min) gives a smooth gradient toward closer arcs (with the tiny path-length tie-breaker preferring active launches over sitting still at the launcher). The instant even one candidate touches the target, the big jump ensures true hits dominate near misses, while 18(T - t_hit) steadily tightens the population toward crisp, direct shots instead of slow multi-bounce flukes.",
+          "That cliff at $10000$ is completely intentional. Before anyone hits the target, $5000 / (1 + d_{\\min})$ gives a smooth gradient toward closer arcs (with the tiny path-length tie-breaker preferring active launches over sitting still at the launcher). The instant even one candidate touches the target, the big jump ensures true hits dominate near misses, while $18(T - t_{\\mathrm{hit}})$ steadily tightens the population toward crisp, direct shots instead of slow multi-bounce flukes.",
         ),
       ],
       {
@@ -104,7 +104,7 @@ export const geneticTsNarrative: NarrativePlan = {
         eq(
           "Clamped elitism and rank-biased parent selection",
           "E = \\operatorname{clamp}\\!\\left(\\operatorname{round}\\!\\left(\\frac{e}{100}N\\right),\\; 2,\\; N-1\\right), \\qquad i = \\left\\lfloor U^{1.7}\\,|P| \\right\\rfloor,\\; U \\sim \\mathcal{U}(0,1)",
-          "Raising a uniform random draw to 1.7 pulls parent selection toward the top of the ranked pool without turning breeding purely deterministic.",
+          "Raising a uniform random draw to $1.7$ pulls parent selection toward the top of the ranked pool without turning breeding purely deterministic.",
         ),
         eq(
           "Blend crossover and field-scaled mutation",
@@ -189,7 +189,7 @@ successStreakTarget  = 3`,
       "Pure Simulation Core, Mulberry32 Seeds, and SVG Replay",
       [
         p(
-          "Under the hood, GeneticTS draws a hard line between evolutionary math and React rendering. All genomes, target bounds, Matter.js rollouts, breeding, and reconfiguration live inside a pure simulation module driven by a deterministic Mulberry32 PRNG keyed on seed and generation. That means Vitest tests can assert exact generation convergence without spinning up a DOM or animation loop, while Reroll in the UI creates a genuinely fresh seeded run.",
+          "Under the hood, GeneticTS draws a hard line between evolutionary math and React rendering. All genomes, target bounds, Matter.js rollouts, breeding, and reconfiguration live inside a pure `simulation.ts` module driven by a deterministic `Mulberry32` PRNG keyed on seed and generation. That means Vitest tests can assert exact generation convergence without spinning up a DOM or animation loop, while `Reroll` in the UI creates a genuinely fresh seeded run.",
         ),
         code(
           "Persistent simulation state",
@@ -209,7 +209,7 @@ type GeneticSimulationState = {
           "typescript",
         ),
         p(
-          "Because every evaluated candidate already recorded its (x, y) path during fitness scoring, the React SVG layer never runs a second physics loop. It projects the top attempt as a highlighted polyline, draws the next five runners-up as translucent ghost arcs so you can see population spread, overlays the launch velocity arrow and wind vector, and animates the ball smoothly along path[floor(alpha * t) mod |path|]. Pausing playback freezes only the replay cursor, leaving the evaluated state intact.",
+          "Because every evaluated candidate already recorded its $(x, y)$ path during fitness scoring, the React SVG layer (`GeneticTsPage.tsx`) never runs a second physics loop. It projects the top attempt as a highlighted polyline, draws the next five runners-up as translucent ghost arcs so you can see population spread, overlays the launch velocity arrow and wind vector, and animates the ball smoothly along $\\mathrm{path}[\\lfloor \\alpha t \\rfloor \\bmod |\\mathrm{path}|]$. Pausing playback freezes only the replay cursor, leaving the evaluated state intact.",
         ),
       ],
       {
@@ -224,8 +224,8 @@ type GeneticSimulationState = {
           "GeneticTS optimizes for inspectability over raw throughput. Constructing a fresh Matter.js world per genome is heavier than solving a parabola analytically, and restricting the genome to two initial velocity numbers means the ball cannot steer mid-flight or add spin. Both constraints are deliberate: every bounce, near miss, and converged cluster can be explained directly from two numbers interacting with visible forces.",
         ),
         bullets([
-          "Drag mutation to 0% after the scene solves, then drag the target to the opposite corner—watch how elitism + crossover alone struggle until the 8% random-reset tail finds a foothold.",
-          "Crank elite share near 70%—watch the ghost arcs collapse onto one narrow ribbon and lose exploration speed.",
+          "Drag mutation to `0%` after the scene solves, then drag the target to the opposite corner—watch how elitism + crossover alone struggle until the 8% random-reset tail finds a foothold.",
+          "Crank elite share near `70%`—watch the ghost arcs collapse onto one narrow ribbon and lose exploration speed.",
           "Reverse the wind into a strong headwind—watch the population discover higher lofted arcs or ceiling bank shots that a naive straight-line heuristic misses.",
         ]),
       ],

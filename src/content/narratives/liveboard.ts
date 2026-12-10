@@ -28,7 +28,7 @@ Keeping shapes in one document avoids per-kind relational schemas and lets the b
       "editor-geometry",
       "Editor Geometry",
       `
-The SVG viewBox defines the viewport’s document-space region. Pointer input is converted through its scale and origin before editing; zoom and pan remain view state rather than changes to saved geometry.
+The SVG \`viewBox\` defines the viewport’s document-space region. Pointer input is converted through its scale and origin before editing; zoom and pan remain view state rather than changes to saved geometry.
 
 Group translation preserves relative placement, and group rotation uses the selection center. Handles, bounds, previews, and the committed transform share those calculations. Otherwise a gesture can look correct locally while publishing a different position or pivot to collaborators.
 
@@ -77,7 +77,7 @@ Durable-write rejection needs room-wide cleanup too. The writer receives a saved
       "access-control",
       "Access Control",
       `
-Ownership or current membership authorizes both HTTP requests and socket messages, using an httpOnly session cookie. Authorization is enforced on canvas access and edits, independently of what the dashboard displays.
+Ownership or current membership authorizes both HTTP requests and socket messages, using an \`httpOnly\` session cookie. Authorization is enforced on canvas access and edits, independently of what the dashboard displays.
 
 Removing a member or deleting the canvas also invalidates established sockets. The backend persists the change and distributes invalidation to the replicas holding those connections. Handshake-time authorization alone would leave a removed collaborator in the live room.
 `,

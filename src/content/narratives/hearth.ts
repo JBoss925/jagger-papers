@@ -22,7 +22,7 @@ export const hearthNarrative: NarrativePlan = {
       "Warmth Is a Signal Path, Not One Transfer Curve",
       [
         p(
-          "If you drop a plain tanh waveshaper onto a vocal, picked guitar, or bright synth pad and turn up the drive, you find out pretty quickly why most naive distortion sounds cheap. Peaks flatten, upper-mid harmonics stack into gritty digital aliasing, asymmetric clipping sneaks DC offset into downstream compressors, and uneven stereo energy starts pulling the center image sideways.",
+          "If you drop a plain $\\tanh(g \\cdot x)$ waveshaper onto a vocal, picked guitar, or bright synth pad and turn up the drive, you find out pretty quickly why most naive distortion sounds cheap. Peaks flatten, upper-mid harmonics stack into gritty digital aliasing, asymmetric clipping sneaks DC offset into downstream compressors, and uneven stereo energy starts pulling the center image sideways.",
         ),
         flow(
           "Hearth at a glance",
@@ -82,18 +82,18 @@ export const hearthNarrative: NarrativePlan = {
         eq(
           "Driven and biased tube input",
           "u[n] = g[n]\\,x[n] + b[n]",
-          "The tube shaper sees the pre-emphasized sample scaled by dynamic drive g[n] and shifted by a slowly moving bias offset b[n].",
+          "The tube shaper sees the pre-emphasized sample scaled by dynamic drive $g[n]$ and shifted by a slowly moving bias offset $b[n]$.",
         ),
         p(
-          "Two details keep this lane clean in a live session. First, global 4× or 8× oversampling would burn CPU and introduce linear-phase filter latency across the entire device. Instead, Hearth uses local Antiderivative Anti-Aliasing (ADAA) inside the tube lane, with the Quality switch (Eco, Live, High) selecting how many internal ADAA evaluations run per sample segment. That knocks down foldover glare right where the nonlinearity happens without delaying the rest of the graph.",
+          "Two details keep this lane clean in a live session. First, global 4× or 8× oversampling would burn CPU and introduce linear-phase filter latency across the entire device. Instead, Hearth uses local Antiderivative Anti-Aliasing (ADAA) inside the tube lane, with the `Quality` switch (`Eco`, `Live`, `High`) selecting how many internal ADAA evaluations run per sample segment. That knocks down foldover glare right where the nonlinearity happens without delaying the rest of the graph.",
         ),
         eq(
           "Bias-compensated ADAA output",
           "y_T[n] = f_{\\mathrm{ADAA}}\\bigl(u[n]\\bigr) - f_{\\mathrm{ADAA}}\\bigl(b[n]\\bigr)",
-          "Evaluating the same transfer function at the bias point b[n] and subtracting it cancels DC offset before it can accumulate downstream.",
+          "Evaluating the same transfer function at the bias point $b[n]$ and subtracting it cancels DC offset before it can accumulate downstream.",
         ),
         p(
-          "That subtraction matters more than it looks. Without it, modulating bias dynamically with program level pumps sub-audible DC straight into your bus compressor and meters. Subtracting f_ADAA(b[n]) keeps the asymmetry purely harmonic, leaving only tiny residual drift for the final DC filter and stereo protector.",
+          "That subtraction matters more than it looks. Without it, modulating bias dynamically with program level pumps sub-audible DC straight into your bus compressor and meters. Subtracting $f_{\\mathrm{ADAA}}(b[n])$ keeps the asymmetry purely harmonic, leaving only tiny residual drift for the final DC filter and stereo protector.",
         ),
       ],
     ),
@@ -102,17 +102,17 @@ export const hearthNarrative: NarrativePlan = {
       "Quasi-Hysteretic Flux Memory and Transient Bloom",
       [
         p(
-          "Real analog transformers and magnetic tape don't just map an input voltage x[n] to an output y[n]—their output depends on where the signal just came from. Full physical Jiles-Atherton hysteresis models are expensive and finicky to stabilize in GenExpr, so Hearth uses a lighter quasi-hysteretic memory abstraction that captures the audible payoff: thicker lower mids, slightly softened attack edges, and distinct rising-versus-falling return paths.",
+          "Real analog transformers and magnetic tape don't just map an input voltage $x[n]$ to an output $y[n]$—their output depends on where the signal just came from. Full physical Jiles-Atherton hysteresis models are expensive and finicky to stabilize in GenExpr, so Hearth uses a lighter quasi-hysteretic memory abstraction that captures the audible payoff: thicker lower mids, slightly softened attack edges, and distinct rising-versus-falling return paths.",
         ),
         eq(
           "Direction-sensitive memory state",
           "m[n] = m[n-1] + \\alpha_{\\mathrm{dir}}\\!\\bigl(u[n] - m[n-1]\\bigr)",
-          "The memory state chases the driven input using a different slew coefficient α_dir depending on whether the waveform is rising or falling.",
+          "The memory state chases the driven input using a different slew coefficient $\\alpha_{\\mathrm{dir}}$ depending on whether the waveform is rising or falling.",
         ),
         eq(
           "Flux lane output",
           "y_F[n] = f_{\\mathrm{soft}}\\!\\bigl(u[n] + h\\,m[n]\\bigr) - \\eta\\,m[n]",
-          "A loop-area gain h folds memory back into the soft nonlinearity while damping term η prevents runaway resonance on sustained notes.",
+          "A loop-area gain $h$ folds memory back into the soft nonlinearity while damping term $\\eta$ prevents runaway resonance on sustained notes.",
         ),
         diagram(
           "Why the three lanes feel different on a drum hit",
@@ -123,7 +123,7 @@ export const hearthNarrative: NarrativePlan = {
           "Keeping Bloom transient-gated lets you add punch and perceived size to snare cracks or picked guitars without crushing the sustain tail.",
         ),
         p(
-          "Alongside Flux, the Bloom lane runs a parallel transient-gated saturation path. Because it opens primarily on rapid level jumps and closes again during steady sustain, turning up Bloom makes picked strings and drum hits feel rounder and wider without turning the whole track into a flat brick.",
+          "Alongside Flux, the Bloom lane runs a parallel transient-gated saturation path. Because it opens primarily on rapid level jumps and closes again during steady sustain, turning up `Bloom` makes picked strings and drum hits feel rounder and wider without turning the whole track into a flat brick.",
         ),
       ],
     ),
@@ -143,12 +143,12 @@ export const hearthNarrative: NarrativePlan = {
         eq(
           "Spectral brightness proxy",
           "B[n] = \\frac{E_{\\mathrm{high}}[n]}{E_{\\mathrm{low}}[n] + E_{\\mathrm{mid}}[n] + \\epsilon}",
-          "A lightweight three-band energy ratio approximates spectral centroid without FFT frame latency; ε keeps the denominator well-behaved near silence.",
+          "A lightweight three-band energy ratio approximates spectral centroid without FFT frame latency; $\\epsilon$ keeps the denominator well-behaved near silence.",
         ),
         eq(
           "Bounded upper-band servo gain",
           "G_{\\mathrm{upper}}[n] = 1 - A\\,\\sigma\\!\\bigl(B[n] - B_0\\bigr) - R\\,\\sigma\\!\\bigl(\\rho[n] - \\rho_0\\bigr)",
-          "Once brightness B[n] or roughness ρ[n] crosses its comfort threshold, smooth sigmoids pull back upper-band drive automatically.",
+          "Once brightness $B[n]$ or roughness $\\rho[n]$ crosses its comfort threshold, smooth sigmoids pull back upper-band drive automatically.",
         ),
         p(
           "The key to making the servo musical is restraint. It runs slowly and stays tightly bounded so you never hear it pumping like a compressor or acting like an aggressive auto-EQ. On dark, peaky material it leaves drive alone and lets mild bias and bloom open up; on bright, already-dense material it backs off upper-band tube drive and lets the flux lane supply warmth instead. It behaves like good gain staging and tone placement built right into the box.",
@@ -168,7 +168,7 @@ export const hearthNarrative: NarrativePlan = {
       "Macro-First Controls, GenExpr Build, and Tradeoffs",
       [
         p(
-          "Hearth's front panel is laid out left-to-right in the exact order audio flows—and also grouped by risk. On the left sit Input dB, the primary Hearth macro, and Body dB so your very first move dials the device straight into a warm operating region. The middle exposes the character lanes (Bias, Bloom, Flux, plus optional Patina texture starting at 0 so clean buses stay clean). The right holds the guard rails and output finishing: Adapt (servo authority), Dyn, Recovery, Velvet (upper-band softening), Detail (presence recovery), Stereo protection, Quality, Mix, Output dB, and Auto gain matching.",
+          "Hearth's front panel is laid out left-to-right in the exact order audio flows—and also grouped by risk. On the left sit `Input dB`, the primary `Hearth` macro, and `Body dB` so your very first move dials the device straight into a warm operating region. The middle exposes the character lanes (`Bias`, `Bloom`, `Flux`, plus optional `Patina` texture starting at `0` so clean buses stay clean). The right holds the guard rails and output finishing: `Adapt` (servo authority), `Dyn`, `Recovery`, `Velvet` (upper-band softening), `Detail` (presence recovery), `Stereo` protection, `Quality`, `Mix`, `Output dB`, and `Auto` gain matching.",
         ),
         diagram(
           "Source-driven Max for Live build workflow",
@@ -181,14 +181,14 @@ Hearth.maxpat              ;; Max for Live UI wrapper, presets, and metering
          |
          v  Save as Max Audio Effect (Max 10+)
 Hearth.1.0.amxd            ;; drop-in Ableton Live device`,
-          "Keeping every line of audio math in plain GenExpr makes the DSP version-controllable and reviewable instead of buried inside binary Max patch coordinates.",
+          "Keeping every line of audio math in `hearth_core.genexpr` and regenerating `Hearth-Core.gendsp` via `tools/build_max_files.js` makes the DSP version-controllable instead of buried inside binary Max patch coordinates.",
         ),
         p(
           "Every engineering choice here accepts a clear tradeoff in favor of real-time playability:",
         ),
         bullets([
           "Local ADAA vs. global oversampling: keeps latency and CPU low enough for live tracking, even though an offline 8× linear-phase oversampler can suppress extreme high-frequency aliasing even further.",
-          "Macro-first panel vs. lab instrument: one Hearth knob gets you 80% there immediately, at the cost of hiding raw filter cutoffs and detector time constants.",
+          "Macro-first panel vs. lab instrument: one `Hearth` knob gets you 80% there immediately, at the cost of hiding raw filter cutoffs and detector time constants.",
           "Guard rail, not autopilot: the Warmth Servo dramatically narrows the zone where saturation sounds ugly, but proper input gain staging and ear-checked output matching still matter.",
         ]),
       ],

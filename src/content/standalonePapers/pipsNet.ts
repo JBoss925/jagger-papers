@@ -11,7 +11,7 @@ export const pipsNetPaper: PaperDocument = {
   authors: ["Jagger Brulato"],
   date: "2026",
   abstract:
-    "PipsNet is a browser-native neuro-symbolic solver and live training lab for NYT Pips, a polyomino domino-tiling puzzle governed by colored region constraints (sum, equal, not-equal, less-than, and greater-than). Rather than relying on a server-side model or heavy ML runtime, PipsNet implements a weight-tied, 4-step recurrent Graph Neural Network directly in TypeScript over typed Float32Array buffers—complete with exact analytical backpropagation through time (BPTT), AdamW optimization, and symmetric int16 quantization packing its 15,408 parameters into ~30 KB. Trained purely on procedurally generated solution-first puzzles with a partial-state exposure curriculum and a four-term multi-task loss, PipsNet guides a minimum-remaining-values (MRV) solver equipped with exact region validation and checkerboard-parity pruning. Across unseen hard puzzles, the bundled 15.4K checkpoint reduces average backtracks by 16.6× and search steps by 8.2× over a classical local-greedy baseline sharing the exact same symbolic pruning.",
+    "PipsNet is a browser-native neuro-symbolic solver and live training lab for NYT Pips, a polyomino domino-tiling puzzle governed by colored region constraints (sum, equal, not-equal, less-than, and greater-than). Rather than relying on a server-side model or heavy ML runtime, PipsNet implements a weight-tied, 4-step recurrent Graph Neural Network directly in TypeScript over typed `Float32Array` buffers—complete with exact analytical backpropagation through time (BPTT), AdamW optimization, and symmetric `int16` quantization packing its 15,408 parameters into ~30 KB. Trained purely on procedurally generated solution-first puzzles with a partial-state exposure curriculum and a four-term multi-task loss, PipsNet guides a minimum-remaining-values (MRV) solver equipped with exact region validation and checkerboard-parity pruning. Across unseen hard puzzles, the bundled 15.4K checkpoint reduces average backtracks by 16.6× and search steps by 8.2× over a classical local-greedy baseline sharing the exact same symbolic pruning.",
   description:
     "A technical paper covering PipsNet's 48-feature relational constraint graph, weight-tied recurrent message passing, multi-task analytical BPTT, int16 serialization, neuro-symbolic parity pruning, and empirical benchmarks.",
   categories: ["Machine Learning", "Systems", "Research Notes"],
@@ -48,7 +48,7 @@ export const pipsNetPaper: PaperDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Domino constraint puzzles sit right on the boundary where purely local search struggles and oversized black-box networks feel wasteful. In NYT Pips, a connected polyomino of 2N cells must be tiled by N unique double-6 dominoes while simultaneously satisfying region arithmetic and set constraints: exact sums, all-equal, all-distinct, strict upper bounds, and strict lower bounds. A local heuristic sees whether a single tile looks plausible inside its immediate region, yet fails to notice that spending the [5|6] domino here starves a >10 region across the board or forces an un-tileable parity split three moves later.",
+          text: "Domino constraint puzzles sit right on the boundary where purely local search struggles and oversized black-box networks feel wasteful. In NYT Pips, a connected polyomino of $2N$ cells must be tiled by $N$ unique double-6 dominoes while simultaneously satisfying region arithmetic and set constraints: exact sums, all-equal, all-distinct, strict upper bounds, and strict lower bounds. A local heuristic sees whether a single tile looks plausible inside its immediate region, yet fails to notice that spending the `[5|6]` domino here starves a $>10$ region across the board or forces an un-tileable parity split three moves later.",
         },
         {
           kind: "flow",
@@ -65,7 +65,7 @@ export const pipsNetPaper: PaperDocument = {
         },
         {
           kind: "paragraph",
-          text: "PipsNet takes a deliberately constrained systems stance: zero external ML frameworks, zero GPU assumptions, and zero backend inference. The entire neural engine—graph feature extraction, forward inference, exact analytical backpropagation through time (BPTT), decoupled AdamW updates, and symmetric int16 weight quantization—is written in plain TypeScript over contiguous Float32Array buffers. The bundled 15,408-parameter checkpoint weighs roughly 30 KB on disk, runs in milliseconds per search node, and can even be trained live from random initialization inside a dedicated browser Web Worker while the UI stays at 60 fps.",
+          text: "PipsNet takes a deliberately constrained systems stance: zero external ML frameworks, zero GPU assumptions, and zero backend inference. The entire neural engine—graph feature extraction, forward inference, exact analytical backpropagation through time (BPTT), decoupled AdamW updates, and symmetric `int16` weight quantization—is written in plain TypeScript over contiguous `Float32Array` buffers. The bundled 15,408-parameter checkpoint weighs roughly 30 KB on disk, runs in milliseconds per search node, and can even be trained live from random initialization inside a dedicated browser Web Worker while the UI stays at 60 fps.",
         },
         {
           kind: "paragraph",
@@ -80,22 +80,22 @@ export const pipsNetPaper: PaperDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "A Pips board is naturally a multi-relational graph rather than a fixed image grid. Polyomino shapes vary arbitrarily across puzzles, and two orthogonally adjacent cells interact differently depending on whether they belong to the same colored region or straddle a region boundary. PipsNet represents every board with C = 2N cell nodes in row-major order, E undirected orthogonal edges e = (u, v) tagged with an intra-region indicator, region hyperedges grouping all cells that share a constraint badge, and a global 28-dimensional vector tracking the exact remaining count of every unordered double-6 domino type.",
+          text: "A Pips board is naturally a multi-relational graph rather than a fixed image grid. Polyomino shapes vary arbitrarily across puzzles, and two orthogonally adjacent cells interact differently depending on whether they belong to the same colored region or straddle a region boundary. PipsNet represents every board with $C = 2N$ cell nodes in row-major order, $E$ undirected orthogonal edges $e = (u, v)$ tagged with an intra-region indicator, region hyperedges grouping all cells that share a constraint badge, and a global 28-dimensional vector tracking the exact remaining count of every unordered double-6 domino type.",
         },
         {
           kind: "equation",
           label: "Gaussian RBF soft-target encoding",
           tex: "\\phi_v(r) = \\exp\\!\\left(-\\frac{(\\mu_r - v)^2}{2\\sigma_r^2}\\right), \\quad v \\in \\{0, \\dots, 6\\}, \\quad \\sigma_r^2 = \\begin{cases} 0.45 & \\text{if sum and } u_r = 1 \\\\ 1.15 & \\text{otherwise} \\end{cases}",
           caption:
-            "Numeric region constraints (sum, <, >) are projected onto the seven pip values with a Gaussian radial basis centered on the remaining per-cell mean μ_r (shifted by −0.75 for < and +0.75 for >). When a single unplaced cell remains in a sum region, the narrower variance sharply highlights the exact forced pip.",
+            "Numeric region constraints (`sum`, `<`, `>`) are projected onto the seven pip values with a Gaussian radial basis centered on the remaining per-cell mean $\\mu_r$ (shifted by $-0.75$ for `<` and $+0.75$ for `>`). When a single unplaced cell remains in a sum region, the narrower variance sharply highlights the exact forced pip.",
         },
         {
           kind: "paragraph",
-          text: "Each cell c carries a dense 48-dimensional feature vector computed freshly from the current partial state. It combines placement status and one-hot placed pip value (dimensions 0–7), unplaced orthogonal degree 1–4 and checkerboard bipartition parity (r_c + c_c) mod 2 (dimensions 8–12), region constraint type one-hot and remaining unplaced cell count (dimensions 13–23), clamped normalized remaining target and per-cell needed mean (dimensions 24–25), a 7-bit multi-hot vector of pips already placed inside the cell's region to inform = and ≠ rules directly (dimensions 26–33), the global remaining pip frequency across unused dominoes (dimensions 34–40), and the 7-bin Gaussian RBF soft target (dimensions 41–47).",
+          text: "Each cell $c$ carries a dense 48-dimensional feature vector computed freshly from the current partial state. It combines placement status and one-hot placed pip value (dimensions 0–7), unplaced orthogonal degree 1–4 and checkerboard bipartition parity $(r_c + c_c) \\bmod 2$ (dimensions 8–12), region constraint type one-hot and remaining unplaced cell count (dimensions 13–23), clamped normalized remaining target and per-cell needed mean (dimensions 24–25), a 7-bit multi-hot vector of pips already placed inside the cell's region to inform $=$ and $\\ne$ rules directly (dimensions 26–33), the global remaining pip frequency across unused dominoes (dimensions 34–40), and the 7-bin Gaussian RBF soft target (dimensions 41–47).",
         },
         {
           kind: "paragraph",
-          text: "That representation removes guesswork that a small model would otherwise spend capacity rediscovering. Knowing a cell's checkerboard parity, its live unplaced degree (a degree-1 cell has a forced pairing edge), which pips have already been consumed inside a ≠ region, and how many 6-pip halves remain in the tray gives the very first message-passing step immediate algebraic traction.",
+          text: "That representation removes guesswork that a small model would otherwise spend capacity rediscovering. Knowing a cell's checkerboard parity, its live unplaced degree (a degree-1 cell has a forced pairing edge), which pips have already been consumed inside a $\\ne$ region, and how many 6-pip halves remain in the tray gives the very first message-passing step immediate algebraic traction.",
         },
       ],
     },
@@ -106,7 +106,7 @@ export const pipsNetPaper: PaperDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Before iterative propagation begins, PipsNet embeds the global 28-dim domino pool vector p into a shared hidden context p_ctx = W_pool p + b_pool and fuses it into every cell's initial hidden state h_c^(0) = tanh(W_in x_c + b_in + p_ctx). A static skip projection m_(x0,c) = W_x0 h_c^(0) is precomputed once per forward pass and re-injected at every step so deep message passing never washes out local cell constraints.",
+          text: "Before iterative propagation begins, PipsNet embeds the global 28-dim domino pool vector $p$ into a shared hidden context $p_{\\text{ctx}} = W_{\\text{pool}} p + b_{\\text{pool}}$ and fuses it into every cell's initial hidden state $h_c^{(0)} = \\tanh(W_{\\text{in}} x_c + b_{\\text{in}} + p_{\\text{ctx}})$. A static skip projection $m_{x0,c} = W_{x0} h_c^{(0)}$ is precomputed once per forward pass and re-injected at every step so deep message passing never washes out local cell constraints.",
         },
         {
           kind: "diagram",
@@ -124,25 +124,25 @@ export const pipsNetPaper: PaperDocument = {
    |  0.25 * W_reg    |   +-------------+   |  W_self + W_x0 h^(0) |
    +------------------+                     +----------------------+`,
           caption:
-            "Every cell aggregates six distinct channels at each recurrent step t = 0..T-1: self state, static input skip, global unplaced mean, region hyperedge siblings, same-region orthogonal neighbors, and cross-region orthogonal neighbors.",
+            "Every cell aggregates six distinct channels at each recurrent step $t = 0, \\dots, T-1$: self state, static input skip, global unplaced mean, region hyperedge siblings, same-region orthogonal neighbors, and cross-region orthogonal neighbors.",
         },
         {
           kind: "equation",
           label: "Message aggregation and update-gated transition",
           tex: "a_c^{(t)} = b_{\\text{msg}} + m_{\\text{self},c}^{(t)} + m_{x0,c} + W_{\\text{glob}} g^{(t)} + \\tfrac{1}{4}\\!\\sum_{j \\in \\mathcal{R}(c)\\setminus\\{c\\}} m_{\\text{reg},j}^{(t)} + \\tfrac{1}{4}\\!\\sum_{k \\in \\mathcal{N}_s(c)} m_{\\text{gs},k}^{(t)} + \\tfrac{1}{4}\\!\\sum_{k \\in \\mathcal{N}_d(c)} m_{\\text{gd},k}^{(t)}",
           caption:
-            "Region-sibling sums are computed in O(C·H) time by summing W_reg h_j^(t) once per region and subtracting self, avoiding quadratic pairwise loops inside large regions.",
+            "Region-sibling sums are computed in $O(C \\cdot H)$ time by summing $W_{\\text{reg}} h_j^{(t)}$ once per region and subtracting self, avoiding quadratic pairwise loops inside large regions.",
         },
         {
           kind: "equation",
           label: "Minimal GRU state update",
           tex: "z_c^{(t)} = \\sigma\\!\\left(W_z [h_c^{(t)} \\,\\|\\, a_c^{(t)}] + b_z\\right), \\quad \\tilde{h}_c^{(t)} = \\tanh\\!\\left(W_h [h_c^{(t)} \\,\\|\\, a_c^{(t)}] + b_h\\right), \\quad h_c^{(t+1)} = (1 - z_c^{(t)}) \\odot h_c^{(t)} + z_c^{(t)} \\odot \\tilde{h}_c^{(t)}",
           caption:
-            "Tying weights across all T recurrent iterations keeps parameter count invariant to reasoning depth. Initializing the update-gate bias b_z = −0.5 biases early training toward stable state retention before gates specialize.",
+            "Tying weights across all $T$ recurrent iterations keeps parameter count invariant to reasoning depth. Initializing the update-gate bias $b_z = -0.5$ biases early training toward stable state retention before gates specialize.",
         },
         {
           kind: "paragraph",
-          text: "Weight tying is a deliberate architectural trade for constraint satisfaction. Reasoning across a Pips board is an iterative fixed-point computation—similar in spirit to loopy belief propagation—where the same deduction rule applies whether a constraint is one hop or four hops away. Sharing one relational transition operator across T = 4 steps lets the Standard model propagate information across a 7-cell Hard board span without quadrupling its footprint.",
+          text: "Weight tying is a deliberate architectural trade for constraint satisfaction. Reasoning across a Pips board is an iterative fixed-point computation—similar in spirit to loopy belief propagation—where the same deduction rule applies whether a constraint is one hop or four hops away. Sharing one relational transition operator across $T = 4$ steps lets the Standard model propagate information across a 7-cell Hard board span without quadrupling its footprint.",
         },
       ],
     },
@@ -153,7 +153,7 @@ export const pipsNetPaper: PaperDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "After T message-passing rounds, two lightweight MLP heads decode the final cell embeddings h^(T) into actionable solver beliefs. The cell pip head maps each cell H -> H_P -> 7 logits representing the marginal belief over pips 0 through 6. Simultaneously, the edge pairing head predicts whether each undirected orthogonal edge e = (u, v) should be covered by a single domino.",
+          text: "After $T$ message-passing rounds, two lightweight MLP heads decode the final cell embeddings $h^{(T)}$ into actionable solver beliefs. The cell pip head maps each cell $H \\to H_P \\to 7$ logits representing the marginal belief over pips 0 through 6. Simultaneously, the edge pairing head predicts whether each undirected orthogonal edge $e = (u, v)$ should be covered by a single domino.",
         },
         {
           kind: "equation",
@@ -164,7 +164,7 @@ export const pipsNetPaper: PaperDocument = {
         },
         {
           kind: "paragraph",
-          text: "Factoring move scores over edges and endpoints avoids enumerating an intractable joint action head over all (edge × domino × orientation) combinations while remaining directly composable with symbolic legality masks. Even better, the decomposed probabilities double as PipsNet's live Neural Vision UI: every empty cell can display its argmax ghost pip and 7-bar probability histogram on hover, while every orthogonal edge renders a glowing purple bar proportional to σ(ℓ_edge,e).",
+          text: "Factoring move scores over edges and endpoints avoids enumerating an intractable joint action head over all $(\\text{edge} \\times \\text{domino} \\times \\text{orientation})$ combinations while remaining directly composable with symbolic legality masks. Even better, the decomposed probabilities double as PipsNet's live Neural Vision UI: every empty cell can display its argmax ghost pip and 7-bar probability histogram on hover, while every orthogonal edge renders a glowing purple bar proportional to $\\sigma(\\ell_{\\text{edge},e})$.",
         },
         {
           kind: "example",
@@ -189,22 +189,22 @@ export const MODEL_PRESETS = {
       blocks: [
         {
           kind: "paragraph",
-          text: "PipsNet requires no scraped puzzle corpus and no expensive solver to label training targets. Instead, the procedural generator constructs puzzles solution-first: it grows a connected polyomino by attaching N domino spots with neighbor-touch weighting (favoring compact, organic shapes), shuffles and assigns N unique double-6 dominoes with random 50/50 orientation flips, partitions the cells into contiguous regions biased toward crossing domino boundaries so regions couple multiple tiles, computes exact region constraints from the ground-truth pips, and greedily 6-colors the region adjacency graph.",
+          text: "PipsNet requires no scraped puzzle corpus and no expensive solver to label training targets. Instead, the procedural generator constructs puzzles solution-first: it grows a connected polyomino by attaching $N$ domino spots with neighbor-touch weighting (favoring compact, organic shapes), shuffles and assigns $N$ unique double-6 dominoes with random 50/50 orientation flips, partitions the cells into contiguous regions biased toward crossing domino boundaries so regions couple multiple tiles, computes exact region constraints from the ground-truth pips, and greedily 6-colors the region adjacency graph.",
         },
         {
           kind: "paragraph",
-          text: "Training exclusively on empty starting boards would leave the network brittle halfway through a solve. PipsNet therefore applies a partial-state exposure curriculum: 35% of training examples are empty boards, while 65% pre-place k ~ Uniform{1, ..., N−1} ground-truth dominoes before computing features. Mixed difficulty (35% Easy, 43% Medium, 22% Hard) and mixed rule sets (70% full NYT rules, 30% sum-only) keep gradients well-conditioned across board sizes.",
+          text: "Training exclusively on empty starting boards would leave the network brittle halfway through a solve. PipsNet therefore applies a partial-state exposure curriculum: 35% of training examples are empty boards, while 65% pre-place $k \\sim \\mathrm{Uniform}\\{1, \\dots, N-1\\}$ ground-truth dominoes before computing features. Mixed difficulty (35% Easy, 43% Medium, 22% Hard) and mixed rule sets (70% full NYT rules, 30% sum-only) keep gradients well-conditioned across board sizes.",
         },
         {
           kind: "equation",
           label: "Four-term multi-task training objective",
           tex: "\\mathcal{L} = \\mathcal{L}_{\\text{pip}} + 0.7\\,\\mathcal{L}_{\\text{edge-BCE}} + 0.7\\,\\mathcal{L}_{\\text{edge-cell}} + 0.8\\,\\mathcal{L}_{\\text{move}}, \\qquad \\mathcal{L}_{\\text{move}} = \\log\\!\\sum_{m \\in \\mathcal{M}} e^{S(m)} - \\log\\!\\sum_{m \\in \\mathcal{P}} e^{S(m)}",
           caption:
-            "Alongside cell pip cross-entropy and edge binary cross-entropy, L_edge-cell applies softmax cross-entropy across each cell's incident edges to enforce the 1-to-1 domino matching constraint, while L_move directly trains the factored move score to rank ground-truth placements P above all legal alternatives M.",
+            "Alongside cell pip cross-entropy and edge binary cross-entropy, $\\mathcal{L}_{\\text{edge-cell}}$ applies softmax cross-entropy across each cell's incident edges to enforce the 1-to-1 domino matching constraint, while $\\mathcal{L}_{\\text{move}}$ directly trains the factored move score to rank ground-truth placements $\\mathcal{P}$ above all legal alternatives $\\mathcal{M}$.",
         },
         {
           kind: "paragraph",
-          text: "Because there is no autograd runtime, PipsNet implements exact analytical backpropagation through time across all four loss terms, the |h_u − h_v| subgradient, every recurrent GRU and relational aggregation step, the static W_x0 skip connection, and both input encoders. The test suite verifies analytical gradients against centered finite differences (ε = 10^−3, relative error < 2%) across all four parameter presets. Training uses decoupled AdamW (β_1 = 0.9, β_2 = 0.999, weight decay 10^−4) with global L2 gradient clipping at 2.0. Offline pretraining runs 1,800 steps at batch size 16 (28,800 synthetic states) with a 40-step linear warmup to 0.0045 and cosine annealing to 0.0005, then quantizes parameters linearly into signed 16-bit integers with max quantization error under 10^−3.",
+          text: "Because there is no autograd runtime, PipsNet implements exact analytical backpropagation through time across all four loss terms, the $|h_u - h_v|$ subgradient, every recurrent GRU and relational aggregation step, the static $W_{x0}$ skip connection, and both input encoders. The test suite verifies analytical gradients against centered finite differences ($\\varepsilon = 10^{-3}$, relative error $< 2\\%$) across all four parameter presets. Training uses decoupled AdamW ($\\beta_1 = 0.9$, $\\beta_2 = 0.999$, weight decay $10^{-4}$) with global $L_2$ gradient clipping at $2.0$. Offline pretraining runs 1,800 steps at batch size 16 (28,800 synthetic states) with a 40-step linear warmup to $0.0045$ and cosine annealing to $0.0005$, then quantizes parameters linearly into signed 16-bit integers with max quantization error under $10^{-3}$.",
         },
       ],
     },
@@ -223,7 +223,7 @@ export const MODEL_PRESETS = {
         },
         {
           kind: "paragraph",
-          text: "At each search node, PipsNet executes one forward pass, enumerates all consistent placements per unplaced cell, and ranks candidates strictly by their factored score S(e, p_u, p_v). Cell selection follows Minimum Remaining Values (MRV)—picking the cell with the fewest legal moves—tie-broken by PipsNet's highest top-1 softmax confidence. When a branch hits a zero-candidate dead end, DFS backtracks cleanly; toggling Greedy Only caps branching at one try per node to expose the network's raw zero-backtrack accuracy directly.",
+          text: "At each search node, PipsNet executes one forward pass, enumerates all consistent placements per unplaced cell, and ranks candidates strictly by their factored score $S(e, p_u, p_v)$. Cell selection follows Minimum Remaining Values (MRV)—picking the cell with the fewest legal moves—tie-broken by PipsNet's highest top-1 softmax confidence. When a branch hits a zero-candidate dead end, DFS backtracks cleanly; toggling `Greedy Only` caps branching at one try per node to expose the network's raw zero-backtrack accuracy directly.",
         },
       ],
     },
@@ -254,11 +254,11 @@ Easy       |   4 - 5  |      43%       |     57%      |      5.27        |     2
 Medium     |   6 - 7  |      30%       |     60%      |     51.80        |     5.87       |  8.8x fewer  |  4.7x fewer
 Hard       |  8 - 10  |       3%       |     50%      |    128.13        |     7.73       | 16.6x fewer  |  8.2x fewer`,
           caption:
-            "Evaluated across 30 unseen fixed-seed puzzles per difficulty (21 full NYT rules + 9 sum-only, 600-node budget). PipsNet's advantage widens sharply with board complexity as multi-hop constraint coupling and domino-pool scarcity dominate.",
+            "Evaluated across 30 unseen fixed-seed puzzles per difficulty (21 full NYT rules + 9 sum-only, 600-node budget) via `scripts/bench.ts`. PipsNet's advantage widens sharply with board complexity as multi-hop constraint coupling and domino-pool scarcity dominate.",
         },
         {
           kind: "paragraph",
-          text: "Running training and evaluation inside an ES-module Web Worker turns the model from a static artifact into an interactive laboratory. Users can switch between Micro (4.6K), Standard (15.4K), Large (31.9K), and XL (55.9K) architectures, adjust AdamW learning rate, batch size, difficulty curriculum, and boundary rules, watch live EMA loss and Move/Edge/Pip accuracy curves climb in real time, and export or import quantized JSON checkpoints without leaving the tab. Because PipsNet evaluates each board state in pure CPU Float32 loops, very large custom architectures above 56K parameters would benefit from WebGPU or SIMD WASM kernels; within the 4.6K–55.9K regime, pure TypeScript typed arrays keep the entire solver transparent, portable, and self-contained.",
+          text: "Running training and evaluation inside an ES-module Web Worker turns the model from a static artifact into an interactive laboratory. Users can switch between Micro (4.6K), Standard (15.4K), Large (31.9K), and XL (55.9K) architectures, adjust AdamW learning rate, batch size, difficulty curriculum, and boundary rules, watch live EMA loss and Move/Edge/Pip accuracy curves climb in real time, and export or import quantized JSON checkpoints without leaving the tab. Because PipsNet evaluates each board state in pure CPU `Float32Array` loops, very large custom architectures above 56K parameters would benefit from WebGPU or SIMD WASM kernels; within the 4.6K–55.9K regime, pure TypeScript typed arrays keep the entire solver transparent, portable, and self-contained.",
         },
       ],
     },

@@ -1,5 +1,6 @@
 import { docsUrl } from "@jagger-ui/urls";
 import { renderSectionBlock } from "@jagger-ui/components/editorial/PaperBlocks";
+import PaperInlineText from "@jagger-ui/components/editorial/PaperInlineText";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -73,7 +74,9 @@ function PaperPage() {
             </Link>
             <p className="papers-kicker">{paper.categories.join(" / ")}</p>
             <h1>{paper.title}</h1>
-            <p className="paper-subtitle">{paper.subtitle}</p>
+            <p className="paper-subtitle">
+              <PaperInlineText text={paper.subtitle} />
+            </p>
             <div className="paper-byline">
               <span>{paper.authors.join(", ")}</span>
               <span>{paper.date}</span>
@@ -96,7 +99,9 @@ function PaperPage() {
             aria-labelledby="paper-abstract-title"
           >
             <h2 id="paper-abstract-title">Abstract</h2>
-            <p>{paper.abstract}</p>
+            <p>
+              <PaperInlineText text={paper.abstract} />
+            </p>
           </section>
 
           {paper.previewImage ? (
@@ -115,7 +120,9 @@ function PaperPage() {
                 <img src={paper.previewImage} alt={paper.previewAlt} />
               </button>
               <figcaption>
-                {paper.previewCaption ?? paper.previewAlt}
+                <PaperInlineText
+                  text={paper.previewCaption ?? paper.previewAlt}
+                />
               </figcaption>
             </figure>
           ) : null}

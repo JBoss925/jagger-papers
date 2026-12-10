@@ -14,7 +14,7 @@ export const rengineNarrative: NarrativePlan = {
   subtitle:
     "How a compact TypeScript scene-graph engine isolates transform hierarchies, delta-time component pipelines, swappable Canvas/React renderers, and live wireframe inspection.",
   abstract:
-    "Rengine is a deliberately small TypeScript rendering and game-engine sandbox focused on the mechanics that sit underneath game content: entities, folder-based transform hierarchies, ordered delta-time update components, renderer abstraction, and live debugging. Every entity carries local position, anchor, rotation, and scale alongside an ordered component list and a curried render function; a FolderEntity simply extends Entity with child ownership so transform composition and tree traversal stay completely uniform. The exact same stepped scene graph can render either through HTML5 Canvas 2D (with anchor/position wireframe overlays) or React DOM/CSS, while an immutable snapshot projects local and world transforms into a collapsible live tree inspector. A curated showcase of interactive demos—from an 18-segment Neon Serpent Hunt, 4-level Clockwork Orrery, Path Grid Festival, and 6-legged articulated Kinetic Spider Walker down to single-axis primitives—stress-tests every layer of the runtime.",
+    "Rengine is a deliberately small TypeScript rendering and game-engine sandbox focused on the mechanics that sit underneath game content: entities, folder-based transform hierarchies, ordered delta-time update components, renderer abstraction, and live debugging. Every entity carries local position, anchor, rotation, and scale alongside an ordered component list and a curried render function; a `FolderEntity` simply extends `Entity` with child ownership so transform composition and tree traversal stay completely uniform. The exact same stepped scene graph can render either through HTML5 Canvas 2D (with anchor/position wireframe overlays) or React DOM/CSS, while an immutable snapshot projects local and world transforms into a collapsible live tree inspector. A curated showcase of interactive demos—from an 18-segment Neon Serpent Hunt, 4-level Clockwork Orrery, Path Grid Festival, and 6-legged articulated Kinetic Spider Walker down to single-axis primitives—stress-tests every layer of the runtime.",
   sections: [
     richChapter(
       "motivation",
@@ -63,7 +63,7 @@ type Entity = {
 
 type FolderEntity = Entity & { entities: Entity[] };
 type Scene        = { name: string; entities: Entity[] };`,
-          "Making FolderEntity a subtype of Entity means updating, transforming, and rendering walk one uniform tree instead of juggling separate node APIs.",
+          "Making `FolderEntity` a subtype of `Entity` means updating, transforming, and rendering walk one uniform tree instead of juggling separate node APIs.",
           "typescript",
         ),
       ],
@@ -76,7 +76,7 @@ type Scene        = { name: string; entities: Entity[] };`,
       "Folder Hierarchies and Local-to-World Math",
       [
         p(
-          "Rengine's central mathematical object is the local-to-world transform. Every entity owns four local properties: position p_e, pivot anchor a_e, rotation r_e, and scale s_e. Rather than inventing a separate TransformNode hierarchy, a FolderEntity acts as an ordinary entity that owns children and applies its composed transform before any child is drawn—and can optionally recenter its origin around the geometric bounds of its children.",
+          "Rengine's central mathematical object is the local-to-world transform. Every entity owns four local properties: position $p_e$, pivot anchor $a_e$, rotation $r_e$, and scale $s_e$. Rather than inventing a separate `TransformNode` hierarchy, a `FolderEntity` acts as an ordinary entity that owns children and applies its composed transform before any child is drawn—and can optionally recenter its origin around the geometric bounds of its children.",
         ),
         eq(
           "Local transform and parent-before-local composition",
@@ -95,7 +95,7 @@ type Scene        = { name: string; entities: Entity[] };`,
           "Separating local and world space lets a 4-level planetary system or a 3-joint articulated leg compose cleanly without manual trigonometry in every leaf.",
         ),
         p(
-          "Anchor convention is where most subtle hierarchy bugs hide—and building articulated demos like the Kinetic Spider Walker and Spirograph Epicycle Loom puts that contract under a microscope. In Rengine's BoxRenderer, rotation pivots position around anchor. For a free-roaming self-spinning box (like a snake segment or firefly), setting anchor = position rotates the box cleanly around its own center. For an articulated joint folder spanning length L from a parent pivot, the child joint folder sits at local position = (L, 0) with anchor = (0, 0), and its drawn strut spans back from the tip at (-L/2, 0) with anchor = (0, 0)—keeping every hip, knee, and epicycle pin locked together at all angles.",
+          "Anchor convention is where most subtle hierarchy bugs hide—and building articulated demos like the Kinetic Spider Walker and Spirograph Epicycle Loom puts that contract under a microscope. In Rengine's `BoxRenderer`, rotation pivots `position` around `anchor`. For a free-roaming self-spinning box (like a snake segment or firefly), setting `anchor = position` rotates the box cleanly around its own center. For an articulated joint folder spanning length $L$ from a parent pivot, the child joint folder sits at local `position = (L, 0)` with `anchor = (0, 0)`, and its drawn strut spans back from the tip at `(-L/2, 0)` with `anchor = (0, 0)`—keeping every hip, knee, and epicycle pin locked together at all angles.",
         ),
       ],
       {
@@ -112,7 +112,7 @@ type Scene        = { name: string; entities: Entity[] };`,
       "Delta-Time Component Pipelines and Loop Scheduling",
       [
         p(
-          "Rengine skips the complexity of a data-oriented ECS with archetype tables and query planners. Instead, each entity carries an ordered list of small deterministic component functions. On every tick, each component receives elapsed delta time, the current entity, the active scene, and the previous engine state, and explicitly returns the next [entity, engineState] pair.",
+          "Rengine skips the complexity of a data-oriented ECS with archetype tables and query planners. Instead, each entity carries an ordered list of small deterministic component functions. On every tick, each component receives elapsed delta time, the current entity, the active scene, and the previous engine state, and explicitly returns the next `[entity, engineState]` pair.",
         ),
         flow(
           "The frame sequence",
@@ -123,7 +123,7 @@ type Scene        = { name: string; entities: Entity[] };`,
             "Global update",
             "Render & retain",
           ],
-          "Whether driven by requestAnimationFrame or a fixed interval scheduler, every frame runs the exact same state-to-render pipeline.",
+          "Whether driven by `requestAnimationFrame` or a fixed interval scheduler, every frame runs the exact same state-to-render pipeline.",
         ),
         eq(
           "Ordered component chain and frame step",
@@ -153,7 +153,7 @@ kinematic leg: drive hip + knee FolderEntity angles from tripod gait phase`,
       "Swappable Renderers and Live Tree Snapshots",
       [
         p(
-          "Renderers in Rengine never own simulation state—they are pure curried projections from EngineState and Entity into a target surface. The exact same scene graph can draw imperatively onto an HTML5 2D Canvas or return absolutely positioned React elements with CSS transforms.",
+          "Renderers in Rengine never own simulation state—they are pure curried projections from `EngineState` and `Entity` into a target surface. The exact same scene graph can draw imperatively onto an HTML5 2D Canvas or return absolutely positioned React elements with CSS transforms.",
         ),
         eq(
           "Renderer and inspector snapshot contracts",
@@ -189,7 +189,7 @@ ctx.restore()`,
           "typescript",
         ),
         p(
-          "Inside the browser playground, you can zoom from 0.1× to 2×, flip wireframes on to verify pivots, collapse folders, and toggle any node between Local and World coordinate readouts. When you switch scenes, collapsed-ID and coordinate-mode UI sets filter against the new scene's node IDs so stale state never leaks across demos.",
+          "Inside the browser playground, you can zoom from $0.1\\times$ to $2\\times$, flip wireframes on to verify pivots, collapse folders, and toggle any node between `Local` and `World` coordinate readouts. When you switch scenes, collapsed-ID and coordinate-mode UI sets filter against the new scene's node IDs so stale state never leaks across demos.",
         ),
       ],
       {
@@ -232,7 +232,7 @@ ctx.restore()`,
           "Each top showcase exercises multi-level transform composition, stateful components, or coordinated multi-entity motion—while staying 100% inspectable in the tree.",
         ),
         p(
-          "Because every single one of those scenes—even the slithering snake, the 6-legged spider walker, and the 4-level planetary orrery—is constructed strictly from Rengine's plain Box entities, FolderEntity hierarchies, and delta-time components, flipping wireframes on or expanding the runtime tree lets you inspect every single joint angle and world coordinate live.",
+          "Because every single one of those scenes—even the slithering snake, the 6-legged spider walker, and the 4-level planetary orrery—is constructed strictly from Rengine's plain Box entities, `FolderEntity` hierarchies, and delta-time components, flipping wireframes on or expanding the runtime tree lets you inspect every single joint angle and world coordinate live.",
         ),
       ],
     ),
@@ -244,7 +244,7 @@ ctx.restore()`,
           "Rengine purposefully stops short of trying to be Unity or PixiJS. There is no collision solver, asset loader, WebGL sprite batcher, audio mixer, or serialization format. Keeping the surface area small is what makes the entire engine readable in one sitting.",
         ),
         bullets([
-          "FolderEntity keeps hierarchy traversal tiny and intuitive, though a production 3D engine would use flat contiguous transform matrices and dirty flags.",
+          "`FolderEntity` keeps hierarchy traversal tiny and intuitive, though a production 3D engine would use flat contiguous transform matrices and dirty flags.",
           "Ordered component functions are crystal clear in the inspector, whereas thousands of entities at 120 Hz would eventually push toward a data-oriented ECS.",
           "Maintaining both Canvas and React renderers proves the renderer abstraction works cleanly, even if Canvas is clearly the better path for dense animation and wireframe markers.",
         ]),

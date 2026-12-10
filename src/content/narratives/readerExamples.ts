@@ -125,13 +125,13 @@ Click
 
 export const detailCaptions: Record<string, string> = {
   liveboard:
-    "S_r is the saved canvas state before operation op_r. invert computes its inverse, the operation that restores the affected state for undo.",
+    "$S_r$ is the saved canvas state before operation $\\mathrm{op}_r$. `invert` computes its inverse, the operation that restores the affected state for undo.",
   hearth:
-    "The E terms estimate energy in high, low, and mid bands at sample time n. Epsilon protects the denominator near silence; B is the resulting brightness proxy.",
+    "The $E$ terms estimate energy in high, low, and mid bands at sample time $n$. $\\epsilon$ protects the denominator near silence; $B$ is the resulting brightness proxy.",
   "genetic-ts":
-    "The genome g contains horizontal velocity v_x and vertical velocity v_y. These two values determine the launch, not subsequent steering.",
+    "The genome $g$ contains horizontal velocity $v_x$ and vertical velocity $v_y$. These two values determine the launch, not subsequent steering.",
   rengine:
-    "W_e is the child's world transform, W_parent its parent's world transform, and M_e its local transform. Composition uses the parent-before-local order shown in the equation.",
+    "$W_e$ is the child's world transform, $W_{\\mathrm{parent}}$ its parent's world transform, and $M_e$ its local transform. Composition uses the parent-before-local order shown in the equation.",
   "tsxlight-renderer":
-    "For user u, renderer R_u contains DOM shell D_u, component tree C_u, active page P_u, and callback table K_u.",
+    "For user $u$, renderer $R_u$ contains DOM shell $D_u$, component tree $C_u$, active page $P_u$, and callback table $K_u$.",
 };

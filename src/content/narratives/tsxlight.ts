@@ -14,14 +14,14 @@ export const tsxlightNarrative: NarrativePlan = {
   subtitle:
     "What happens when you keep React-style TSX authoring syntax, throw out client-side component state, and let the server own every user's component tree, page lifecycle, and callbacks over sockets.",
   abstract:
-    "TSXLight Renderer is a server-owned UI rendering experiment for web and Electron shells. Instead of shipping a client framework that hydrates components and keeps event closures in browser memory, TSXLight supplies a custom JSX factory that renders component trees server-side inside JSDOM, registers every event prop in a per-user, per-page callback table, and delivers plain HTML plus a thin socket bridge to the client. Each connected user receives an isolated renderer instance R_u = (D_u, C_u, P_u, K_u) managed by UserManager and PageManager, keeping DOM shells, component instances, viewport dimensions, and active callbacks strictly disjoint across sessions. Clicks and input events travel back over Socket.io as addressed identities, mutate server state in one ordered transaction, regenerate the page's callback table to eliminate stale-DOM handlers, and push the fresh shell—demonstrated in the Juice Messenger application.",
+    "TSXLight Renderer is a server-owned UI rendering experiment for web and Electron shells. Instead of shipping a client framework that hydrates components and keeps event closures in browser memory, TSXLight supplies a custom JSX factory that renders component trees server-side inside JSDOM, registers every event prop in a per-user, per-page callback table, and delivers plain HTML plus a thin socket bridge to the client. Each connected user receives an isolated renderer instance $R_u = (D_u, C_u, P_u, K_u)$ managed by `UserManager` and `PageManager`, keeping DOM shells, component instances, viewport dimensions, and active callbacks strictly disjoint across sessions. Clicks and input events travel back over Socket.io as addressed identities, mutate server state in one ordered transaction, regenerate the page's callback table to eliminate stale-DOM handlers, and push the fresh shell—demonstrated in the Juice Messenger application.",
   sections: [
     richChapter(
       "motivation",
       "Inverting React: Server-Owned Component Trees",
       [
         p(
-          "In standard React, the browser owns the component tree: component instances live in client memory, hooks update client state, and onClick props are ordinary JavaScript closures sitting right next to the DOM node. TSXLight asks a deliberately inverted question: what if you kept TSX authoring syntax, yet moved component instances, mutable state, page navigation, and event handlers completely onto the server?",
+          "In standard React, the browser owns the component tree: component instances live in client memory, hooks update client state, and `onClick` props are ordinary JavaScript closures sitting right next to the DOM node. TSXLight asks a deliberately inverted question: what if you kept TSX authoring syntax, yet moved component instances, mutable state, page navigation, and event handlers completely onto the server?",
         ),
         flow(
           "TSXLight Renderer at a glance",
@@ -44,7 +44,7 @@ export const tsxlightNarrative: NarrativePlan = {
       "Custom JSX Factory and Server-Side Tree Rendering",
       [
         p(
-          "TSXLight separates TSX syntax from React's runtime completely. Its custom JSX factory creates plain element records for intrinsic HTML tags and component records for server-resident classes. A component object lives on the server, owns mutable state, implements render(), and can opt into saveState(), loadState(), and afterRender() lifecycle hooks.",
+          "TSXLight separates TSX syntax from React's runtime completely. Its custom JSX factory creates plain element records for intrinsic HTML tags and component records for server-resident classes. A component object lives on the server, owns mutable state, implements `render()`, and can opt into `saveState()`, `loadState()`, and `afterRender()` lifecycle hooks.",
         ),
         code(
           "Server component contract and TSX usage",
@@ -59,11 +59,11 @@ export const tsxlightNarrative: NarrativePlan = {
 
 // Inside render():
 <button onClick={this.increment}>{this.state.count}</button>`,
-          "Authoring looks familiar, yet the button's onClick function never leaves Node—rendering registers it server-side and emits only a callback identity into the HTML shell.",
+          "Authoring looks familiar, yet the button's `onClick` function never leaves Node—rendering registers it server-side and emits only a callback identity into the HTML shell.",
           "typescript",
         ),
         p(
-          "To produce a view, the renderer walks the tree recursively inside a JSDOM shell: null and false disappear, primitives are HTML-escaped, arrays concatenate their children, style objects flatten into CSS strings, and any event-style prop is diverted into CallbackManager instead of being written as raw inline logic.",
+          "To produce a view, the renderer walks the tree recursively inside a JSDOM shell: `null` and `false` disappear, primitives are HTML-escaped, arrays concatenate their children, style objects flatten into CSS strings, and any event-style prop is diverted into `CallbackManager` instead of being written as raw inline logic.",
         ),
         code(
           "Recursive server render walk",
@@ -103,12 +103,12 @@ export const tsxlightNarrative: NarrativePlan = {
       "Per-User Renderer Isolation and Page Lifecycle",
       [
         p(
-          "The second you put component trees on a server, a single global tree breaks—two connected users would stomp on each other's pages, clicks, and viewport sizes. TSXLight solves this with strict per-user renderer instances. UserManager maps each authenticated user to a dedicated renderer ID, and PageManager tracks each renderer's active page and per-page component instances separately.",
+          "The second you put component trees on a server, a single global tree breaks—two connected users would stomp on each other's pages, clicks, and viewport sizes. TSXLight solves this with strict per-user renderer instances. `UserManager` maps each authenticated user to a dedicated renderer ID, and `PageManager` tracks each renderer's active page and per-page component instances separately.",
         ),
         eq(
           "Per-user renderer isolation and page state",
           "R_u = (D_u, C_u, P_u, K_u), \\qquad u_1 \\ne u_2 \\implies R_{u_1} \\cap R_{u_2} = \\varnothing, \\qquad \\mathrm{State} = \\{(rendererId, pageId) \\mapsto instance\\}",
-          "Each user gets their own DOM shell D_u, component tree C_u, active page P_u, and callback table K_u—nothing leaks across sessions.",
+          "Each user gets their own DOM shell $D_u$, component tree $C_u$, active page $P_u$, and callback table $K_u$—nothing leaks across sessions.",
         ),
         code(
           "Ordered page transition lifecycle",
@@ -122,9 +122,9 @@ export const tsxlightNarrative: NarrativePlan = {
           "text",
         ),
         bullets([
-          "UserManager controls session-to-renderer mapping and can enforce limits on duplicate concurrent connections per user.",
-          "ScreenSizeManager tracks viewport dimensions per user so responsive server components never let one client resize another user's layout.",
-          "Page definitions act as shared blueprints while live instances belong strictly to one (rendererId, pageId) pair.",
+          "`UserManager` controls session-to-renderer mapping and can enforce limits on duplicate concurrent connections per user.",
+          "`ScreenSizeManager` tracks viewport dimensions per user so responsive server components never let one client resize another user's layout.",
+          "Page definitions act as shared blueprints while live instances belong strictly to one `(rendererId, pageId)` pair.",
         ]),
       ],
       {
@@ -142,7 +142,7 @@ export const tsxlightNarrative: NarrativePlan = {
       "Callback Addressing and the Socket Event Protocol",
       [
         p(
-          "Because the browser cannot close over server functions, every interactive element carries a four-part callback address instead: (userId, pageId, elementId, eventName). On the server, CallbackManager maps that key to the exact executable function and its recorded this-binding.",
+          "Because the browser cannot close over server functions, every interactive element carries a four-part callback address instead: `(userId, pageId, elementId, eventName)`. On the server, `CallbackManager` maps that key to the exact executable function and its recorded `this`-binding.",
         ),
         eq(
           "Callback table and active-page guard",

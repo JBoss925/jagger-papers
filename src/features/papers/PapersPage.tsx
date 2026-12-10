@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { papers } from "../../content/papers";
 import PaperPreview from "@jagger-ui/components/editorial/PaperPreview";
+import PaperInlineText from "@jagger-ui/components/editorial/PaperInlineText";
 import EditorialHeader from "@jagger-ui/components/editorial/EditorialHeader";
 import { usePapersTheme } from "@jagger-ui/hooks/usePapersTheme";
 import { usePapersScrollTop } from "@jagger-ui/hooks/usePapersScrollTop";
@@ -66,7 +67,9 @@ function PapersPage() {
                   <span>{paper.categories[0]}</span>
                 </div>
                 <h2>{paper.title}</h2>
-                <p>{paper.description}</p>
+                <p>
+                  <PaperInlineText text={paper.description} />
+                </p>
                 <div className="paper-tag-row">
                   {paper.tags.slice(0, 5).map((tag) => (
                     <span key={tag}>{tag}</span>
