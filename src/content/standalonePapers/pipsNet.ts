@@ -109,22 +109,13 @@ export const pipsNetPaper: PaperDocument = {
           text: "Before iterative propagation begins, PipsNet embeds the global 28-dim domino pool vector $p$ into a shared hidden context $p_{\\text{ctx}} = W_{\\text{pool}} p + b_{\\text{pool}}$ and fuses it into every cell's initial hidden state $h_c^{(0)} = \\tanh(W_{\\text{in}} x_c + b_{\\text{in}} + p_{\\text{ctx}})$. A static skip projection $m_{x0,c} = W_{x0} h_c^{(0)}$ is precomputed once per forward pass and re-injected at every step so deep message passing never washes out local cell constraints.",
         },
         {
-          kind: "diagram",
-          label: "Multi-relational message flow per recurrent step",
-          body: `          Global Unplaced Pool g^(t) = mean_{c in U} h_c^(t)
-                                |  W_glob
-                                v
-   +------------------+   +-------------+   +----------------------+
-   | Same-Region Nbrs |-->|             |<--| Cross-Region Nbrs    |
-   |   0.25 * W_gs    |   |   Cell c    |   |     0.25 * W_gd      |
-   +------------------+   |  Minimal    |   +----------------------+
-                          |  GRU Update |
-   +------------------+   |  h^(t) ->   |   +----------------------+
-   | Region Siblings  |-->|  h^(t+1)    |<--| Self + Input Skip    |
-   |  0.25 * W_reg    |   +-------------+   |  W_self + W_x0 h^(0) |
-   +------------------+                     +----------------------+`,
-          caption:
-            "Every cell aggregates six distinct channels at each recurrent step $t = 0, \\dots, T-1$: self state, static input skip, global unplaced mean, region hyperedge siblings, same-region orthogonal neighbors, and cross-region orthogonal neighbors.",
+          kind: "graph",
+          graph: {
+            kind: "pipsnet-mpnn",
+            title: "Multi-relational message flow per recurrent step",
+            description:
+              "Every cell aggregates six distinct channels at each recurrent step $t = 0, \\dots, T-1$: self state, static input skip, global unplaced mean, region hyperedge siblings, same-region orthogonal neighbors, and cross-region orthogonal neighbors.",
+          },
         },
         {
           kind: "equation",
