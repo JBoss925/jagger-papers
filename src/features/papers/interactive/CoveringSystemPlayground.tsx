@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import {
-  SYSTEM_O_CONGS,
   TOY_COVERING_SYSTEM,
+  type SystemOEditionId,
   findAllCoveringSystemO,
   formatFactorization,
+  getEditionData,
   modPos,
   traceCoverTree,
 } from "./erdos273Data";
@@ -19,6 +20,7 @@ const QUICK_PRESETS: Array<{ label: string; value: string }> = [
 ];
 
 export default function CoveringSystemPlayground() {
+  const [edition, setEdition] = useState<SystemOEditionId>("compact252");
   const [mode, setMode] = useState<PlaygroundMode>("system-o");
   const [rawInput, setRawInput] = useState<string>("273");
   const [toyEnabled, setToyEnabled] = useState<boolean[]>([
@@ -31,6 +33,8 @@ export default function CoveringSystemPlayground() {
   const [toyResidues, setToyResidues] = useState<number[]>(
     TOY_COVERING_SYSTEM.map((c) => c.r),
   );
+
+  const ed = useMemo(() => getEditionData(edition), [edition]);
 
   const parsedN = useMemo(() => {
     const cleaned = rawInput.replace(/[,\s_]/g, "");
@@ -58,8 +62,8 @@ export default function CoveringSystemPlayground() {
         };
       }
       const k = (effectiveN - 1n) / 2n;
-      const trace = traceCoverTree(k);
-      const allHits = findAllCoveringSystemO(k);
+      const trace = traceCoverTree(k, edition);
+      const allHits = findAllCoveringSystemO(k, edition);
       return {
         kind: "odd-mapped" as const,
         n: effectiveN,
@@ -69,17 +73,16 @@ export default function CoveringSystemPlayground() {
       };
     }
 
-    const trace = traceCoverTree(effectiveN);
-    const allHits = findAllCoveringSystemO(effectiveN);
+    const trace = traceCoverTree(effectiveN, edition);
+    const allHits = findAllCoveringSystemO(effectiveN, edition);
     return {
       kind: "system-o" as const,
       n: effectiveN,
       trace,
       allHits,
     };
-  }, [mode, effectiveN]);
+  }, [mode, effectiveN, edition]);
 
-  // 24-integer calendar strip starting at 0 (or around small n)
   const calendarDays = useMemo(() => {
     return Array.from({ length: 24 }, (_, i) => {
       const day = BigInt(i);
@@ -87,7 +90,7 @@ export default function CoveringSystemPlayground() {
         if (i % 2 === 0) {
           return { day: i, modLabel: "mod 2", primeLabel: "p=3", isEven: true };
         }
-        const t = traceCoverTree(BigInt((i - 1) / 2));
+        const t = traceCoverTree(BigInt((i - 1) / 2), edition);
         return {
           day: i,
           modLabel: `mod ${2 * t.q}`,
@@ -95,7 +98,7 @@ export default function CoveringSystemPlayground() {
           isEven: false,
         };
       }
-      const t = traceCoverTree(day);
+      const t = traceCoverTree(day, edition);
       return {
         day: i,
         modLabel: `mod ${t.q}`,
@@ -103,9 +106,8 @@ export default function CoveringSystemPlayground() {
         isEven: false,
       };
     });
-  }, [mode]);
+  }, [mode, edition]);
 
-  // Mini {2,3,4,6,12} sandbox coverage on 0..11
   const toyCoverage = useMemo(() => {
     const days = Array.from({ length: 12 }, (_, d) => {
       const hits: number[] = [];
@@ -134,7 +136,7 @@ export default function CoveringSystemPlayground() {
   const winningCong =
     analysis.kind === "even-shortcut"
       ? null
-      : SYSTEM_O_CONGS[analysis.trace.leafIdx];
+      : ed.congs[analysis.trace.leafIdx];
 
   return (
     <figure
@@ -148,9 +150,9 @@ export default function CoveringSystemPlayground() {
           </p>
           <h3 className="e558-lab__title">
             {mode === "system-o"
-              ? "Test Any Integer Against All 432 Verified System O Congruences"
+              ? `Test Any Integer Against All ${ed.summary.congruences} Verified System O Congruences (max p = ${ed.summary.maxPrime.toLocaleString()})`
               : mode === "no-five"
-                ? "Test Any Integer Against the 433-Congruence No-p=5 Covering System"
+                ? `Test Any Integer Against the ${ed.summary.avoidingFiveCongruences}-Congruence No-p=5 Covering System`
                 : "Interactive {2, 3, 4, 6, 12} Repeating-Alarm Sandbox"}
           </h3>
         </div>
@@ -162,7 +164,7 @@ export default function CoveringSystemPlayground() {
             className={`e558-btn${mode === "system-o" ? " is-active" : ""}`}
             onClick={() => setMode("system-o")}
           >
-            System O (432, p ≥ 7)
+            System O ({ed.summary.congruences}, p ≥ 7)
           </button>
           <button
             type="button"
@@ -171,7 +173,7 @@ export default function CoveringSystemPlayground() {
             className={`e558-btn${mode === "no-five" ? " is-active" : ""}`}
             onClick={() => setMode("no-five")}
           >
-            No-p=5 Full ℤ (433)
+            No-p=5 Full ℤ ({ed.summary.avoidingFiveCongruences})
           </button>
           <button
             type="button"
@@ -292,6 +294,25 @@ export default function CoveringSystemPlayground() {
       ) : (
         <>
           <div className="e558-toolbar">
+            <div className="e558-lab__tabs" aria-label="Verified System O witness edition">
+              <button
+                type="button"
+                className={`e558-btn${edition === "compact252" ? " is-active" : ""}`}
+                onClick={() => setEdition("compact252")}
+              >
+                ★ Compact Record: 252 mods (max p = 604,801)
+              </button>
+              <button
+                type="button"
+                className={`e558-btn${edition === "original432" ? " is-active" : ""}`}
+                onClick={() => setEdition("original432")}
+              >
+                Original: 432 mods (max p = 121,080,961)
+              </button>
+            </div>
+          </div>
+
+          <div className="e558-toolbar">
             <div className="e273-input-row" style={{ flex: "1 1 320px" }}>
               <label
                 htmlFor="e273-integer-input"
@@ -406,14 +427,15 @@ export default function CoveringSystemPlayground() {
                     n = {analysis.n.toString()} ≡ 0 (mod 2)
                   </h4>
                   <p>
-                    In our 433-congruence No-<em>p</em>=5 system, every even integer{" "}
-                    <code className="paper-inline-code">n = 2k</code> is caught instantly by{" "}
-                    <code className="paper-inline-code">x ≡ 0 (mod 2)</code> (from prime{" "}
-                    <code className="paper-inline-code">p = 3</code>, since{" "}
-                    <code className="paper-inline-code">p − 1 = 2</code>), while all odd integers
-                    route through our 432-congruence System O with primes{" "}
-                    <code className="paper-inline-code">p ≥ 7</code> — strictly avoiding{" "}
-                    <code className="paper-inline-code">p = 5 (m = 4)</code>!
+                    In our {ed.summary.avoidingFiveCongruences}-congruence No-<em>p</em>=5 system,
+                    every even integer <code className="paper-inline-code">n = 2k</code> is caught
+                    instantly by <code className="paper-inline-code">x ≡ 0 (mod 2)</code> (from
+                    prime <code className="paper-inline-code">p = 3</code>), while all odd integers
+                    route through System O with primes{" "}
+                    <code className="paper-inline-code">
+                      7 ≤ p ≤ {ed.summary.maxPrime.toLocaleString()}
+                    </code>{" "}
+                    — strictly avoiding <code className="paper-inline-code">p = 5 (m = 4)</code>!
                   </p>
                   <div className="e558-stat-grid">
                     <div className="e558-stat">
@@ -444,7 +466,8 @@ export default function CoveringSystemPlayground() {
                     <div className="e558-stat">
                       <span>Half-Modulus q</span>
                       <strong>
-                        q = {analysis.trace.q.toLocaleString()} (#{analysis.trace.leafIdx + 1}/432)
+                        q = {analysis.trace.q.toLocaleString()} (#{analysis.trace.leafIdx + 1}/
+                        {ed.summary.congruences})
                       </strong>
                     </div>
                     <div className="e558-stat">
@@ -455,7 +478,9 @@ export default function CoveringSystemPlayground() {
                     </div>
                     <div className="e558-stat">
                       <span>Overlapping Hits</span>
-                      <strong>{analysis.allHits.length} of 432</strong>
+                      <strong>
+                        {analysis.allHits.length} of {ed.summary.congruences}
+                      </strong>
                     </div>
                   </div>
                   <p>
@@ -491,12 +516,13 @@ export default function CoveringSystemPlayground() {
       )}
 
       <figcaption>
-        <strong>Live Covering System &amp; Even/Odd Split Playground.</strong> Backed by all{" "}
-        <code className="paper-inline-code">432</code> real System O congruences from{" "}
-        <code className="paper-inline-code">273/data/system_O_verified.json</code>. Every integer
-        you type — even negative or 12-digit numbers — is traced live through our Lean-verified{" "}
-        <code className="paper-inline-code">CoverTree</code> to an exact covering congruence and its
-        17-smooth prime <code className="paper-inline-code">p = 2q + 1 ≥ 7</code>.
+        <strong>Live Covering System &amp; Even/Odd Split Playground.</strong> Toggle between our
+        new <strong>Compact System O Record</strong> (252 congruences,{" "}
+        <code className="paper-inline-code">max p = 604,801</code>,{" "}
+        <code className="paper-inline-code">SystemOCompact.lean</code>) and our original 432-congruence
+        certificate (<code className="paper-inline-code">SystemO.lean</code>). Every integer you
+        type is traced live through the verified <code className="paper-inline-code">CoverTree</code>{" "}
+        to an exact 17-smooth prime <code className="paper-inline-code">p = 2q + 1 ≥ 7</code>.
       </figcaption>
     </figure>
   );

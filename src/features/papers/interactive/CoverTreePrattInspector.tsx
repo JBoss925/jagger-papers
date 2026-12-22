@@ -1,12 +1,10 @@
 import { useMemo, useState } from "react";
 import {
   BASE_PRATT_STEPS,
-  FEATURED_PRATT_QS,
-  SYSTEM_O_CONGS,
-  SYSTEM_O_SUMMARY,
-  SYSTEM_O_TREE,
   type CompactCoverTree,
+  type SystemOEditionId,
   formatFactorization,
+  getEditionData,
   traceCoverTree,
   verifyPrattCertificate,
 } from "./erdos273Data";
@@ -35,13 +33,16 @@ function computeSubtreeMeta(node: CompactCoverTree): SubtreeMeta {
   return { nodes, leaves, maxDepth };
 }
 
-function getNodeAtPath(path: number[]): {
+function getNodeAtPath(
+  rootTree: CompactCoverTree,
+  path: number[],
+): {
   node: CompactCoverTree;
   M: bigint;
   rem: bigint;
   crumbs: Array<{ label: string; path: number[] }>;
 } {
-  let node: CompactCoverTree = SYSTEM_O_TREE;
+  let node: CompactCoverTree = rootTree;
   let M = 1n;
   let rem = 0n;
   const crumbs: Array<{ label: string; path: number[] }> = [
@@ -65,22 +66,36 @@ function getNodeAtPath(path: number[]): {
 }
 
 export default function CoverTreePrattInspector() {
+  const [edition, setEdition] = useState<SystemOEditionId>("compact252");
   const [tab, setTab] = useState<InspectorTab>("tree");
   const [treePath, setTreePath] = useState<number[]>([]);
   const [jumpInput, setJumpInput] = useState<string>("273");
   const [selectedPrattKind, setSelectedPrattKind] = useState<"base" | "systemO">(
     "systemO",
   );
-  const [selectedBaseIdx, setSelectedBaseIdx] = useState<number>(5); // p = 17
-  const [selectedCongIdx, setSelectedCongIdx] = useState<number>(
-    SYSTEM_O_CONGS.length - 1, // p = 121,080,961 (largest!)
-  );
+  const [selectedBaseIdx, setSelectedBaseIdx] = useState<number>(5);
+  const [selectedCongIdx, setSelectedCongIdx] = useState<number>(251); // max prime of compact252 = 604,801
 
-  const currentTree = useMemo(() => getNodeAtPath(treePath), [treePath]);
+  const ed = useMemo(() => getEditionData(edition), [edition]);
+
+  const switchEdition = (next: SystemOEditionId) => {
+    setEdition(next);
+    setTreePath([]);
+    const nextData = getEditionData(next);
+    setSelectedPrattKind("systemO");
+    setSelectedCongIdx(nextData.congs.length - 1);
+  };
+
+  const currentTree = useMemo(
+    () => getNodeAtPath(ed.tree, treePath),
+    [ed.tree, treePath],
+  );
   const currentMeta = useMemo(
     () => computeSubtreeMeta(currentTree.node),
     [currentTree.node],
   );
+
+  const safeCongIdx = Math.min(selectedCongIdx, ed.congs.length - 1);
 
   const prattTarget = useMemo(() => {
     if (selectedPrattKind === "base") {
@@ -93,15 +108,15 @@ export default function CoverTreePrattInspector() {
         factors: bp.factors,
       };
     }
-    const c = SYSTEM_O_CONGS[selectedCongIdx] ?? SYSTEM_O_CONGS[0];
+    const c = ed.congs[safeCongIdx] ?? ed.congs[0];
     return {
-      label: `System O #${selectedCongIdx + 1}/432 (q = ${c[0].toLocaleString()})`,
+      label: `${ed.summary.label} #${safeCongIdx + 1}/${ed.summary.congruences} (q = ${c[0].toLocaleString()})`,
       q: c[0],
       p: 2 * c[0] + 1,
       a: c[2],
       factors: c[3],
     };
-  }, [selectedPrattKind, selectedBaseIdx, selectedCongIdx]);
+  }, [selectedPrattKind, selectedBaseIdx, safeCongIdx, ed]);
 
   const prattResult = useMemo(
     () =>
@@ -116,7 +131,7 @@ export default function CoverTreePrattInspector() {
   const handleTraceJump = () => {
     const cleaned = jumpInput.replace(/[,\s_]/g, "");
     if (!/^-?\d+$/.test(cleaned)) return;
-    const trace = traceCoverTree(BigInt(cleaned));
+    const trace = traceCoverTree(BigInt(cleaned), edition);
     setTreePath(trace.steps.map((s) => s.branchIdx));
   };
 
@@ -129,7 +144,7 @@ export default function CoverTreePrattInspector() {
   return (
     <figure
       className="e558-lab"
-      aria-label="Interactive 1,880-Node CoverTree and Pratt Primality Certificate Inspector"
+      aria-label="Interactive Adaptive CoverTree and Pratt Primality Certificate Inspector"
     >
       <div className="e558-lab__header">
         <div>
@@ -138,8 +153,8 @@ export default function CoverTreePrattInspector() {
           </p>
           <h3 className="e558-lab__title">
             {tab === "tree"
-              ? "1,880-Node Adaptive CoverTree (Certifying 15,437,822,400 Residues)"
-              : "Live Pratt / Lucas Primality Certificate Verifier (6 Base + 432 Primes)"}
+              ? `${ed.summary.treeNodes.toLocaleString()}-Node Adaptive CoverTree (Certifying 15,437,822,400 Residues)`
+              : `Live Pratt / Lucas Primality Verifier (6 Base + ${ed.summary.congruences} Primes)`}
           </h3>
         </div>
         <div className="e558-lab__tabs" role="tablist" aria-label="Proof inspector mode">
@@ -150,7 +165,7 @@ export default function CoverTreePrattInspector() {
             className={`e558-btn${tab === "tree" ? " is-active" : ""}`}
             onClick={() => setTab("tree")}
           >
-            1,880-Node CoverTree
+            {ed.summary.treeNodes.toLocaleString()}-Node CoverTree
           </button>
           <button
             type="button"
@@ -160,6 +175,25 @@ export default function CoverTreePrattInspector() {
             onClick={() => setTab("pratt")}
           >
             Pratt Primality Proofs
+          </button>
+        </div>
+      </div>
+
+      <div className="e558-toolbar">
+        <div className="e558-lab__tabs" aria-label="CoverTree witness edition">
+          <button
+            type="button"
+            className={`e558-btn${edition === "compact252" ? " is-active" : ""}`}
+            onClick={() => switchEdition("compact252")}
+          >
+            ★ Compact Record (252 mods · 1,013 nodes · max p = 604,801)
+          </button>
+          <button
+            type="button"
+            className={`e558-btn${edition === "original432" ? " is-active" : ""}`}
+            onClick={() => switchEdition("original432")}
+          >
+            Original (432 mods · 1,880 nodes · max p = 121,080,961)
           </button>
         </div>
       </div>
@@ -231,7 +265,7 @@ export default function CoverTreePrattInspector() {
                       const childRem =
                         currentTree.rem + BigInt(j) * currentTree.M;
                       if (typeof child === "number") {
-                        const [q, r] = SYSTEM_O_CONGS[child];
+                        const [q, r] = ed.congs[child];
                         const p = 2 * q + 1;
                         return (
                           <button
@@ -277,7 +311,7 @@ export default function CoverTreePrattInspector() {
               ) : (
                 (() => {
                   const idx = currentTree.node;
-                  const [q, r, a, factors] = SYSTEM_O_CONGS[idx];
+                  const [q, r, a, factors] = ed.congs[idx];
                   const p = 2 * q + 1;
                   const qBig = BigInt(q);
                   const rBig = BigInt(r);
@@ -351,7 +385,9 @@ export default function CoverTreePrattInspector() {
               <div className="e558-stat-grid">
                 <div className="e558-stat">
                   <span>Current Depth</span>
-                  <strong>{treePath.length} / {SYSTEM_O_SUMMARY.maxDepth}</strong>
+                  <strong>
+                    {treePath.length} / {ed.summary.maxDepth}
+                  </strong>
                 </div>
                 <div className="e558-stat">
                   <span>Subtree Nodes</span>
@@ -363,7 +399,7 @@ export default function CoverTreePrattInspector() {
                 </div>
                 <div className="e558-stat">
                   <span>Global Compression</span>
-                  <strong>8.21M× vs LCM</strong>
+                  <strong>{ed.summary.compressionLabel}</strong>
                 </div>
               </div>
               <p>
@@ -373,7 +409,7 @@ export default function CoverTreePrattInspector() {
                 <code className="paper-inline-code">CoverTree.covers_all_withMap</code> checks
                 inductive divisibility <code className="paper-inline-code">q ∣ M</code> at each
                 leaf, Lean&apos;s kernel certifies 100% of <code className="paper-inline-code">ℤ</code>{" "}
-                in just <strong>1,880 nodes</strong> (~52 seconds total build time).
+                in just <strong>{ed.summary.treeNodes.toLocaleString()} nodes</strong>!
               </p>
               <div className="e558-lab__tabs">
                 <button
@@ -388,14 +424,14 @@ export default function CoverTreePrattInspector() {
                   className="e558-btn"
                   onClick={() => setTreePath([0])}
                 >
-                  0 mod 3 (1,253 nodes)
+                  Branch 0
                 </button>
                 <button
                   type="button"
                   className="e558-btn"
-                  onClick={() => setTreePath([2, 1])}
+                  onClick={() => setTreePath([2])}
                 >
-                  5 mod 6 (623 nodes)
+                  Branch 2
                 </button>
               </div>
             </div>
@@ -405,12 +441,12 @@ export default function CoverTreePrattInspector() {
         <>
           <div className="e558-toolbar">
             <div className="e558-lab__tabs" aria-label="Featured System O primes">
-              {FEATURED_PRATT_QS.map((qVal) => {
-                const idx = SYSTEM_O_CONGS.findIndex((c) => c[0] === qVal);
+              {ed.featuredQs.map((qVal) => {
+                const idx = ed.congs.findIndex((c) => c[0] === qVal);
                 if (idx < 0) return null;
                 const pVal = 2 * qVal + 1;
                 const active =
-                  selectedPrattKind === "systemO" && selectedCongIdx === idx;
+                  selectedPrattKind === "systemO" && safeCongIdx === idx;
                 return (
                   <button
                     key={qVal}
@@ -466,18 +502,18 @@ export default function CoverTreePrattInspector() {
                     gap: 6,
                   }}
                 >
-                  All 432 primes:
+                  All {ed.summary.congruences} primes:
                   <select
-                    aria-label="Select any of the 432 System O primes"
+                    aria-label="Select any verified System O prime"
                     className="e273-input"
                     style={{ padding: "4px 6px", minWidth: 150 }}
-                    value={selectedPrattKind === "systemO" ? selectedCongIdx : ""}
+                    value={selectedPrattKind === "systemO" ? safeCongIdx : ""}
                     onChange={(e) => {
                       setSelectedPrattKind("systemO");
                       setSelectedCongIdx(Number(e.target.value));
                     }}
                   >
-                    {SYSTEM_O_CONGS.map((c, idx) => (
+                    {ed.congs.map((c, idx) => (
                       <option key={c[0]} value={idx}>
                         #{idx + 1}: p = {(2 * c[0] + 1).toLocaleString()} (q={c[0].toLocaleString()})
                       </option>
@@ -551,12 +587,12 @@ export default function CoverTreePrattInspector() {
                 By Lucas&apos;s primality theorem (<code className="paper-inline-code">lucas_primality</code> in
                 Mathlib), if <code className="paper-inline-code">a^(p−1) ≡ 1 (mod p)</code> and{" "}
                 <code className="paper-inline-code">a^((p−1)/r) ≢ 1 (mod p)</code> for every prime{" "}
-                <code className="paper-inline-code">r ∣ p − 1</code>, then the multiplicative order
-                of <code className="paper-inline-code">a</code> is exactly{" "}
-                <code className="paper-inline-code">p − 1</code>, forcing{" "}
-                <code className="paper-inline-code">p</code> to be prime! Because every System O
-                modulus is 17-smooth, all 432 primes reuse the same 6 verified base primes in{" "}
-                <code className="paper-inline-code">systemOPrimeBST</code>.
+                <code className="paper-inline-code">r ∣ p − 1</code>, then{" "}
+                <code className="paper-inline-code">p</code> is prime. In our new{" "}
+                <code className="paper-inline-code">SystemOCompact.lean</code> world record, the
+                largest prime drops <strong>200.2×</strong> from{" "}
+                <code className="paper-inline-code">121,080,961</code> down to{" "}
+                <code className="paper-inline-code">604,801</code>!
               </p>
             </div>
           </div>
@@ -564,10 +600,10 @@ export default function CoverTreePrattInspector() {
       )}
 
       <figcaption>
-        <strong>Real 1,880-Node CoverTree &amp; Live Pratt Certificate Inspector.</strong> Every
-        subtree branch and every modular exponentiation above is computed directly from the verified
-        System O certificate (<code className="paper-inline-code">273/data/system_O_verified.json</code>{" "}
-        → <code className="paper-inline-code">Erdos273/SystemO.lean</code>).
+        <strong>Real Adaptive CoverTree &amp; Live Pratt Certificate Inspector.</strong> Switch
+        between our new <strong>1,013-node Compact System O Record</strong> (252 congruences,{" "}
+        <code className="paper-inline-code">max p = 604,801</code>) and our original 1,880-node
+        certificate (432 congruences, <code className="paper-inline-code">max p = 121,080,961</code>).
       </figcaption>
     </figure>
   );
