@@ -24,17 +24,17 @@ export const erdos558Paper: PaperDocument = {
     "Generalized Hadamard",
     "Formal Verification",
   ],
-  repoUrl: "https://github.com/JBoss925/erdos-558",
+  repoUrl: "https://github.com/JBoss925/erdos-problems/tree/main/558",
   hasDocs: false,
   previewImage: erdos558Preview,
   previewAlt:
     "Overview of the Erdős Problem #558 Lean 4 formalization showing the Z_19 cubic-residue avoiding coloring of K_19, the 12x12 Symmetric GH(Z_3, 4) matrix for R_3(K_{2,5}) >= 37, and all seven tightly boxed spectral frontier intervals",
   previewCaption:
-    "Summary plate of `JBoss925/erdos-558`: the $\\mathbb{Z}_{19}$ cubic-residue witness ($R_3(K_{2,3}) \\ge 20$), our new $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_3, 4)$ matrix ($R_3(K_{2,5}) \\ge 37$), and all seven spectral frontier intervals boxed within 2–5 vertices across 13 zero-`sorry` Lean 4.35.0 modules.",
+    "Summary plate of `JBoss925/erdos-problems/558`: the $\\mathbb{Z}_{19}$ cubic-residue witness ($R_3(K_{2,3}) \\ge 20$), our new $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_3, 4)$ matrix ($R_3(K_{2,5}) \\ge 37$), and all seven spectral frontier intervals boxed within 2–5 vertices across 13 zero-`sorry` Lean 4.35.0 modules.",
   actionLinks: [
     {
       label: "Browse Lean 4 Proof Repository",
-      href: "https://github.com/JBoss925/erdos-558",
+      href: "https://github.com/JBoss925/erdos-problems/tree/main/558",
       description:
         "Inspect all 13 Lean 4.35.0 modules, raw computational certificates, and the Python brute-force verifier",
     },
@@ -361,7 +361,7 @@ theorem erdos558_3_2_5_bounds {R : ℕ → ℕ → ℕ → ℕ} (h : Erdos558Sta
         },
         {
           kind: "example",
-          label: "Complete verified Lean 4.35.0 module inventory (JBoss925/erdos-558)",
+          label: "Complete verified Lean 4.35.0 module inventory (JBoss925/erdos-problems/558)",
           language: "text",
           code: `Module                      | Lines | Pub Thms | All Thms | Primary Role
 ----------------------------+-------+----------+----------+--------------------------------------------------------

@@ -119,7 +119,7 @@ describe("Erdős #558 interactive visualizations", () => {
     const link = screen.getByRole("link", { name: /Inspect Frontier\.lean on GitHub/i });
     expect(link).toHaveAttribute(
       "href",
-      "https://github.com/JBoss925/erdos-558/blob/main/Erdos558/Frontier.lean",
+      "https://github.com/JBoss925/erdos-problems/blob/main/558/Erdos558/Frontier.lean",
     );
   });
 });

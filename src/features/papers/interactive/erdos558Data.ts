@@ -1,9 +1,9 @@
 /**
- * Verified mathematical datasets transcribed directly from `erdos-558/data/`
- * and `erdos-558/Erdos558/*.lean` (Lean 4.35.0 + Mathlib, 0 sorry, 0 native_decide).
+ * Verified mathematical datasets transcribed directly from `erdos-problems/558/data/`
+ * and `erdos-problems/558/Erdos558/*.lean` (Lean 4.35.0 + Mathlib, 0 sorry, 0 native_decide).
  */
 
-export const REPO_BASE_URL = "https://github.com/JBoss925/erdos-558";
+export const REPO_BASE_URL = "https://github.com/JBoss925/erdos-problems";
 
 export const RAMSEY_COLOR_PALETTE = [
   { name: "Color 0", hex: "#e86a58", soft: "rgba(232, 106, 88, 0.22)" },

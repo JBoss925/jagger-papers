@@ -289,5 +289,5 @@
 
   <!-- Footer -->
   <text x="48" y="636" fill="#9c8eb0" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5">papers.jaggerbrulato.com/erdos-558 · Exact match (rfl) to google-deepmind/formal-conjectures</text>
-  <text x="1152" y="636" text-anchor="end" fill="#c4a3e5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5">github.com/JBoss925/erdos-558</text>
+  <text x="1152" y="636" text-anchor="end" fill="#c4a3e5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5">github.com/JBoss925/erdos-problems/tree/main/558</text>
 </svg>

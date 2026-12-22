@@ -250,7 +250,7 @@ export default function SymmetricGHVerifier() {
       <figcaption>
         <strong>Symmetric Generalized Hadamard Matrix Verifier.</strong> All three matrices are
         transcribed verbatim from <code className="paper-inline-code">Erdos558/Frontier.lean</code>{" "}
-        and <code className="paper-inline-code">erdos-558/data/</code>. Each pair of distinct rows
+        and <code className="paper-inline-code">erdos-problems/558/data/</code>. Each pair of distinct rows
         attains every element of <PaperInlineText text="$G$" /> exactly{" "}
         <PaperInlineText text="$L$" /> times, breaking Lazebnik–Mubayi's same-prime-power
         restriction in the coprime regimes <PaperInlineText text="$(3, 4)$" />,{" "}

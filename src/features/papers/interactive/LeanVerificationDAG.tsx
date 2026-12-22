@@ -219,7 +219,7 @@ export default function LeanVerificationDAG() {
 
           <a
             className="e558-dag-link"
-            href={`${REPO_BASE_URL}/blob/main/${selected.githubPath}`}
+            href={`${REPO_BASE_URL}/blob/main/558/${selected.githubPath}`}
             target="_blank"
             rel="noreferrer"
           >

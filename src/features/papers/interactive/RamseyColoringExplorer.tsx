@@ -368,7 +368,7 @@ export default function RamseyColoringExplorer() {
       <figcaption>
         <strong>Interactive Ramsey Coloring &amp; Common-Neighbor Explorer.</strong>{" "}
         Every matrix above is loaded directly from our verified certificate files in{" "}
-        <code className="paper-inline-code">erdos-558/data/</code>. Highlighted solid wedges show
+        <code className="paper-inline-code">erdos-problems/558/data/</code>. Highlighted solid wedges show
         monochromatic common neighbors of the selected pair <PaperInlineText text="$(u, v)$" />;
         no pair across any of the four graphs ever reaches the forbidden threshold{" "}
         <PaperInlineText text="$t$" />.
