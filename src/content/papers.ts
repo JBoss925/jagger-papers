@@ -1,11 +1,13 @@
 import { sourceDocuments } from "@jagger-ui/content/sourceDocuments";
 import { makeEssay } from "./editorial";
+import { erdos558Paper } from "./standalonePapers/erdos558";
 import { nflRulebookVerificationPaper } from "./standalonePapers/nflRulebookVerification";
 import { bossRushPaper } from "./standalonePapers/bossRush";
 import { pipsNetPaper } from "./standalonePapers/pipsNet";
 
 export { sourceDocuments };
 export const standalonePapers = [
+  erdos558Paper,
   nflRulebookVerificationPaper,
   bossRushPaper,
   pipsNetPaper,

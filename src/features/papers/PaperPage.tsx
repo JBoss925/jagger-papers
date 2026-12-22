@@ -1,7 +1,8 @@
 import { docsUrl } from "@jagger-ui/urls";
 import { renderSectionBlock } from "@jagger-ui/components/editorial/PaperBlocks";
 import PaperInlineText from "@jagger-ui/components/editorial/PaperInlineText";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { renderInteractiveAfterBlock } from "./interactive/Erdos558InteractiveRegistry";
 import {
   Link,
   Navigate,
@@ -166,14 +167,17 @@ function PaperPage() {
                     <p className="paper-section__eyebrow">{section.eyebrow}</p>
                   ) : null}
                   <h2>{section.title}</h2>
-                  {section.blocks.map((block, index) =>
-                    renderSectionBlock(
-                      block,
-                      index,
-                      paper.audioSamples,
-                      setOpenImage,
-                    ),
-                  )}
+                  {section.blocks.map((block, index) => (
+                    <Fragment key={`block-wrap-${section.id}-${index}`}>
+                      {renderSectionBlock(
+                        block,
+                        index,
+                        paper.audioSamples,
+                        setOpenImage,
+                      )}
+                      {renderInteractiveAfterBlock(paper.slug, section.id, index)}
+                    </Fragment>
+                  ))}
                 </section>
               ))}
             </div>

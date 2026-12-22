@@ -1,0 +1,417 @@
+/* Interactive research figures for the Erdős Problem #558 paper.
+ * Uses jagger-ui editorial CSS variables so dark and light themes stay native.
+ */
+
+.e558-lab {
+  margin: 14px 0;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+}
+
+.e558-lab__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.e558-lab__eyebrow {
+  margin: 0 0 4px;
+  color: var(--paper-accent-strong);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.e558-lab__title {
+  margin: 0;
+  color: var(--paper-text);
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.e558-lab__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.e558-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface-strong);
+  color: var(--paper-muted);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.e558-btn:hover {
+  border-color: var(--paper-accent-strong);
+  color: var(--paper-text);
+}
+
+.e558-btn.is-active {
+  background: var(--paper-accent);
+  border-color: var(--paper-accent-strong);
+  color: #fffaf4;
+}
+
+.e558-btn:focus-visible {
+  outline: 2px solid var(--paper-accent-strong);
+  outline-offset: 2px;
+}
+
+.e558-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.e558-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.e558-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.e558-stage {
+  background: var(--paper-surface-strong);
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.e558-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.e558-inspector {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  background: var(--paper-surface-strong);
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+}
+
+.e558-inspector h4 {
+  margin: 0;
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.e558-inspector p {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.e558-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.e558-stat {
+  padding: 8px 10px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+}
+
+.e558-stat span {
+  display: block;
+  color: var(--paper-muted);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.e558-stat strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.e558-meter-list {
+  display: grid;
+  gap: 9px;
+}
+
+.e558-meter {
+  display: grid;
+  gap: 4px;
+}
+
+.e558-meter__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--paper-text);
+}
+
+.e558-meter__track {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-line);
+  overflow: hidden;
+}
+
+.e558-meter__fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 180ms ease;
+}
+
+.e558-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 2px;
+  border: 1px solid var(--paper-accent-strong);
+  background: color-mix(in srgb, var(--paper-accent) 22%, transparent);
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.e558-badge--ok {
+  border-color: #38b2ac;
+  background: rgba(56, 178, 172, 0.16);
+}
+
+.e558-badge--record {
+  border-color: #e86a58;
+  background: rgba(232, 106, 88, 0.16);
+}
+
+/* Matrix table for Symmetric GH Verifier */
+.e558-matrix-wrap {
+  overflow-x: auto;
+}
+
+.e558-matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  margin: 0 auto;
+}
+
+.e558-matrix th {
+  padding: 3px 6px;
+  color: var(--paper-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.e558-matrix__row-btn {
+  padding: 3px 7px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+  color: var(--paper-muted);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.e558-matrix__row-btn:hover {
+  border-color: var(--paper-accent-strong);
+  color: var(--paper-text);
+}
+
+.e558-matrix__row-btn.is-row-a {
+  background: #e86a58;
+  border-color: #ff9c8e;
+  color: #14101b;
+  font-weight: 700;
+}
+
+.e558-matrix__row-btn.is-row-b {
+  background: #38b2ac;
+  border-color: #7ee3dd;
+  color: #14101b;
+  font-weight: 700;
+}
+
+.e558-matrix td {
+  width: 26px;
+  height: 26px;
+  text-align: center;
+  border-radius: 2px;
+  font-weight: 700;
+  color: #120e18;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.e558-matrix tr.is-dimmed td {
+  opacity: 0.36;
+}
+
+.e558-matrix td.is-diag {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.e558-diff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.e558-diff-cell {
+  min-width: 28px;
+  padding: 4px 5px;
+  border-radius: 2px;
+  text-align: center;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #120e18;
+}
+
+/* Frontier interval rows */
+.e558-frontier-list {
+  display: grid;
+  gap: 8px;
+}
+
+.e558-frontier-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 82px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+  color: var(--paper-text);
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.e558-frontier-row:hover,
+.e558-frontier-row.is-selected {
+  border-color: var(--paper-accent-strong);
+  background: color-mix(in srgb, var(--paper-accent) 16%, var(--paper-surface));
+}
+
+.e558-frontier-row.is-new {
+  border-left: 3px solid #e86a58;
+}
+
+.e558-frontier-bar {
+  position: relative;
+  height: 18px;
+  background: var(--paper-surface-strong);
+  border-radius: 2px;
+  border: 1px solid var(--paper-line);
+}
+
+.e558-frontier-bar__span {
+  position: absolute;
+  top: 3px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.e558-frontier-bar__tick {
+  position: absolute;
+  top: 1px;
+  width: 2px;
+  height: 14px;
+  background: var(--paper-muted);
+  opacity: 0.75;
+}
+
+.e558-slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--paper-text);
+}
+
+.e558-slider-row input[type="range"] {
+  flex: 1 1 180px;
+  accent-color: var(--paper-accent-strong);
+}
+
+.e558-dag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper-accent-strong);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.e558-lab figcaption {
+  color: var(--paper-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .e558-split {
+    grid-template-columns: 1fr;
+  }
+
+  .e558-frontier-row {
+    grid-template-columns: 94px minmax(0, 1fr) 72px;
+    gap: 8px;
+    padding: 8px;
+  }
+}
