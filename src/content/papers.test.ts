@@ -4,8 +4,8 @@ import { getPaperBySlug, papers } from "./papers";
 import { docHref } from "./editorial";
 
 describe("jagger-papers catalog", () => {
-  it("builds all 13 project papers with rich sections and Roman eyebrows", () => {
-    expect(papers.length).toBe(13);
+  it("builds all 14 project papers with rich sections and Roman eyebrows", () => {
+    expect(papers.length).toBe(14);
     for (const paper of papers) {
       expect(getPaperBySlug(paper.slug)).toBe(paper);
       expect(paper.sections.length).toBeGreaterThanOrEqual(5);
@@ -14,6 +14,7 @@ describe("jagger-papers catalog", () => {
         expect(section.blocks.length).toBeGreaterThan(0);
       }
     }
+    expect(getPaperBySlug("erdos-195")?.hasDocs).toBe(false);
     expect(getPaperBySlug("erdos-273")?.hasDocs).toBe(false);
     expect(getPaperBySlug("erdos-558")?.hasDocs).toBe(false);
     expect(getPaperBySlug("nfl-rulebook-verification")?.hasDocs).toBe(false);

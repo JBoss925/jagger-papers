@@ -1,0 +1,185 @@
+/* Additional styles for Erdős Problem #195 interactive laboratories.
+ * Builds cleanly on erdos558Interactive.css and jagger-ui editorial CSS variables.
+ */
+
+.e195-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.e195-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.e195-prefix-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.e195-prefix-pill {
+  padding: 3px 6px;
+  border: 1px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+.e195-prefix-pill.is-anchor {
+  border-color: #38b2ac;
+  background: rgba(56, 178, 172, 0.16);
+  font-weight: 700;
+}
+
+.e195-cycle-list {
+  display: grid;
+  gap: 8px;
+}
+
+.e195-cycle-step {
+  display: grid;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--paper-line);
+  border-left: 3px solid var(--paper-line);
+  border-radius: 2px;
+  background: var(--paper-surface);
+  color: var(--paper-text);
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.e195-cycle-step:hover,
+.e195-cycle-step.is-active {
+  border-color: var(--paper-accent-strong);
+  background: color-mix(in srgb, var(--paper-accent) 14%, var(--paper-surface));
+}
+
+.e195-cycle-step.level-L1 {
+  border-left-color: #38b2ac;
+}
+
+.e195-cycle-step.level-L2 {
+  border-left-color: #e6b44c;
+}
+
+.e195-cycle-step.level-L3 {
+  border-left-color: #e86a58;
+}
+
+.e195-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+  gap: 8px;
+}
+
+.e195-domain-card {
+  display: grid;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  background: var(--paper-surface);
+  color: var(--paper-text);
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  transition: border-color 140ms ease, opacity 140ms ease, background-color 140ms ease;
+}
+
+.e195-domain-card:hover {
+  border-color: var(--paper-accent-strong);
+}
+
+.e195-domain-card.is-selected {
+  border-color: var(--paper-accent-strong);
+  background: color-mix(in srgb, var(--paper-accent) 18%, var(--paper-surface));
+}
+
+.e195-domain-card.is-dimmed {
+  opacity: 0.42;
+}
+
+.e195-domain-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.e195-domain-card__bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--paper-line);
+  overflow: hidden;
+}
+
+.e195-domain-card__fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.e195-unification-list {
+  display: grid;
+  gap: 8px;
+}
+
+.e195-unification-item {
+  padding: 9px 11px;
+  border: 1px solid var(--paper-line);
+  border-left: 3px solid #c4a3e5;
+  border-radius: 2px;
+  background: var(--paper-surface);
+  font-size: 0.78rem;
+}
+
+.e195-unification-item strong {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.e195-cascade-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.73rem;
+}
+
+.e195-cascade-table th,
+.e195-cascade-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--paper-line);
+  text-align: left;
+}
+
+.e195-cascade-table th {
+  color: var(--paper-muted);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+}
+
+.e195-cascade-table tr.is-selected {
+  background: color-mix(in srgb, var(--paper-accent) 15%, var(--paper-surface));
+}
+
+.e195-cascade-table tbody tr {
+  cursor: pointer;
+}

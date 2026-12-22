@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-label="Erdős Problem #195 14-module Lean 4 formalization and 102-node Living Knowledge Graph preview showing Continuous Adenwalla resolution (3 ≤ k_cont^{a.e.} ≤ 4), Mixed-Radix k=4 theorem, Forced-Precedence Digraph D^(infinity) CEGAR extinction cascade, and exact rational 3.4708 flag certificate">
+  <defs>
+    <linearGradient id="bg195" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10151f" />
+      <stop offset="100%" stop-color="#1a2132" />
+    </linearGradient>
+    <linearGradient id="card195" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#20283a" />
+      <stop offset="100%" stop-color="#151b28" />
+    </linearGradient>
+    <linearGradient id="accentBar195" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38b2ac" />
+      <stop offset="35%" stop-color="#c4a3e5" />
+      <stop offset="70%" stop-color="#e6b44c" />
+      <stop offset="100%" stop-color="#e86a58" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="660" fill="url(#bg195)" />
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar195)" />
+
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="40" y1="92" x2="1160" y2="92" />
+    <line x1="40" y1="608" x2="1160" y2="608" />
+  </g>
+
+  <!-- Header -->
+  <text x="48" y="44" fill="#c4a3e5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.6">ERDŐS PROBLEM #195 · LEAN 4.35.0 + 102-NODE LANGLANDS KG</text>
+  <text x="48" y="74" fill="#f3f7fb" font-family="Georgia, 'Times New Roman', serif" font-size="25.5" font-weight="700">Monotone Arithmetic Progressions in ℕ ≃ ℤ &amp; Continuous [0, ∞) → ℝ</text>
+
+  <!-- Verified badge -->
+  <g transform="translate(772, 24)">
+    <rect width="380" height="48" rx="4" fill="#1b2333" stroke="#38b2ac" stroke-width="1.2" />
+    <circle cx="20" cy="24" r="6" fill="#4fd1c5" />
+    <text x="36" y="21" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">14 MODULES · 14,309 LOC · 416 THEOREMS</text>
+    <text x="36" y="37" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.2">451/451 std axioms · 0 sorry · 102-node KG</text>
+  </g>
+
+  <!-- Panel 1: Continuous Adenwalla & Mixed-Radix Resolution -->
+  <g transform="translate(48, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card195)" stroke="#c4a3e5" stroke-opacity="0.55" stroke-width="1.3" />
+    <text x="20" y="30" fill="#d7c2f3" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">01 · CONTINUOUS &amp; MIXED-RADIX</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">h(x) = x ⊕ ⅓ · (1, 0, 3, 2)</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">Refutes k_cont = ∞ · Exact Adenwalla analog</text>
+
+    <!-- Stylized (1,0,3,2) fractal scatter plot inside card -->
+    <g transform="translate(20, 94)">
+      <rect width="316" height="168" rx="4" fill="#131926" stroke="#334157" stroke-width="1.1" />
+      <!-- Quadrant guides -->
+      <line x1="79" y1="0" x2="79" y2="168" stroke="#334157" stroke-dasharray="3 3" />
+      <line x1="158" y1="0" x2="158" y2="168" stroke="#475569" stroke-width="1.2" />
+      <line x1="237" y1="0" x2="237" y2="168" stroke="#334157" stroke-dasharray="3 3" />
+      <line x1="0" y1="84" x2="316" y2="84" stroke="#475569" stroke-width="1.2" />
+
+      <!-- Base-4 (1,0,3,2) recursive sub-blocks -->
+      <rect x="8" y="92" width="64" height="32" rx="2" fill="#38b2ac" fill-opacity="0.22" stroke="#4fd1c5" stroke-width="1.3" />
+      <text x="40" y="112" text-anchor="middle" fill="#4fd1c5" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700">Q0 → 1</text>
+
+      <rect x="87" y="128" width="64" height="32" rx="2" fill="#38b2ac" fill-opacity="0.22" stroke="#4fd1c5" stroke-width="1.3" />
+      <text x="119" y="148" text-anchor="middle" fill="#4fd1c5" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700">Q1 → 0</text>
+
+      <rect x="166" y="8" width="64" height="32" rx="2" fill="#c4a3e5" fill-opacity="0.24" stroke="#d7c2f3" stroke-width="1.3" />
+      <text x="198" y="28" text-anchor="middle" fill="#d7c2f3" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700">Q2 → 3</text>
+
+      <rect x="245" y="44" width="64" height="32" rx="2" fill="#c4a3e5" fill-opacity="0.24" stroke="#d7c2f3" stroke-width="1.3" />
+      <text x="277" y="64" text-anchor="middle" fill="#d7c2f3" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700">Q3 → 2</text>
+
+      <!-- Connecting 5-way motif annotation -->
+      <path d="M 40 108 L 119 144 L 198 24 L 277 60" fill="none" stroke="#e6b44c" stroke-width="1.6" stroke-dasharray="4 3" />
+      <text x="158" y="158" text-anchor="middle" fill="#9fb2ca" font-family="'IBM Plex Mono', monospace" font-size="9.5">5-Way Unification Motif: (1, 0, 3, 2)</text>
+    </g>
+
+    <!-- Result callouts -->
+    <g transform="translate(20, 278)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <rect x="0" y="0" width="316" height="62" rx="4" fill="#152b2d" stroke="#38b2ac" stroke-width="1.4" />
+      <text x="12" y="22" fill="#4fd1c5" font-size="11" font-weight="700">STAGGERED (R=4, s=2) POLARITY SHELLS</text>
+      <text x="12" y="42" fill="#f3f7fb" font-size="12" font-weight="700">3 ≤ k_cont^{a.e.}([0, ∞) → ℝ) ≤ 4</text>
+      <text x="12" y="56" fill="#9fb2ca" font-size="9.5">Continuous.lean (4,394L · 117 thms · 0 5-APs)</text>
+
+      <rect x="0" y="72" width="316" height="62" rx="4" fill="#221b31" stroke="#c4a3e5" stroke-width="1.4" />
+      <text x="12" y="94" fill="#d7c2f3" font-size="11" font-weight="700">UNIVERSAL MIXED-RADIX RESOLUTION</text>
+      <text x="12" y="114" fill="#f3f7fb" font-size="12" font-weight="700">k_cont^{mixed-radix}([0, 1)) = 4</text>
+      <text x="12" y="128" fill="#a8b8cf" font-size="9.5">MixedRadix.lean (1,178L · all Aut(T_{(B_k)}))</text>
+    </g>
+
+    <text x="20" y="446" fill="#9fb2ca" font-family="'IBM Plex Mono', monospace" font-size="10">Discrete #195 remains OPEN at k ∈ {3, 4}</text>
+  </g>
+
+  <!-- Panel 2: D^(∞) Ambient-Halo CEGAR & Structural Barriers -->
+  <g transform="translate(422, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card195)" stroke="#e86a58" stroke-opacity="0.6" stroke-width="1.3" />
+    <text x="20" y="30" fill="#ff9c8e" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">02 · AMBIENT-HALO CEGAR D^(∞)</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">Delocalized Cycles &amp; Extinction</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">P₁₆ 4-cycle outside [-14, 9] · −16% to −29% R*</text>
+
+    <!-- P16 4-cycle diagram -->
+    <g transform="translate(20, 94)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <rect width="316" height="120" rx="4" fill="#131926" stroke="#334157" stroke-width="1.1" />
+      <text x="12" y="20" fill="#ffb8ad" font-size="10" font-weight="700">P₁₆ AMBIENT-HALO 4-CYCLE (R_W* = 42 = 3.00×)</text>
+
+      <!-- 4 nodes in cycle -->
+      <rect x="20" y="34" width="60" height="26" rx="4" fill="#183234" stroke="#38b2ac" stroke-width="1.3" />
+      <text x="50" y="51" text-anchor="middle" fill="#f3f7fb" font-size="11" font-weight="700">-22</text>
+
+      <rect x="136" y="34" width="60" height="26" rx="4" fill="#2c1d22" stroke="#e86a58" stroke-width="1.3" />
+      <text x="166" y="51" text-anchor="middle" fill="#f3f7fb" font-size="11" font-weight="700">-18</text>
+
+      <rect x="236" y="74" width="60" height="26" rx="4" fill="#2a241a" stroke="#e6b44c" stroke-width="1.3" />
+      <text x="266" y="91" text-anchor="middle" fill="#f3f7fb" font-size="11" font-weight="700">-21</text>
+
+      <rect x="86" y="74" width="60" height="26" rx="4" fill="#2c1d22" stroke="#e86a58" stroke-width="1.3" />
+      <text x="116" y="91" text-anchor="middle" fill="#f3f7fb" font-size="11" font-weight="700">-17</text>
+
+      <line x1="80" y1="47" x2="134" y2="47" stroke="#38b2ac" stroke-width="1.8" />
+      <text x="107" y="42" text-anchor="middle" fill="#4fd1c5" font-size="9">L1</text>
+      <line x1="196" y1="54" x2="236" y2="78" stroke="#e86a58" stroke-width="1.8" />
+      <text x="226" y="61" text-anchor="middle" fill="#ff9c8e" font-size="9">L3</text>
+      <line x1="236" y1="87" x2="148" y2="87" stroke="#e6b44c" stroke-width="1.8" />
+      <text x="192" y="101" text-anchor="middle" fill="#f6d27a" font-size="9">L2</text>
+      <line x1="86" y1="80" x2="54" y2="62" stroke="#e86a58" stroke-width="1.8" />
+      <text x="58" y="84" text-anchor="middle" fill="#ff9c8e" font-size="9">L3</text>
+    </g>
+
+    <!-- Mini cascade bars -->
+    <g transform="translate(20, 230)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <text x="0" y="12" fill="#a8b8cf" font-size="10" font-weight="700">EXTINCTION RADIUS DROP (BASE → CEGAR D^(∞))</text>
+
+      <text x="0" y="36" fill="#f3f7fb" font-size="10">c = 3.50 (DRAT)</text>
+      <rect x="114" y="25" width="108" height="12" rx="2" fill="#334157" />
+      <rect x="114" y="25" width="78" height="12" rx="2" fill="#38b2ac" />
+      <text x="230" y="35" fill="#4fd1c5" font-size="10">18 → 13</text>
+
+      <text x="0" y="60" fill="#f3f7fb" font-size="10">c = 3.75 (DRAT)</text>
+      <rect x="114" y="49" width="138" height="12" rx="2" fill="#334157" />
+      <rect x="114" y="49" width="102" height="12" rx="2" fill="#38b2ac" />
+      <text x="260" y="59" fill="#4fd1c5" font-size="10">23→17</text>
+
+      <text x="0" y="84" fill="#f3f7fb" font-size="10">c = 4.00 (SAT)</text>
+      <rect x="114" y="73" width="160" height="12" rx="2" fill="#334157" />
+      <rect x="114" y="73" width="135" height="12" rx="2" fill="#e6b44c" />
+      <text x="280" y="83" fill="#f6d27a" font-size="10">32→27</text>
+
+      <text x="0" y="108" fill="#f3f7fb" font-size="10">c = 4.25 (SAT)</text>
+      <rect x="114" y="97" width="192" height="12" rx="2" fill="#334157" />
+      <rect x="114" y="97" width="154" height="12" rx="2" fill="#e86a58" />
+      <text x="272" y="123" fill="#ff9c8e" font-size="9.5">40 → 32 (Ghost-Halo-3x)</text>
+
+      <text x="0" y="142" fill="#f3f7fb" font-size="10">1.5r log₂(r+2)</text>
+      <rect x="114" y="131" width="144" height="12" rx="2" fill="#334157" />
+      <rect x="114" y="131" width="102" height="12" rx="2" fill="#c4a3e5" />
+      <text x="264" y="141" fill="#d7c2f3" font-size="10">24→17</text>
+    </g>
+
+    <!-- 7-line C < 15/7 box -->
+    <g transform="translate(20, 396)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <rect width="316" height="58" rx="4" fill="#182231" stroke="#e6b44c" stroke-width="1.3" />
+      <text x="12" y="21" fill="#f6d27a" font-size="10.5" font-weight="700">7-LINE BOUNDED-RATIO THEOREM</text>
+      <text x="12" y="40" fill="#f3f7fb" font-size="10.5">All C &lt; 15/7 impossible on ℤ (beats λ = 2)</text>
+      <text x="12" y="53" fill="#9fb2ca" font-size="9.2">Joint (2,3)-scale rigidity: x ≺ −4x</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Exact Rational Flag Cert & 102-Node KG -->
+  <g transform="translate(796, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card195)" stroke="#38b2ac" stroke-opacity="0.6" stroke-width="1.3" />
+    <text x="20" y="30" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">03 · FLAG ALGEBRAS &amp; 102-NODE KG</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">Exact ℚ Cert &amp; 6 Corridors</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">491 edges · 76.78% cross-domain · 0 holes</text>
+
+    <g transform="translate(20, 94)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <rect x="0" y="0" width="316" height="86" rx="4" fill="#152b2d" stroke="#38b2ac" stroke-width="1.4" />
+      <text x="12" y="22" fill="#4fd1c5" font-size="11" font-weight="700">ZERO-FLOAT EXACT ℚ DUAL CERT</text>
+      <text x="12" y="45" fill="#f3f7fb" font-size="14" font-weight="700">limsup T_f(r)/r ≥ 3.470802</text>
+      <text x="12" y="64" fill="#b4e7e2" font-size="9.5">40 active rows · 473 bins · Sign-Pincer 6-AP</text>
+      <text x="12" y="78" fill="#9fb2ca" font-size="9.2">Beats Martini v1.0.0 (3.4515); RC2 ≥ 2.96552</text>
+
+      <rect x="0" y="98" width="316" height="66" rx="4" fill="#182231" stroke="#c4a3e5" stroke-width="1.2" />
+      <text x="12" y="119" fill="#d7c2f3" font-size="10.5" font-weight="700">BARRIERS &amp; ARCHIMEDEAN WALL</text>
+      <text x="12" y="138" fill="#f3f7fb" font-size="10">Single-Cut 2-Adic Escape Ceiling = 2.0</text>
+      <text x="12" y="154" fill="#9fb2ca" font-size="9.5">M_line = 29 · m₀^{single}(𝕋) = 5 · ρ* = 2</text>
+
+      <!-- 12-domain Knowledge Graph ring -->
+      <rect x="0" y="176" width="316" height="178" rx="4" fill="#131926" stroke="#334157" stroke-width="1.1" />
+      <text x="12" y="196" fill="#f6d27a" font-size="10.5" font-weight="700">LIVING KNOWLEDGE GRAPH (12 DOMAINS)</text>
+      <g transform="translate(158, 272)">
+        <circle cx="0" cy="0" r="52" fill="none" stroke="#334157" stroke-width="1.2" stroke-dasharray="3 3" />
+        <line x1="-46" y1="-24" x2="46" y2="24" stroke="#38b2ac" stroke-opacity="0.45" />
+        <line x1="46" y1="-24" x2="-46" y2="24" stroke="#c4a3e5" stroke-opacity="0.45" />
+        <line x1="0" y1="-52" x2="0" y2="52" stroke="#e6b44c" stroke-opacity="0.45" />
+        <line x1="-52" y1="0" x2="52" y2="0" stroke="#e86a58" stroke-opacity="0.45" />
+        <circle cx="0" cy="0" r="18" fill="#1b2638" stroke="#4fd1c5" stroke-width="1.8" />
+        <text x="0" y="4" text-anchor="middle" fill="#f3f7fb" font-size="10" font-weight="700">#195</text>
+        <circle cx="0" cy="-52" r="7" fill="#38b2ac" />
+        <circle cx="45" cy="-26" r="7" fill="#c4a3e5" />
+        <circle cx="45" cy="26" r="7" fill="#e86a58" />
+        <circle cx="0" cy="52" r="7" fill="#4fd1c5" />
+        <circle cx="-45" cy="26" r="7" fill="#e6b44c" />
+        <circle cx="-45" cy="-26" r="7" fill="#f6ad55" />
+      </g>
+      <text x="158" y="344" text-anchor="middle" fill="#9fb2ca" font-size="9.5">102 nodes · 491 edges · 377 bridges (76.78%)</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="48" y="638" fill="#8fa3bd" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">github.com/JBoss925/erdos-problems/tree/main/195 · DeepMind FormalConjectures/ErdosProblems/195.lean (rfl)</text>
+  <text x="1152" y="638" text-anchor="end" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11" font-weight="700">2,874 LAKE JOBS · 0 WARNINGS</text>
+</svg>
