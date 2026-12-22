@@ -3,6 +3,7 @@ import { renderSectionBlock } from "@jagger-ui/components/editorial/PaperBlocks"
 import PaperInlineText from "@jagger-ui/components/editorial/PaperInlineText";
 import { Fragment, useEffect, useState } from "react";
 import { renderInteractiveAfterBlock } from "./interactive/Erdos558InteractiveRegistry";
+import { renderErdos273InteractiveAfterBlock } from "./interactive/Erdos273InteractiveRegistry";
 import {
   Link,
   Navigate,
@@ -176,6 +177,7 @@ function PaperPage() {
                         setOpenImage,
                       )}
                       {renderInteractiveAfterBlock(paper.slug, section.id, index)}
+                      {renderErdos273InteractiveAfterBlock(paper.slug, section.id, index)}
                     </Fragment>
                   ))}
                 </section>

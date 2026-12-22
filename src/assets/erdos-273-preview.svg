@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-label="Erdős Problem #273 Lean 4 formalization visual preview showing the Even/Odd Split and 432-congruence System O breakthrough, the 1,880-node CoverTree certifying 15.4 billion residues, and the Parity Conservation ceiling vs the 1.72 BLS closure wall">
+  <defs>
+    <linearGradient id="bg273" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11161f" />
+      <stop offset="100%" stop-color="#1b2230" />
+    </linearGradient>
+    <linearGradient id="card273" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222a3a" />
+      <stop offset="100%" stop-color="#171d29" />
+    </linearGradient>
+    <linearGradient id="accentBar273" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38b2ac" />
+      <stop offset="50%" stop-color="#e6b44c" />
+      <stop offset="100%" stop-color="#e86a58" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="660" fill="url(#bg273)" />
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar273)" />
+
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="40" y1="92" x2="1160" y2="92" />
+    <line x1="40" y1="608" x2="1160" y2="608" />
+  </g>
+
+  <!-- Header -->
+  <text x="48" y="44" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.6">ERDŐS PROBLEM #273 · LEAN 4.35.0 + MATHLIB</text>
+  <text x="48" y="74" fill="#f3f7fb" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">Covering Systems with Distinct Moduli p − 1 (p ≥ 5 Prime)</text>
+
+  <!-- Verified badge -->
+  <g transform="translate(804, 24)">
+    <rect width="348" height="48" rx="4" fill="#1c2533" stroke="#38b2ac" stroke-width="1.2" />
+    <circle cx="22" cy="24" r="6" fill="#4fd1c5" />
+    <text x="38" y="21" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" font-weight="700">4 MODULES · 4,580 LOC · 153 THEOREMS</text>
+    <text x="38" y="37" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">0 sorry · 0 native_decide · 52s kernel build</text>
+  </g>
+
+  <!-- Left Panel: Even/Odd Split & Verified System O Breakthrough -->
+  <g transform="translate(48, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card273)" stroke="#334157" stroke-width="1.2" />
+    <text x="20" y="30" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">01 · VERIFIED LEAN 4 BREAKTHROUGH</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">System O Closed (432 Mods)</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">All q ≥ 3, 2q+1 prime · 17-smooth</text>
+
+    <!-- Even/Odd Split diagram -->
+    <g transform="translate(20, 96)">
+      <rect width="316" height="58" rx="4" fill="#18202d" stroke="#475569" stroke-width="1.1" />
+      <text x="158" y="23" text-anchor="middle" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" font-weight="700">Every p ≥ 5 is odd ⇒ m = p − 1 = 2q</text>
+      <text x="158" y="43" text-anchor="middle" fill="#9fb2ca" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">Parity splits ℤ cleanly into 2k (E) ⊔ 2k+1 (O)</text>
+
+      <!-- Split arrows -->
+      <line x1="90" y1="58" x2="78" y2="86" stroke="#e6b44c" stroke-width="2" />
+      <line x1="226" y1="58" x2="238" y2="86" stroke="#38b2ac" stroke-width="2" />
+
+      <!-- System E box -->
+      <rect x="0" y="88" width="150" height="118" rx="4" fill="#27241e" stroke="#e6b44c" stroke-width="1.3" />
+      <text x="12" y="110" fill="#f6d27a" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11" font-weight="700">SYSTEM E (EVEN)</text>
+      <text x="12" y="130" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">Gets q = 2 (p = 5)</text>
+      <text x="12" y="148" fill="#c9bfa6" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">2× boost on even q</text>
+      <text x="12" y="168" fill="#c9bfa6" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">Joint (O, E):</text>
+      <text x="12" y="186" fill="#f6d27a" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5" font-weight="700">OPEN (P ≥ 53–101+)</text>
+
+      <!-- System O box -->
+      <rect x="166" y="88" width="150" height="118" rx="4" fill="#152b2d" stroke="#38b2ac" stroke-width="1.6" />
+      <text x="178" y="110" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11" font-weight="700">SYSTEM O (HARD)</text>
+      <text x="178" y="130" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">432 distinct q ≥ 3</text>
+      <text x="178" y="148" fill="#b4e7e2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">p ∈ [7, 121,080,961]</text>
+      <text x="178" y="168" fill="#b4e7e2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">lcm = 15,437,822,400</text>
+      <text x="178" y="186" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5" font-weight="700">✓ PROVED IN LEAN 4</text>
+
+      <!-- No p=5 corollary card -->
+      <rect x="0" y="224" width="316" height="84" rx="4" fill="#182231" stroke="#c4a3e5" stroke-width="1.3" />
+      <text x="14" y="246" fill="#d7c2f3" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11" font-weight="700">+ 433-CONGRUENCE NO-p=5 THEOREM</text>
+      <text x="14" y="267" fill="#f3f7fb" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">0 mod 2 (p = 3) + System O on 2k + 1 (p ≥ 7)</text>
+      <text x="14" y="287" fill="#9fb2ca" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">exists_erdos273_avoiding_five_433 · avoids m = 4</text>
+    </g>
+
+    <g transform="translate(20, 424)" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">
+      <text x="0" y="8" fill="#4fd1c5">∑ 1/q ≈ 2.013028 · 319 even + 113 odd q</text>
+      <text x="0" y="28" fill="#9fb2ca">432 Pratt proofs · height-9 balanced witness BST</text>
+    </g>
+  </g>
+
+  <!-- Center Panel: 1,880-Node Adaptive CoverTree -->
+  <g transform="translate(422, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card273)" stroke="#334157" stroke-width="1.2" />
+    <text x="20" y="30" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">02 · 8.21M× PROOF COMPRESSION</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">1,880-Node Adaptive CoverTree</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">1,535 leaves · depth ≤ 17 · pure kernel</text>
+
+    <!-- Real top levels of odd_tree -->
+    <g transform="translate(18, 96)" font-family="'IBM Plex Mono', Consolas, monospace">
+      <!-- Root -->
+      <rect x="104" y="0" width="112" height="32" rx="4" fill="#2a354a" stroke="#c4a3e5" stroke-width="1.5" />
+      <text x="160" y="15" text-anchor="middle" fill="#f3f7fb" font-size="10.5" font-weight="700">0 mod 1</text>
+      <text x="160" y="27" text-anchor="middle" fill="#c4a3e5" font-size="9">SPLIT ×3</text>
+
+      <!-- Edges from root -->
+      <line x1="125" y1="32" x2="54" y2="68" stroke="#64748b" stroke-width="1.5" />
+      <line x1="160" y1="32" x2="160" y2="68" stroke="#38b2ac" stroke-width="2" />
+      <line x1="195" y1="32" x2="266" y2="68" stroke="#64748b" stroke-width="1.5" />
+
+      <!-- Depth 1 -->
+      <rect x="6" y="68" width="96" height="40" rx="4" fill="#222b3d" stroke="#c4a3e5" stroke-width="1.2" />
+      <text x="54" y="85" text-anchor="middle" fill="#f3f7fb" font-size="10" font-weight="700">0 mod 3</text>
+      <text x="54" y="100" text-anchor="middle" fill="#9fb2ca" font-size="9">1,253 nodes</text>
+
+      <rect x="112" y="68" width="96" height="40" rx="4" fill="#153233" stroke="#38b2ac" stroke-width="1.6" />
+      <text x="160" y="85" text-anchor="middle" fill="#4fd1c5" font-size="10" font-weight="700">1 mod 3 ✓</text>
+      <text x="160" y="100" text-anchor="middle" fill="#b4e7e2" font-size="9">q=3 (p=7)</text>
+
+      <rect x="218" y="68" width="96" height="40" rx="4" fill="#222b3d" stroke="#c4a3e5" stroke-width="1.2" />
+      <text x="266" y="85" text-anchor="middle" fill="#f3f7fb" font-size="10" font-weight="700">2 mod 3</text>
+      <text x="266" y="100" text-anchor="middle" fill="#9fb2ca" font-size="9">625 nodes</text>
+
+      <!-- Edges to Depth 2 -->
+      <line x1="34" y1="108" x2="28" y2="146" stroke="#38b2ac" stroke-width="1.5" />
+      <line x1="68" y1="108" x2="94" y2="146" stroke="#64748b" stroke-width="1.3" />
+      <line x1="246" y1="108" x2="210" y2="146" stroke="#38b2ac" stroke-width="1.5" />
+      <line x1="280" y1="108" x2="290" y2="146" stroke="#64748b" stroke-width="1.3" />
+
+      <!-- Depth 2 -->
+      <rect x="0" y="146" width="66" height="40" rx="4" fill="#153233" stroke="#38b2ac" stroke-width="1.3" />
+      <text x="33" y="163" text-anchor="middle" fill="#4fd1c5" font-size="9.5" font-weight="700">0 mod 9</text>
+      <text x="33" y="177" text-anchor="middle" fill="#b4e7e2" font-size="8.5">q=9 p=19</text>
+
+      <rect x="72" y="146" width="84" height="40" rx="4" fill="#222b3d" stroke="#64748b" stroke-width="1.1" />
+      <text x="114" y="163" text-anchor="middle" fill="#f3f7fb" font-size="9.5" font-weight="700">3, 6 mod 9</text>
+      <text x="114" y="177" text-anchor="middle" fill="#9fb2ca" font-size="8.5">SPLIT ×2</text>
+
+      <rect x="164" y="146" width="78" height="40" rx="4" fill="#153233" stroke="#38b2ac" stroke-width="1.3" />
+      <text x="203" y="163" text-anchor="middle" fill="#4fd1c5" font-size="9.5" font-weight="700">2 mod 6</text>
+      <text x="203" y="177" text-anchor="middle" fill="#b4e7e2" font-size="8.5">q=6 p=13</text>
+
+      <rect x="248" y="146" width="72" height="40" rx="4" fill="#222b3d" stroke="#64748b" stroke-width="1.1" />
+      <text x="284" y="163" text-anchor="middle" fill="#f3f7fb" font-size="9.5" font-weight="700">5 mod 6</text>
+      <text x="284" y="177" text-anchor="middle" fill="#9fb2ca" font-size="8.5">SPLIT ×5</text>
+
+      <!-- Depth 3 summary bar under 5 mod 6 -->
+      <line x1="284" y1="186" x2="284" y2="210" stroke="#64748b" stroke-width="1.3" />
+      <rect x="0" y="210" width="320" height="96" rx="4" fill="#171f2d" stroke="#334157" stroke-width="1.2" />
+      <text x="14" y="232" fill="#e6b44c" font-size="10.5" font-weight="700">MAX PRIME PRATT CERTIFICATE</text>
+      <text x="14" y="252" fill="#f3f7fb" font-size="11">p = 121,080,961 (q = 60,540,480)</text>
+      <text x="14" y="271" fill="#9fb2ca" font-size="10">p − 1 = 2⁷ · 3³ · 5 · 7² · 11 · 13 · witness a = 19</text>
+      <text x="14" y="291" fill="#4fd1c5" font-size="10">19^(p−1) ≡ 1, 19^((p−1)/r) ≢ 1 (∀ r | p−1)</text>
+    </g>
+
+    <g transform="translate(20, 424)" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">
+      <text x="0" y="8" fill="#f3f7fb">Factored into subtrees ≤ 220 nodes for decide</text>
+      <text x="0" y="28" fill="#9fb2ca">Independent of LCM · zero native_decide</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: Parity Conservation Law & BBMST -->
+  <g transform="translate(796, 114)">
+    <rect width="356" height="474" rx="5" fill="url(#card273)" stroke="#334157" stroke-width="1.2" />
+    <text x="20" y="30" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="700">03 · QUANTITATIVE THEORY</text>
+    <text x="20" y="54" fill="#f3f7fb" font-family="Georgia, serif" font-size="18" font-weight="700">Parity Conservation Law</text>
+    <text x="20" y="74" fill="#a8b8cf" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11">S_O + ½ S_E ≤ S_all(P) ⇒ S* = ⅔ S_all</text>
+
+    <!-- Stylized conservation chart -->
+    <g transform="translate(24, 98)">
+      <rect width="308" height="178" rx="4" fill="#151b26" stroke="#334157" stroke-width="1" />
+      <!-- BLS 1.72 wall -->
+      <line x1="16" y1="98" x2="292" y2="98" stroke="#e86a58" stroke-width="1.6" stroke-dasharray="5 4" />
+      <text x="288" y="92" text-anchor="end" fill="#e86a58" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5" font-weight="700">BLS Wall S ≈ 1.72</text>
+
+      <!-- S_all curve -->
+      <polyline fill="none" stroke="#c4a3e5" stroke-width="2.4"
+        points="24,80 56,72 90,60 128,51 168,38 212,29 258,20 290,14" />
+      <!-- S* curve -->
+      <polyline fill="none" stroke="#38b2ac" stroke-width="2.6"
+        points="24,146 56,138 90,126 128,116 168,97 212,86 258,76 290,69" />
+
+      <!-- P=17 marker -->
+      <circle cx="56" cy="138" r="4.5" fill="#e6b44c" />
+      <text x="56" y="160" text-anchor="middle" fill="#e6b44c" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9">P=17 (1.39)</text>
+
+      <!-- P=53 crossover marker -->
+      <circle cx="168" cy="97" r="5" fill="#4fd1c5" />
+      <text x="168" y="116" text-anchor="middle" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9" font-weight="700">P=53 (1.735)</text>
+
+      <!-- P=199 marker -->
+      <circle cx="290" cy="69" r="4" fill="#4fd1c5" />
+      <text x="274" y="60" text-anchor="end" fill="#9fb2ca" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9">P=199 (2.05)</text>
+
+      <text x="24" y="24" fill="#c4a3e5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">S_all(P)</text>
+      <text x="24" y="132" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">S*(P)</text>
+    </g>
+
+    <!-- BBMST Split comparison boxes -->
+    <g transform="translate(24, 294)" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">
+      <rect x="0" y="0" width="308" height="50" rx="4" fill="#2a1c22" stroke="#e86a58" stroke-opacity="0.65" />
+      <text x="12" y="20" fill="#ffb8ad" font-weight="700">Naive 50/50 (31-sm): BOTH FAIL</text>
+      <text x="12" y="38" fill="#d9b4b0">η_O = 0.966 &lt; 1 · η_E = 0.911 &lt; 1</text>
+
+      <rect x="0" y="62" width="308" height="52" rx="4" fill="#152c2d" stroke="#38b2ac" stroke-opacity="0.8" />
+      <text x="12" y="82" fill="#4fd1c5" font-weight="700">P⁺(q) Zero-Cross-Term: BOTH &gt; 1</text>
+      <text x="12" y="100" fill="#b4e7e2">η_O = 1.118 · η_E = 1.217 (no sieve wall!)</text>
+    </g>
+
+    <g transform="translate(20, 424)" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">
+      <text x="0" y="8" fill="#e6b44c">Mod-r Law: q ≡ (r−1)/2 (mod r) forbidden</text>
+      <text x="0" y="28" fill="#9fb2ca">Zero q ≡ 1 (mod 3) in Q_O · 2.25× 3|q boost</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="48" y="636" fill="#9fb2ca" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5">papers.jaggerbrulato.com/erdos-273 · Exact match (rfl) to google-deepmind/formal-conjectures</text>
+  <text x="1152" y="636" text-anchor="end" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5">github.com/JBoss925/erdos-problems/tree/main/273</text>
+</svg>
