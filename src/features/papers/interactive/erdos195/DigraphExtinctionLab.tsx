@@ -401,32 +401,34 @@ export default function DigraphExtinctionLab() {
             </div>
             <p style={{ marginTop: 8 }}>{activeRegime.notes}</p>
 
-            <table className="e195-cascade-table" style={{ marginTop: 8 }}>
-              <thead>
-                <tr>
-                  <th>Regime</th>
-                  <th>Base</th>
-                  <th>Ghost</th>
-                  <th>CEGAR</th>
-                  <th>Drop</th>
-                </tr>
-              </thead>
-              <tbody>
-                {EXTINCTION_CASCADE.map((r) => (
-                  <tr
-                    key={r.id}
-                    className={r.id === activeRegime.id ? "is-selected" : undefined}
-                    onClick={() => setActiveRegimeId(r.id)}
-                  >
-                    <td>{r.label}</td>
-                    <td>{r.baseR}</td>
-                    <td>{r.ghostR}</td>
-                    <td>{r.cegarR}</td>
-                    <td>−{r.dropPct.toFixed(1)}%</td>
+            <div className="e558-table-wrap" style={{ marginTop: 8 }}>
+              <table className="e195-cascade-table">
+                <thead>
+                  <tr>
+                    <th>Regime</th>
+                    <th>Base</th>
+                    <th>Ghost</th>
+                    <th>CEGAR</th>
+                    <th>Drop</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {EXTINCTION_CASCADE.map((r) => (
+                    <tr
+                      key={r.id}
+                      className={r.id === activeRegime.id ? "is-selected" : undefined}
+                      onClick={() => setActiveRegimeId(r.id)}
+                    >
+                      <td>{r.label}</td>
+                      <td>{r.baseR}</td>
+                      <td>{r.ghostR}</td>
+                      <td>{r.cegarR}</td>
+                      <td>−{r.dropPct.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

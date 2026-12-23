@@ -173,9 +173,10 @@
 
 .e273-toy-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--paper-line);
   border-radius: 2px;

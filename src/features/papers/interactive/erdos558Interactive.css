@@ -5,11 +5,23 @@
 .e558-lab {
   margin: 14px 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 20px;
   background: var(--paper-surface);
   border: 1px solid var(--paper-line);
   border-radius: 3px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.e558-lab > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .e558-lab__header {
@@ -100,6 +112,13 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
   gap: 18px;
   align-items: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.e558-split > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .e558-stage {
@@ -107,7 +126,11 @@
   border: 1px solid var(--paper-line);
   border-radius: 2px;
   padding: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .e558-stage svg {
@@ -116,13 +139,28 @@
   display: block;
 }
 
+.e558-stage--wide svg {
+  min-width: 560px;
+}
+
 .e558-inspector {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--paper-surface-strong);
   border: 1px solid var(--paper-line);
   border-radius: 2px;
+}
+
+.e558-inspector > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .e558-inspector h4 {
@@ -148,6 +186,7 @@
 
 .e558-stat {
   padding: 8px 10px;
+  min-width: 0;
   border: 1px solid var(--paper-line);
   border-radius: 2px;
   background: var(--paper-surface);
@@ -167,6 +206,7 @@
   color: var(--paper-text);
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
 .e558-meter-list {
@@ -205,9 +245,12 @@
 
 .e558-badge {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 4px 9px;
   border-radius: 2px;
   border: 1px solid var(--paper-accent-strong);
@@ -216,6 +259,7 @@
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .e558-badge--ok {
@@ -228,9 +272,14 @@
   background: rgba(232, 106, 88, 0.16);
 }
 
-/* Matrix table for Symmetric GH Verifier */
-.e558-matrix-wrap {
+/* Matrix & table horizontal scroll containers */
+.e558-matrix-wrap,
+.e558-table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .e558-matrix {
@@ -406,12 +455,28 @@
 
 @media (max-width: 900px) {
   .e558-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .e558-frontier-row {
     grid-template-columns: 94px minmax(0, 1fr) 72px;
     gap: 8px;
     padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .e558-lab {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .e558-stage,
+  .e558-inspector {
+    padding: 10px;
+  }
+
+  .e558-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

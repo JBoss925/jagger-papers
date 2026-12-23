@@ -6,13 +6,13 @@ export const erdos558Paper: PaperDocument = {
   title:
     "Erdős Problem #558 in Lean 4: Multicolor Bipartite Ramsey Numbers and Symmetric Generalized Hadamard Records",
   subtitle:
-    "A zero-sorry Lean 4 formalization of DeepMind's Erdős #558 specification, unified spectral trace obstructions, tight algebraic asymptotics, and three new coprime-regime Symmetric Generalized Hadamard frontier records.",
+    "A ground-up guide and zero-sorry Lean 4 formalization of Erdős #558: from party-coloring intuition and eigenvalue proofs to finite-field constructions and three new Symmetric Generalized Hadamard frontier records.",
   authors: ["Jagger Brulato"],
   date: "2026",
   abstract:
-    "Erdős Problem #558 asks for the multicolor bipartite Ramsey number $R_k(K_{s,t})$: the smallest integer $m$ such that every $k$-coloring of the edges of the complete graph $K_m$ contains a monochromatic copy of the complete bipartite graph $K_{s,t}$. Determining $R_k(K_{s,t})$ in full generality remains an open problem tied to the Zarankiewicz problem $\\operatorname{ex}(n, K_{s,t})$ and conference-graph existence already at $R_2(K_{2,17})$. Rather than hiding behind a vacuous `Nat.find` existence stub, we present a complete, zero-`sorry`, zero-`native_decide` Lean 4.35.0 and Mathlib formalization (`13` modules, `6,593` lines, `271` theorems and lemmas, strictly standard axioms `[propext, Classical.choice, Quot.sound]`) targeting Google DeepMind's verbatim `FormalConjectures/ErdosProblems/558.lean` specification. The library establishes exact infinite families—including the full Burr–Roberts (1973) multicolor star theorem—alongside exact Turán decoupling proofs for $R_2(C_4) = 6$, $R_3(C_4) = 11$, and $R_2(K_{2,3}) = 10$, a pure-$\\mathbb{N}$ Kővári–Sós–Turán / Chung–Graham bound, a unified real-symmetric spectral trace obstruction proving $R_k(C_4) \\le k^2 + k + 1$ for all $k \\ge 2$ and seven frontier upper bounds simultaneously, and sharp algebraic lower bounds across $C_4$, $K_{2,t}$ (achieving the exact leading constant $t - 1$ for every $t \\ge 2$), and $K_{3,3}$ ($\\Theta(k^3)$ via Alon–Rónyai–Szabó projective norm graphs). Finally, we introduce a general Symmetric Generalized Hadamard (GH) coloring lemma that breaks the same-prime-power restriction of Lazebnik–Mubayi (2002) and yields three new kernel-verified coprime-regime frontier records uncataloged in Radziszowski's Dynamic Survey (DS1.18): $R_3(K_{2,5}) \\in [37, 40]$, $R_4(K_{2,4}) \\in [49, 53]$, and $R_5(K_{2,3}) \\in [51, 56]$.",
+    "Suppose you connect every pair of $m$ people in a room with a colored string chosen from $k$ colors. How large must $m$ be before you are guaranteed to find a team of $s$ people and a separate team of $t$ people where every single cross-team string has the same color? That threshold is the multicolor bipartite Ramsey number $R_k(K_{s,t})$, and determining it for all $(k, s, t)$ is Erdős Problem #558—an open problem since 1981. Rather than settling for a trivial existence stub, we present a complete, computer-checked Lean 4.35.0 formalization (`13` modules, `6,593` lines, `237` public / `271` total theorems, zero `sorry`, zero `native_decide`, strictly standard axioms) built from first principles against Google DeepMind's exact benchmark specification. Written for a reader with calculus, linear algebra, and introductory number theory, this paper walks through every proof and construction from scratch: the Burr–Roberts star theorem, exact small-case decoupling ($R_2(C_4) = 6$, $R_3(C_4) = 11$, $R_2(K_{2,3}) = 10$), double counting via discrete convexity, a clean symmetric-matrix eigenvalue obstruction proving $R_k(C_4) \\le k^2 + k + 1$ and seven frontier upper bounds at once, algebraic lower bounds over finite fields and norm graphs ($C_4$, $K_{2,t}$ with exact leading constant $t - 1$, and $K_{3,3}$), and a new Symmetric Generalized Hadamard coloring method yielding three uncataloged frontier records: $R_3(K_{2,5}) \\in [37, 40]$, $R_4(K_{2,4}) \\in [49, 53]$, and $R_5(K_{2,3}) \\in [51, 56]$.",
   description:
-    "A research paper and interactive laboratory covering our zero-sorry Lean 4 formalization of Erdős Problem #558, exact infinite families (Burr–Roberts), unified spectral trace obstructions, algebraic asymptotics for $C_4$, $K_{2,t}$, and $K_{3,3}$, and three newly discovered Symmetric Generalized Hadamard frontier records.",
+    "An undergraduate-friendly research paper and interactive laboratory covering our zero-sorry Lean 4 formalization of Erdős Problem #558, eigenvalue upper bounds, finite-field lower bounds, and three new Symmetric Generalized Hadamard frontier records.",
   categories: ["Formal Verification", "Research Notes", "Systems"],
   tags: [
     "Lean 4",
@@ -56,40 +56,52 @@ export const erdos558Paper: PaperDocument = {
     {
       id: "party-coloring-puzzle",
       eyebrow: "I",
-      title: "The Party Coloring Puzzle: From Intuition to Erdős Problem #558",
+      title: "The Party Coloring Puzzle: What Erdős Problem #558 Actually Asks",
       blocks: [
         {
           kind: "paragraph",
-          text: "Imagine $m$ guests standing in a room, and between every single pair of guests you stretch a colored string chosen from a palette of $k$ colors—say red, teal, and gold. This all-pairs network is the complete graph $K_m$. Now ask a deceptively simple question: how large must the room be before a neat, single-color pattern is mathematically unavoidable, no matter how cleverly an adversary assigns the colors?",
+          text: "Imagine $m$ guests standing in a room, and between every single pair of guests you stretch a colored string chosen from $k$ available colors—say red, teal, and gold. In graph theory, the $m$ guests are called vertices, the $\\binom{m}{2} = m(m - 1)/2$ strings are called edges, and this all-pairs network is the complete graph $K_m$.",
         },
         {
           kind: "paragraph",
-          text: "In Erdős Problem #558, the forbidden pattern is a complete bipartite graph $K_{s,t}$: a team of $s$ guests on the left and a disjoint team of $t$ guests on the right such that every single left-to-right pair is linked by the exact same color. Small shapes immediately become familiar. A $K_{1,t}$ is a monochromatic star: one guest radiating $t$ same-colored spokes. A $K_{2,2}$ is a four-cycle $C_4$: two guests on the left who share two common neighbors on the right in the same color. In general, a $K_{2,t}$ appears in color $c$ if and only if some pair of guests $(u, v)$ shares at least $t$ common neighbors in color $c$.",
+          text: "Now ask a classic Ramsey-theory question: how large does the party have to be before a neat, single-color pattern becomes mathematically unavoidable, no matter how cleverly an adversary assigns the colors?",
+        },
+        {
+          kind: "paragraph",
+          text: "In Erdős Problem #558, the pattern we are hunting for is called a complete bipartite graph, written $K_{s,t}$. Picture splitting a group of guests into two separate teams: a left team of size $s$ and a disjoint right team of size $t$. We get a monochromatic $K_{s,t}$ whenever every single string connecting a left-team member to a right-team member has the exact same color. (We do not care what colors connect two people on the same team.)",
+        },
+        {
+          kind: "paragraph",
+          text: "Concrete small values of $s$ and $t$ make this picture immediate. A $K_{1,t}$ is a star: one person radiating $t$ strings of the same color. A $K_{2,2}$ is a 4-cycle $C_4$—a square loop of four people connected by four edges of the same color. More generally, a $K_{2,t}$ appears in color $c$ if and only if some pair of guests $(u, v)$ shares at least $t$ common neighbors linked to both $u$ and $v$ by color $c$. We call that count of shared same-color neighbors the codegree of $(u, v)$.",
+        },
+        {
+          kind: "paragraph",
+          text: "Let us try a tiny warm-up by hand: what is $R_2(C_4)$, using $k = 2$ colors (red and teal) and hunting for a single-color square $K_{2,2}$? Put $5$ guests in a pentagon. Color the $5$ outer edges of the pentagon red, and color the $5$ inner star diagonals teal. Every pair of guests shares at most $1$ red neighbor and at most $1$ teal neighbor—so there is NO red square and NO teal square! That single picture proves $R_2(C_4) \\ge 6$. Add a sixth guest, and as we will prove in Section IV, a single-color square becomes unavoidable, so $R_2(C_4) = 6$.",
         },
         {
           kind: "flow",
           label: "Research and formalization pipeline",
           stages: [
             "DeepMind #558 Spec",
-            "Exact Families",
-            "KST & Spectral Bounds",
-            "Algebraic Families",
+            "Exact Star Families",
+            "Double Counting & Eigenvalues",
+            "Finite Fields & Norm Graphs",
             "Symmetric GH Records",
             "Lean 4 Kernel Audit",
           ],
           caption:
-            "Every result starts from the exact `IsLeast` predicate of `FormalConjectures/ErdosProblems/558.lean` and ends in a zero-`sorry`, zero-`native_decide` Lean 4.35.0 build checked strictly against standard axioms.",
+            "Every theorem starts from Google DeepMind's exact `IsLeast` predicate in `FormalConjectures/ErdosProblems/558.lean` and finishes in a zero-`sorry`, zero-`native_decide` Lean 4.35.0 build verified strictly under standard mathematical axioms.",
         },
         {
           kind: "equation",
           label: "Definition of the multicolor bipartite Ramsey number R_k(K_{s,t})",
           tex: "R_k(K_{s,t}) := \\min \\Bigl\\{ m \\in \\mathbb{N} \\;\\Big|\\; \\forall\\, c : E(K_m) \\to \\{1,\\dots,k\\},\\; \\exists\\, i,\\; K_{s,t} \\subseteq c^{-1}(i) \\Bigr\\}",
           caption:
-            "Poseidon's coin has two sides: proving an upper bound $R_k(K_{s,t}) \\le n$ requires ruling out all $k^{\\binom{n}{2}}$ colorings of $K_n$, while proving a lower bound $R_k(K_{s,t}) \\ge n + 1$ requires exhibiting just one explicit $k$-coloring of $K_n$ with zero monochromatic copies of $K_{s,t}$.",
+            "Every Ramsey number is a two-sided battle. Proving an upper bound $R_k(K_{s,t}) \\le n$ means ruling out ALL $k^{\\binom{n}{2}}$ colorings of $K_n$ with a universal argument. Proving a lower bound $R_k(K_{s,t}) \\ge n + 1$ means building just ONE explicit coloring of $K_n$ with zero monochromatic copies of $K_{s,t}$.",
         },
         {
           kind: "paragraph",
-          text: "Paul Erdős posed the problem of determining $R_k(K_{s,t})$ for all positive integers $k, s, t$ in his 1981 Calcutta survey (problem [Er81c]). Notice two important literature conventions so no reader gets tripped up by off-by-one discrepancies. First, Problem #558 colors the complete host graph $K_m$, not the bipartite host $K_{m,m}$ (which defines the separate bipartite Ramsey number $BR_k(K_{s,t})$). Second, we follow Erdős and Google DeepMind's convention where $R_k(K_{s,t})$ is the minimum $m$ forcing a monochromatic copy, rather than the maximum avoiding size (off by 1 in Alon–Rónyai–Szabó 1999).",
+          text: "Paul Erdős posed the challenge of determining $R_k(K_{s,t})$ for all $k, s, t \\ge 1$ in 1981. One quick notation heads-up: some papers color only the edges between two halves ($K_{m,m}$), and a few papers report the largest avoiding size $m - 1$ instead of the forcing threshold $m$. Here we follow Erdős and Google DeepMind: the host graph is the full complete graph $K_m$, and $R_k(K_{s,t})$ is the smallest $m$ that forces a monochromatic $K_{s,t}$.",
         },
         {
           kind: "example",
@@ -108,68 +120,80 @@ def Erdos558Statement (R : ℕ → ℕ → ℕ → ℕ) : Prop :=
     IsLeast {m : ℕ | ∀ C : TopEdgeLabeling (Fin m) (Fin k),
       ∃ i, completeBipartiteGraph (Fin s) (Fin t) ⊑ C.labelGraph i} (R k s t)`,
           caption:
-            "Pinned to `leanprover/lean4:v4.35.0` and `mathlib` `v4.35.0`, matching Google DeepMind's `FormalConjectures/ErdosProblems/558.lean` definitionally (`Iff.rfl`).",
+            "Lean 4 is a proof assistant: a strict computer referee that checks every logical step down to foundational axioms. Our `Erdos558Statement` matches Google DeepMind's `FormalConjectures/ErdosProblems/558.lean` definitionally (`Iff.rfl`).",
         },
         {
           kind: "paragraph",
-          text: "Before diving into theorems, explore four genuine, kernel-verified avoiding colorings below—from the 5-cycle proving $R_2(C_4) \\ge 6$ all the way to the 19-vertex $\\mathbb{Z}_{19}$ cubic-residue graph proving $R_3(K_{2,3}) \\ge 20$. Click any pair of vertices $(u, v)$ to watch their monochromatic common neighbors light up as solid wedges and stay strictly below the forbidden threshold $t$.",
+          text: "Before we prove anything, try the four kernel-verified avoiding colorings in the interactive explorer below—from the 5-guest pentagon proving $R_2(C_4) \\ge 6$ up to the 19-guest modular-arithmetic coloring proving $R_3(K_{2,3}) \\ge 20$. Click any pair of guests $(u, v)$ to watch their monochromatic common neighbors light up as solid wedges and stay strictly below the forbidden threshold $t$.",
         },
       ],
     },
     {
       id: "mathematical-integrity",
       eyebrow: "II",
-      title: "Why Erdős #558 Is Still Open—And Why We Refused a Vacuous Proof",
+      title: "Why Erdős #558 Is Still Open—And Why We Refused a Fake Proof",
       blocks: [
         {
           kind: "paragraph",
-          text: "Why has a 45-year-old question about coloring strings between guests resisted a closed-form formula? Three deep structural walls block any uniform answer across all $(k, s, t)$:",
+          text: "At first glance, finding a formula for $R_k(K_{s,t})$ sounds like a counting exercise. Why has it stayed open for over 45 years? Because solving it for all $(k, s, t)$ runs straight into three of the deepest unsolved bottlenecks in combinatorics:",
         },
         {
           kind: "bullets",
           items: [
-            "The Zarankiewicz bottleneck: Any $K_{s,t}$-free $k$-coloring of $K_n$ decomposes the $\\binom{n}{2}$ edges into $k$ graphs each with at most $\\operatorname{ex}(n, K_{s,t})$ edges. Even for $K_{4,4}$, the true asymptotic exponent of the Turán number $\\operatorname{ex}(n, K_{4,4})$ is a famous open problem (conjectured $\\Theta(n^{7/4})$, best lower bound only $\\Omega(n^{8/5})$), leaving even the exponent of $k$ in $R_k(K_{4,4})$ wide open between $\\Omega(k^{5/2})$ and $O(k^4)$.",
-            "The edge-tiling obstruction: Knowing $\\operatorname{ex}(n, K_{s,t})$ only gives a necessary condition $k \\cdot \\operatorname{ex}(n, K_{s,t}) \\ge \\binom{n}{2}$. Proving a matching lower bound requires packing $k$ edge-disjoint $K_{s,t}$-free graphs into $K_n$ without a single leftover edge—something algebraic constructions achieve cleanly only along special prime-power or norm-graph families.",
-            "Hard combinatorial designs already at two colors: Exoo, Harborth, and Mengersen (1989) proved $R_2(K_{2,t}) \\le 4t - 2$ with equality if and only if a strongly regular conference graph $\\operatorname{srg}(4t - 3, 2t - 2, t - 2, t - 1)$ exists. At $t = 17$, $4t - 3 = 65$ is the first unresolved conference-graph order, leaving $R_2(K_{2,17}) \\in \\{65, 66\\}$ open to this day.",
+            "The single-color packing wall (the Zarankiewicz problem): Before you even think about $k$ colors, ask how many edges a SINGLE graph on $n$ vertices can have without containing $K_{s,t}$. That maximum is written $\\operatorname{ex}(n, K_{s,t})$. Already for $K_{4,4}$, nobody on Earth knows the exact growth exponent of $\\operatorname{ex}(n, K_{4,4})$! It is conjectured to grow like $n^{7/4}$, while the best known lower bound is only $n^{8/5}$. That single gap leaves $R_k(K_{4,4})$ floating somewhere between $k^{5/2}$ and $k^4$.",
+            "The jigsaw-packing problem: Even if you know the maximum edge count $\\operatorname{ex}(n, K_{s,t})$ for one color, proving a lower bound for $R_k(K_{s,t})$ asks you to pack $k$ edge-disjoint $K_{s,t}$-free graphs together so they cover EVERY single edge of $K_n$ with zero leftovers. Doing that cleanly usually requires deep algebraic symmetry.",
+            "Mystery designs even at two colors: Exoo, Harborth, and Mengersen (1989) proved $R_2(K_{2,t}) \\le 4t - 2$, with equality if and only if a highly symmetric object called a conference graph exists on $4t - 3$ vertices (a graph where every vertex has degree $2t - 2$, adjacent pairs share $t - 2$ neighbors, and non-adjacent pairs share $t - 1$). At $t = 17$, $4t - 3 = 65$ is the smallest order where nobody knows whether such a graph exists—so even $R_2(K_{2,17}) \\in \\{65, 66\\}$ is still open!",
           ],
         },
         {
           kind: "paragraph",
-          text: "This exposes a subtle trap in formalizing open `question value` benchmarks like DeepMind's `FormalConjectures/ErdosProblems/558.lean`. In DeepMind's file, the placeholder `def erdos_558.answer : ℕ → ℕ → ℕ → ℕ := by sorry` asks for the function $R(k, s, t)$. Because Lean includes classical choice (`Nat.find` / `Classical.choose`), a dishonest formalizer could trivially define `R` as the least $m$ guaranteed to exist by a crude upper bound, discharge `theorem erdos_558` in ten lines, and declare an open Erdős problem solved—without ever computing a single Ramsey number!",
+          text: "Understanding why the problem is genuinely open also explains an important honesty rule in Lean 4 formalization. DeepMind's benchmark asks for a function `R : ℕ → ℕ → ℕ → ℕ` satisfying `Erdos558Statement R`. Because classical logic includes the well-ordering principle (every nonempty set of natural numbers has a smallest element, called `Nat.find` in Lean), someone could trivially define `R(k, s, t)` as 'the smallest $m$ that works,' prove it exists using a crude bound, and claim Erdős #558 is 'solved'—without ever computing a single number or proving a single genuine theorem!",
         },
         {
           kind: "paragraph",
-          text: "We explicitly reject that shortcut. In `Erdos558/Summary.lean`, our existence theorem `exists_erdos558Statement` is clearly documented as proving well-definedness only (derived constructively from our pure-$\\mathbb{N}$ Kővári–Sós–Turán upper bound). Every substantive theorem in the library instead takes an arbitrary function `R` satisfying `Erdos558Statement R` and proves genuine mathematical content: exact closed forms for infinite families, exact small values, sharp spectral upper bounds, two-sided asymptotic sandwiches, and three brand-new Symmetric Generalized Hadamard frontier lower bounds—all verified under strictly standard axioms `[propext, Classical.choice, Quot.sound]` with zero `sorry`, zero `admit`, and zero `native_decide`.",
+          text: "We explicitly refuse that loophole. While `Erdos558/Summary.lean` proves `exists_erdos558Statement` solely to show that the Ramsey function is well-defined, every substantive result in our library assumes an arbitrary function `R` satisfying `Erdos558Statement R` and pins down what `R` MUST equal or lie between: exact infinite families, exact small values, a unified linear-algebra upper bound, tight asymptotic growth laws, and three genuinely new lower-bound records—all verified with zero `sorry` (no skipped steps) and zero `native_decide` (no unverified external compiler shortcut).",
         },
       ],
     },
     {
       id: "exact-infinite-families",
       eyebrow: "III",
-      title: "Exact Infinite Families and the Burr–Roberts Parity Flip",
+      title: "Warming Up with Exact Families: Stars and the Parity Flip",
       blocks: [
         {
           kind: "paragraph",
-          text: "We begin with the boundary cases where $R_k(K_{s,t})$ admits an exact closed form for infinitely many parameters. In `Erdos558/ExactFamilies.lean`, two baseline theorems establish $R_1(K_{s,t}) = s + t$ (`erdos558_one_color`, since with one color the entire host $K_{s+t}$ is monochromatic and splits cleanly into parts of sizes $s$ and $t$, while $K_{s+t-1}$ lacks vertices) and $R_k(K_{1,1}) = 2$ (`erdos558_one_one`, since $K_2$ has one edge of some color while $K_1$ has none).",
+          text: "When learning a hard problem, the smartest move is to start with the boundary cases where we can find an exact formula. First, what if there is only $k = 1$ color? Then every string has the same color, so we simply need enough guests to form two disjoint teams of sizes $s$ and $t$. That takes exactly $s + t$ guests: $R_1(K_{s,t}) = s + t$ (`erdos558_one_color`). Similarly, what if $s = t = 1$? A $K_{1,1}$ is just a single edge, so $2$ guests always have one edge of some color while $1$ guest has none: $R_k(K_{1,1}) = 2$ (`erdos558_one_one`).",
         },
         {
           kind: "paragraph",
-          text: "The first genuinely rich infinite family is multicolor stars ($s = 1$ or $t = 1$), settled completely by Burr and Roberts (1973) and formalized in `Erdos558/BurrRoberts.lean`. A monochromatic $K_{1,t}$ is simply a vertex of degree at least $t$ in some color class (`completeBipartiteGraph_one_isContained_iff`). By the pigeonhole principle, if every vertex has degree at most $t - 1$ in each of the $k$ colors, then a vertex can have at most $k(t - 1)$ total neighbors, forcing $m - 1 \\le k(t - 1)$—hence $R_k(K_{1,t}) \\le k(t - 1) + 2$.",
+          text: "The first genuinely surprising infinite family is multicolor stars, where $s = 1$ and $t$ is arbitrary (`Erdos558/BurrRoberts.lean`). A monochromatic $K_{1,t}$ is just a single guest who has at least $t$ strings of the same color attached to them—in graph terms, a vertex of degree at least $t$ in some color.",
+        },
+        {
+          kind: "paragraph",
+          text: "Start with the pigeonhole principle. Suppose you have $m$ guests and you manage to avoid $K_{1,t}$ in all $k$ colors. Then every guest has at most $t - 1$ strings of color 1, at most $t - 1$ strings of color 2, and so on across all $k$ colors. In total, a guest can be connected to at most $k(t - 1)$ other guests. Since every guest is connected to all $m - 1$ other people in the room, we must have $m - 1 \\le k(t - 1)$, so $m \\le k(t - 1) + 1$. Therefore, $R_k(K_{1,t}) \\le k(t - 1) + 2$ always!",
+        },
+        {
+          kind: "paragraph",
+          text: "Now look closely at the exact threshold $m = k(t - 1) + 1$, where there is zero slack. To avoid a monochromatic $K_{1,t}$ on $m = k(t - 1) + 1$ guests, EVERY single guest must have degree EXACTLY $t - 1$ in EVERY single color. Try $k = 2$ colors and $t = 2$ spokes: $m = 2(1) + 1 = 3$ guests, and each guest must have degree exactly $1$ in red. Can you pair up $3$ guests into red couples so everyone has exactly $1$ red partner? Of course not—$3$ is odd!",
+        },
+        {
+          kind: "paragraph",
+          text: "That tiny observation generalizes via the Handshaking Lemma: in any graph, if you add up the degrees of all vertices, every edge gets counted twice (once at each endpoint), so the sum of degrees MUST be even. When both $k$ and $t$ are even, $m = k(t - 1) + 1$ is odd and $t - 1$ is also odd, so their product $m(t - 1)$ is odd—impossible! Thus the answer drops by 1 precisely when $k$ and $t$ are both even. That is the Burr–Roberts Theorem (1973):",
         },
         {
           kind: "equation",
           label: "Burr–Roberts multicolor star Ramsey theorem (1973)",
           tex: "R_k(K_{1,t}) = R_k(K_{t,1}) = k(t - 1) + \\begin{cases} 1 & \\text{if } 2 \\mid k \\text{ and } 2 \\mid t, \\\\ 2 & \\text{otherwise.} \\end{cases}",
           caption:
-            "Formalized for all $k, t \\ge 1$ as `erdos558_star_left` and `erdos558_star_right` in `Erdos558/Summary.lean` (via `Erdos558/BurrRoberts.lean` and bipartite symmetry `isBipartiteRamsey_symm`).",
+            "Formalized for all $k, t \\ge 1$ as `erdos558_star_left` and `erdos558_star_right` in `Erdos558/Summary.lean`.",
         },
         {
           kind: "paragraph",
-          text: "Why does the answer drop by 1 precisely when both $k$ and $t$ are even? At $m = k(t - 1) + 1$, avoiding $K_{1,t}$ leaves zero slack at every vertex: every vertex must have exact degree $t - 1$ in every color. When $k$ and $t$ are both even, $m = k(t - 1) + 1$ is odd and $t - 1$ is also odd. Summing degrees in color $0$ yields $m(t - 1)$—an odd number—contradicting the Handshaking Lemma (`SimpleGraph.sum_degrees_eq_twice_card_edges`), which states that the sum of degrees in any graph equals twice its edge count!",
+          text: "To prove this formula is sharp, we also have to BUILD avoiding colorings on $m_{\\text{avoid}} = R_k(K_{1,t}) - 1$ guests for every pair $(k, t)$. Two simple constructions cover every case in `Erdos558/BurrRoberts.lean`. When $t = 2r + 1$ is odd, place the $2kr + 1$ guests around a clock face; the circular distance between any two guests is between $1$ and $kr$, so slice those $kr$ distances into $k$ groups of $r$ distances each—every guest has $r$ clockwise and $r$ counterclockwise neighbors in each color, giving exact degree $2r = t - 1$.",
         },
         {
           kind: "paragraph",
-          text: "Matching this upper bound constructively across all four parity combinations splits into two clean algebraic colorings in `Erdos558/BurrRoberts.lean`. When $t = 2r + 1$ is odd, we color `Fin (2 * k * r + 1)` by grouping cyclic distances $\\delta(u, v) \\in \\{1, \\dots, kr\\}$ into $k$ contiguous blocks of size $r$, making every color $2r$-regular. When $t$ is even, $m_{\\text{avoid}} = R_k(K_{1,t}) - 1$ is always even (say $p + 1$ with $p$ odd); we build a canonical 1-factorization `matchColor` of $K_{p+1}$ on `Option (Fin p)` via $(x, y) \\mapsto (x + y) \\bmod p$ and $(\\text{none}, x) \\mapsto 2x \\bmod p$, then bundle at most $t - 1$ disjoint matchings into each of the $k$ colors.",
+          text: "When $t$ is even, the parity flip guarantees that $m_{\\text{avoid}}$ is ALWAYS an even number, say $p + 1$ with $p$ odd. Label $p$ guests around a circle by $0, 1, \\dots, p - 1$ and put one extra guest at the center (like a round-robin sports tournament!). In round $c \\in \\{0, \\dots, p - 1\\}$, pair every outer player $x$ with $(c - x) \\bmod p$, and pair the leftover player (where $2x \\equiv c \\pmod p$) with the center guest. This slices $K_{p+1}$ into $p$ disjoint perfect matchings (degree-1 layers). Simply bundle $t - 1$ matchings into each color, and you have a completely explicit avoiding coloring!",
         },
       ],
     },
@@ -180,67 +204,98 @@ def Erdos558Statement (R : ℕ → ℕ → ℕ → ℕ) : Prop :=
       blocks: [
         {
           kind: "paragraph",
-          text: "Once both parts satisfy $s, t \\ge 2$, vertices no longer act independently: we must control pairs of vertices and their common neighbors. A remarkably effective upper-bound weapon for small parameters is Turán decoupling (`ramseyProp_of_turan` in `Erdos558/Basic.lean`): instead of analyzing $k$ coupled color classes simultaneously, bound the maximum number of edges $\\operatorname{ex}(n, K_{s,t})$ in a single $K_{s,t}$-free graph on $n$ vertices. Whenever $k \\cdot \\operatorname{ex}(n, K_{s,t}) < \\binom{n}{2}$, the pigeonhole principle guarantees that at least one of the $k$ color classes exceeds the Turán threshold and must contain $K_{s,t}$.",
+          text: "Once both teams have size at least $2$ (starting with squares $K_{2,2} = C_4$), counting single-vertex degrees is no longer enough—we have to track pairs of vertices and their common neighbors. How do you prove an exact upper bound like $R_2(C_4) \\le 6$ or $R_3(C_4) \\le 11$ without checking millions of colorings?",
+        },
+        {
+          kind: "paragraph",
+          text: "The cleanest trick is called Turán decoupling (`ramseyProp_of_turan` in `Erdos558/Basic.lean`). Forget about the $k$ colors interacting for a moment, and ask a single-color question: what is the maximum number of edges $\\operatorname{ex}(n, K_{s,t})$ that ONE graph on $n$ vertices can contain without forming $K_{s,t}$? If you have $k$ colors, together they hold at most $k \\cdot \\operatorname{ex}(n, K_{s,t})$ edges. So if that product is strictly smaller than the total number of edges $\\binom{n}{2}$ in $K_n$, at least one color MUST exceed the threshold and contain $K_{s,t}$!",
         },
         {
           kind: "equation",
           label: "Turán decoupling criterion (ramseyProp_of_turan)",
           tex: "k \\cdot \\operatorname{ex}(n, K_{s,t}) < \\binom{n}{2} \\;\\implies\\; R_k(K_{s,t}) \\le n",
           caption:
-            "Decoupling reduces a $k$-color Ramsey upper bound to a single-color extremal graph theory inequality, powering both our exact Lean 4 proofs in `SmallValues.lean` and Reid Ryo Kawane's December 2026 resolution of $R_3(K_{2,3}) = 20$.",
+            "Pigeonhole on edge counts: if $k$ copies of the densest possible $K_{s,t}$-free graph cannot even supply enough edges to fill $K_n$, no avoiding $k$-coloring of $K_n$ can exist.",
         },
         {
           kind: "paragraph",
-          text: "In `Erdos558/SmallValues.lean` (`1,264` lines), we formalize three classic exact bipartite Ramsey numbers end to end by pairing kernel-verified avoiding witnesses with pure combinatorial Turán proofs:",
+          text: "Let us see Turán decoupling prove $R_2(C_4) = 6$ in real time! A 6-vertex complete graph $K_6$ has $\\binom{6}{2} = 15$ edges. Can a single $C_4$-free graph on $6$ vertices have $8$ edges? If it did, the sum of its degrees would be $16$, forcing vertices of degree $3$ or $4$; a quick check of their neighborhoods shows two vertices must share $2$ common neighbors, creating a $C_4$. Thus $\\operatorname{ex}(6, C_4) \\le 7$. With $k = 2$ colors, $2 \\cdot 7 = 14 < 15$, so one color MUST contain a $C_4$! Paired with our 5-guest pentagon, $R_2(C_4) = 6$.",
+        },
+        {
+          kind: "paragraph",
+          text: "In `Erdos558/SmallValues.lean` (`1,264` lines), we use this exact blueprint—combining an explicit avoiding witness with a completely formalized single-color Turán proof—to nail down three classic exact Ramsey numbers:",
         },
         {
           kind: "bullets",
           items: [
-            "$R_2(C_4) = 6$ (`erdos558_2_2_2`): The self-complementary 5-cycle $C_5$ on $K_5$ gives $R_2(C_4) \\ge 6$, while a clean case split proves $\\operatorname{ex}(6, C_4) \\le 7$, giving $2 \\cdot 7 = 14 < 15 = \\binom{6}{2}$.",
-            "$R_2(K_{2,3}) = R_2(K_{3,2}) = 10$ (`erdos558_2_2_3`, `erdos558_2_3_2`): The self-complementary Rook's graph $K_3 \\square K_3$ (isomorphic to Paley(9)) gives $R_2(K_{2,3}) \\ge 10$, paired with a degree-sequence and neighborhood analysis proving $\\operatorname{ex}(10, K_{2,3}) \\le 22$ ($2 \\cdot 22 = 44 < 45 = \\binom{10}{2}$).",
-            "$R_3(C_4) = 11$ (`erdos558_3_2_2`): The Lazebnik–Woldar coloring of $K_{10}$ on $\\mathbb{F}_3^2 \\cup \\{\\infty\\}$ gives $R_3(C_4) \\ge 11$, paired with an exhaustive structural proof of $\\operatorname{ex}(11, C_4) \\le 18$ ($3 \\cdot 18 = 54 < 55 = \\binom{11}{2}$).",
+            "$R_2(C_4) = 6$ (`erdos558_2_2_2`): The 5-cycle $C_5$ on $K_5$ avoids $C_4$ in both colors, while $\\operatorname{ex}(6, C_4) \\le 7$ gives $2 \\cdot 7 = 14 < 15 = \\binom{6}{2}$.",
+            "$R_2(K_{2,3}) = R_2(K_{3,2}) = 10$ (`erdos558_2_2_3`, `erdos558_2_3_2`): Arrange $9$ guests in a $3 \\times 3$ chessboard grid. Color two guests red if they share a row or column (the Rook's graph $K_3 \\square K_3$), and teal otherwise. No pair shares $3$ common neighbors in either color, proving $R_2(K_{2,3}) \\ge 10$. On $10$ vertices, we prove $\\operatorname{ex}(10, K_{2,3}) \\le 22$, giving $2 \\cdot 22 = 44 < 45 = \\binom{10}{2}$.",
+            "$R_3(C_4) = 11$ (`erdos558_3_2_2`): Our finite-field coloring of $K_{10}$ (explained in Section VI) avoids $C_4$ in all 3 colors, while an exhaustive degree-sequence analysis proves $\\operatorname{ex}(11, C_4) \\le 18$, giving $3 \\cdot 18 = 54 < 55 = \\binom{11}{2}$.",
           ],
         },
         {
           kind: "paragraph",
-          text: "The same module also provides the first Lean 4 formalization of the July 2026 Wave 6b theorem $20 \\le R_3(K_{2,3}) \\le 22$ (`erdos558_3_2_3_bounds`): our circulant verification lemma `hasAvoidingColoring_of_circulant` kernel-checks the $\\mathbb{Z}_{19}$ cubic-residue partition $S_0 = \\{1,7,8,11,12,18\\}$, $S_1 = \\{2,3,5,14,16,17\\}$, $S_2 = \\{4,6,9,10,13,15\\}$ (where every color class is 6-regular with 57 edges and codegrees in $\\{1, 2\\}$), while the upper bound $22$ drops out in one line from our spectral trace obstruction below. Remarkably, in December 2026 Reid Ryo Kawane settled the exact value $R_3(K_{2,3}) = 20$ via Turán decoupling—proving $\\operatorname{ex}(20, K_{2,3}) = 63$ ($3 \\cdot 63 = 189 < 190 = \\binom{20}{2}$) using 1,015 exact integer Farkas LP duals and 495 `drat-trim` / `cake_lpr` SAT proofs across 10,354 candidate degree sequences.",
+          text: "The same module also formalizes a celebrated recent milestone, $20 \\le R_3(K_{2,3}) \\le 22$ (`erdos558_3_2_3_bounds`). For the lower bound, label $19$ guests by remainders modulo $19$ ($\\mathbb{Z}_{19}$) and color each edge $(u, v)$ by which of three symmetric cubic-residue buckets $(u - v) \\bmod 19$ lands in: $S_0 = \\{1,7,8,11,12,18\\}$, $S_1 = \\{2,3,5,14,16,17\\}$, or $S_2 = \\{4,6,9,10,13,15\\}$. Every pair of guests shares only $1$ or $2$ common neighbors per color, never $3$! The upper bound $22$ drops out in one line from our linear-algebra eigenvalue theorem in Section V. (In December 2026, Reid Ryo Kawane closed the final gap $R_3(K_{2,3}) = 20$ via Turán decoupling, proving $\\operatorname{ex}(20, K_{2,3}) = 63$ with $3 \\cdot 63 = 189 < 190$ using 1,015 linear-programming duals and 495 computer-checked SAT proofs.)",
         },
       ],
     },
     {
       id: "spectral-upper-bounds",
       eyebrow: "V",
-      title: "General Upper Bounds and the Unified Spectral Trace Obstruction",
+      title: "Double Counting and the Linear-Algebra Eigenvalue Obstruction",
       blocks: [
         {
           kind: "paragraph",
-          text: "To bound $R_k(K_{s,t})$ for arbitrary $k, s, t \\ge 1$ without invoking real analysis or the general clique Ramsey theorem, `Erdos558/UpperBounds.lean` develops pure-$\\mathbb{N}$ Kővári–Sós–Turán double counting. In any $K_{s,t}$-free graph $G$ on $m$ vertices, counting pairs $(w, A)$ where $A$ is an $s$-subset of $N_G(w)$ two ways gives $\\sum_{w} \\binom{\\deg_G(w)}{s} \\le (t - 1)\\binom{m}{s}$. Summing across all $k$ colors and applying discrete Jensen convexity for $d \\mapsto \\binom{d}{s}$ (`discrete_jensen_choose`, proved via an integer tangent-line / subgradient inequality `choose_tangent_ineq`) yields our explicit non-asymptotic Chung–Graham bound:",
+          text: "Case-by-case proofs work for $K_6$ or $K_{11}$, but how do we prove upper bounds for ALL $(k, s, t)$ at once? Here we use one of the cleanest arguments in combinatorics—the Kővári–Sós–Turán double-counting method—followed by a jaw-dropping piece of undergraduate linear algebra.",
+        },
+        {
+          kind: "paragraph",
+          text: "Take any single $K_{s,t}$-free graph $G$ on $m$ vertices, and count how many 'claws' $(w, A)$ it contains, where $w$ is a center vertex and $A$ is a set of $s$ distinct neighbors of $w$. Count these claws two ways:",
+        },
+        {
+          kind: "bullets",
+          items: [
+            "By the center vertex $w$: A vertex $w$ with $\\deg_G(w)$ neighbors can choose $s$ of them in $\\binom{\\deg_G(w)}{s}$ ways. Summing over all $w$ gives $\\sum_w \\binom{\\deg_G(w)}{s}$ claws.",
+            "By the $s$-element team $A$: There are $\\binom{m}{s}$ possible teams $A$ of size $s$. If ANY team $A$ were chosen by $t$ or more centers $w$, those $t$ centers plus $A$ would form a forbidden $K_{s,t}$! So each team $A$ appears at most $t - 1$ times, giving at most $(t - 1)\\binom{m}{s}$ claws in total.",
+          ],
+        },
+        {
+          kind: "paragraph",
+          text: "Comparing the two counts yields $\\sum_w \\binom{\\deg_G(w)}{s} \\le (t - 1)\\binom{m}{s}$. Now add this inequality across all $k$ colors. Because the binomial function $d \\mapsto \\binom{d}{s}$ bends upward (it is convex—just like $x^2$ in calculus!), the sum $\\sum \\binom{d_i}{s}$ is minimized when every vertex splits its $m - 1$ edges as evenly as possible among the $k$ colors, giving degree $(m - 1)/k$ in each color. In `Erdos558/UpperBounds.lean`, we prove this discrete Jensen inequality using purely integer tangent lines (`choose_tangent_ineq`), deriving the Chung–Graham upper bound:",
         },
         {
           kind: "equation",
           label: "Pure-N Chung–Graham bound and sharp s = 2 specialization",
           tex: "R_k(K_{s,t}) \\le (t - 1)k^s + \\left(\\frac{s(s-1)}{2} + 1\\right)k + 1, \\qquad R_k(K_{2,t}) \\le (t - 1)k^2 + k + 2",
           caption:
-            "Formalized as `ramsey_le_kst_general` and `ramsey_le_k2t_kst` in `Erdos558/UpperBounds.lean`. Well-ordering of $\\mathbb{N}$ immediately yields `exists_isBipartiteRamsey` for all $k, s, t \\ge 1$.",
+            "Formalized as `ramsey_le_kst_general` and `ramsey_le_k2t_kst` in `Erdos558/UpperBounds.lean`. Notice the exponent of $k$ matches the smaller team size $s$: quadratic ($k^2$) for $K_{2,t}$ and cubic ($k^3$) for $K_{3,3}$.",
         },
         {
           kind: "paragraph",
-          text: "Now zoom in on the boundary vertex count $n = (t - 1)k^2 + k + 1$ for $K_{2,t}$—just one vertex below Chung–Graham's bound. At this exact $n$, we have $n - 1 = k d$ with $d = (t - 1)k + 1$, and both sides of the double-counting inequality match to the last integer! Because discrete Jensen for $\\binom{d}{2}$ is strictly convex, `k2t_avoiding_extremal_regular` proves that any $K_{2,t}$-free $k$-coloring of $K_n$ forces every color class $G$ to be extraordinarily rigid: $G$ must be $d$-regular, and every pair of distinct vertices must have exact uniform codegree $\\lambda = t - 1$.",
+          text: "Now zoom in on the boundary vertex count $n = (t - 1)k^2 + k + 1$ for $K_{2,t}$—just ONE guest below Chung–Graham's bound. Plugging $n$ into the double-counting formula reveals a miracle: $n - 1 = kd$ where $d = (t - 1)k + 1$, and BOTH sides of the claw inequality match to the exact integer! Because $d \\mapsto \\binom{d}{2}$ is strictly convex, there is zero wiggle room anywhere: if an avoiding $k$-coloring of $K_n$ existed, EVERY color class $G$ would have to be ultra-symmetric (`k2t_avoiding_extremal_regular`): every vertex must have exact degree $d = (t - 1)k + 1$, and every single pair of distinct vertices must share EXACTLY $\\lambda = t - 1$ common neighbors!",
         },
         {
           kind: "paragraph",
-          text: "Such extremal regularity triggers a devastating spectral obstruction (`Erdos558/SpectralUpperBounds.lean`). Let $A$ be the real symmetric $n \\times n$ adjacency matrix of color $0$, let $J$ be the all-ones matrix, and set $m := d - \\lambda = (t - 1)(k - 1) + 1$. Regularity and uniform codegree translate directly into the matrix identities $AJ = dJ$ and $A^2 = mI + \\lambda J$. Subtracting the rank-1 trivial eigenspace via the shifted symmetric matrix $B := A - \\frac{d}{n}J$ annihilates $J$ ($JB = 0$) and produces:",
+          text: "This is where undergraduate linear algebra delivers a knockout punch (`Erdos558/SpectralUpperBounds.lean`). Represent color $0$ by its $n \\times n$ adjacency matrix $A$: put $A_{u,v} = 1$ if edge $(u, v)$ has color $0$, and $0$ otherwise. Because edges are undirected, $A$ is real and symmetric—so by the Spectral Theorem from linear algebra, $A$ is diagonalizable with $n$ real eigenvalues!",
+        },
+        {
+          kind: "paragraph",
+          text: "Now compute the matrix square $A^2$. The $(u, v)$ entry of $A^2$ counts how many 2-step walks go from $u$ to $v$ in color $0$. For $u = v$, a 2-step walk just steps out to a neighbor and back, so $(A^2)_{u,u} = d$. For $u \\ne v$, a 2-step walk goes through a common neighbor of $u$ and $v$, so $(A^2)_{u,v} = \\lambda = t - 1$! Writing $I$ for the identity matrix, $J$ for the all-ones matrix, and $m := d - \\lambda = (t - 1)(k - 1) + 1$, we get two crisp matrix equations: $AJ = dJ$ and $A^2 = mI + \\lambda J$.",
+        },
+        {
+          kind: "paragraph",
+          text: "Watch how cleanly we peel off the trivial all-ones eigenvector. Define the shifted symmetric matrix $B := A - \\frac{d}{n}J$. Since $AJ = dJ$ and $J^2 = nJ$, you can check in one line that $BJ = 0$ and $B^2 = mI - \\frac{m}{n}J$, which immediately multiplies by $B$ to give $B^3 = mB$! That polynomial equation means EVERY eigenvalue $\\mu$ of $B$ satisfies $\\mu^3 = m\\mu$, so $\\mu$ can ONLY be $0$, $+\\sqrt{m}$, or $-\\sqrt{m}$!",
         },
         {
           kind: "equation",
           label: "Shifted adjacency polynomial and spectral trace integrality",
           tex: "B^3 = m B, \\quad \\operatorname{tr}(B) = -d, \\quad \\operatorname{tr}(B^2) = m(n - 1) \\;\\implies\\; \\exists\\, s \\in \\mathbb{N},\\; s^2 = m \\;\\land\\; s \\mid d \\;\\land\\; 2 \\mid \\left(n - 1 + \\frac{d}{s}\\right)",
           caption:
-            "Proved via Mathlib's `Matrix.IsHermitian.spectral_theorem` in `exists_sqrt_of_regular_uniform_codegree`. Since every eigenvalue $\\mu_j$ of $B$ satisfies $\\mu_j^3 = m\\mu_j$, we have $\\mu_j \\in \\{0, +\\sqrt{m}, -\\sqrt{m}\\}$; letting $P, N$ count the $+\\sqrt{m}$ and $-\\sqrt{m}$ multiplicities forces $(N - P)\\sqrt{m} = d$ and $P + N = n - 1$, locking $m$ to a square $s^2$ dividing $d^2$ with matching parity.",
+            "Follow the trace! Let $P$ be the number of eigenvalues equal to $+\\sqrt{m}$, and $N$ be the number equal to $-\\sqrt{m}$. Remember $\\operatorname{tr}(B)$ is the sum of diagonal entries (all $-d/n$, so $\\operatorname{tr}(B) = -d$) AND the sum of eigenvalues $(P - N)\\sqrt{m}$. Thus $(N - P)\\sqrt{m} = d$, forcing $\\sqrt{m}$ to be a positive integer $s$ dividing $d$! Meanwhile $\\operatorname{tr}(B^2) = (P + N)m = m(n - 1)$ gives $P + N = n - 1$, so $2N = (n - 1) + d/s$ MUST be even!",
         },
         {
           kind: "example",
-          label: "Unified spectral upper bound and 6-line Irving–Chung C_4 corollary (SpectralUpperBounds.lean)",
+          label: "Unified spectral upper bound and 6-line C_4 proof (SpectralUpperBounds.lean)",
           language: "lean",
           code: `theorem ramseyProp_k2t_spectral {k t : ℕ} (hk : 2 ≤ k) (ht : 2 ≤ t)
     (hobs : ¬ ∃ s : ℕ, s ^ 2 = (t - 1) * (k - 1) + 1 ∧
@@ -258,37 +313,61 @@ theorem ramseyProp_c4_upper {k : ℕ} (hk : 2 ≤ k) :
     have hs1 : s = 1 := Nat.eq_one_of_dvd_one hs_dvd_1
     rw [hs1] at hs_sq'; omega`,
           caption:
-            "For $C_4$ ($t = 2$), $m = k$ and $d = k + 1$ are coprime, so $s^2 = k$ and $s \\mid k + 1$ immediately forces $s = 1$—impossible for $k \\ge 2$! The exact same theorem knocks 1 vertex off Chung–Graham across all seven frontier instances: $R_3(K_{2,3}) \\le 22$, $R_3(K_{2,4}) \\le 31$, $R_4(K_{2,3}) \\le 37$, $R_3(K_{2,5}) \\le 40$, $R_4(K_{2,4}) \\le 53$, $R_5(K_{2,3}) \\le 56$, and $R_4(K_{2,5}) \\le 69$.",
+            "Look how effortlessly this kills $C_4$ ($t = 2$) for ALL $k \\ge 2$: here $m = k$ and $d = k + 1$. If $s^2 = k$ and $s \\mid k + 1$, then $s$ divides both $k$ and $k + 1$, so $s$ divides $1$, forcing $k = 1$—contradiction! That proves $R_k(C_4) \\le k^2 + k + 1$ for every $k \\ge 2$ in six lines, and knocks 1 vertex off Chung–Graham across all seven frontier instances ($R_3(K_{2,3}) \\le 22$, $R_3(K_{2,4}) \\le 31$, $R_4(K_{2,3}) \\le 37$, $R_3(K_{2,5}) \\le 40$, $R_4(K_{2,4}) \\le 53$, $R_5(K_{2,3}) \\le 56$, $R_4(K_{2,5}) \\le 69$).",
         },
       ],
     },
     {
       id: "algebraic-lower-bounds",
       eyebrow: "VI",
-      title: "Algebraic Lower Bounds Across Regimes: 4-Cycles, Complete Grids, and Norm Graphs",
+      title: "Building Avoiding Colorings from Algebra: Finite Fields and Norm Graphs",
       blocks: [
         {
           kind: "paragraph",
-          text: "Random $k$-colorings (even with the Lovász Local Lemma) fall strictly short of the true polynomial exponents of $R_k(K_{s,t})$—giving only $k^{3/2}$ instead of $k^2$ for $C_4$, and $k^2$ instead of $k^3$ for $K_{3,3}$. To match the Kővári–Sós–Turán exponents and leading constants, our library formalizes three pillars of algebraic combinatorics across `LowerBoundsC4.lean`, `LowerBoundsK2t.lean`, and `LowerBoundsK33.lean`.",
+          text: "Our upper bounds say $R_k(C_4) \\le k^2 + k + 1$ and $R_k(K_{3,3}) \\le 2k^3 + 4k + 1$. Are those exponents $k^2$ and $k^3$ actually sharp? If you simply color every edge of $K_m$ at random (each edge independently picking one of $k$ colors), you fall way short: random colorings only avoid $C_4$ up to roughly $k^{3/2}$ vertices instead of $k^2$, and $K_{3,3}$ up to $k^2$ instead of $k^3$. To reach the true optimal growth rates, we need structured algebraic rules where solving for common neighbors reduces to solving a tiny system of equations!",
         },
         {
           kind: "paragraph",
-          text: "First, for 4-cycles $C_4 = K_{2,2}$, `Erdos558/LowerBoundsC4.lean` formalizes the Lazebnik–Woldar (2000) and Ling (2003) construction over an arbitrary finite field $F$ of prime-power order $q = p^r$ (both odd and even characteristic!). Place $q^2 + 1$ vertices on `Option (F × F)` and color edges into $F$ by $c((x_1, y_1), (x_2, y_2)) = x_1 x_2 + y_1 + y_2$ and $c(\\infty, (x, y)) = x$. Subtracting the two color equations for any distinct pair yields $(x_1 - x_2)w_1 = y_2 - y_1$, which has at most one solution $(w_1, w_2)$. Combining this with our spectral upper bound and Bertrand's postulate (`Nat.exists_prime_lt_and_le_two_mul`) proves $q^2 + 2 \\le R_q(C_4) \\le q^2 + q + 1$ for every prime power $q$ and $\\lfloor k^2 / 4 \\rfloor + 2 \\le R_k(C_4) \\le k^2 + k + 1$ for every $k \\ge 2$.",
+          text: "Let us build the first construction from scratch (`Erdos558/LowerBoundsC4.lean`, following Lazebnik–Woldar 2000 and Ling 2003). Take a finite field $F$ of size $q$—if you haven't met finite fields yet, just picture arithmetic modulo a prime $q = p$ (like $\\{0, 1, 2\\} \\bmod 3$), where you can add, subtract, multiply, and divide by any nonzero number! (Finite fields actually exist for every prime power $q = p^r$.) Place $q^2$ guests on the $q \\times q$ grid $F \\times F$, plus one extra guest called $\\infty$, giving $q^2 + 1$ guests in total.",
         },
         {
           kind: "paragraph",
-          text: "Second, for general $K_{2,t}$ (`Erdos558/LowerBoundsK2t.lean`, `1,267` lines), we formalize two complementary constructions. For same-prime powers $k = p^a$ and $L = p^b$, Lazebnik–Mubayi (2002) colors $V = \\mathbb{F}_{p^{a+b}} \\times \\mathbb{F}_p^a$ via $c((x, y), (x', y')) = \\pi(xx') + y + y'$, where $\\pi : \\mathbb{F}_{p^{a+b}} \\to \\mathbb{F}_p^a$ is an $\\mathbb{F}_p$-linear surjection with kernel size $L = p^b$. That immediately gives $R_k(K_{2, L+1}) \\ge L k^2 + 1$, certifying $R_3(K_{2,4}) \\ge 28$, $R_4(K_{2,3}) \\ge 33$, and $R_4(K_{2,5}) \\ge 65$. To break free of prime-power $L$ and cover every integer $t \\ge 2$, we also formalize a Füredi-type quotient coloring on $(F^2 \\setminus \\{0\\}) / H$ (with subgroup $H$ of order $t - 1$ inside $F^\\times$ and bilinear form $B(u, v) = u_1 v_2 + u_2 v_1$ valid in all characteristics), recoloring zero-form orbits via `LowerBoundsC4` and generating infinitely many moduli via Euler's totient theorem (`Nat.ModEq.pow_totient`) without needing Dirichlet's theorem—proving $R_k(K_{2,t}) = \\Theta_t(k^2)$ with the exact asymptotic leading constant $t - 1$ for every $t \\ge 2$ (`exists_hasAvoidingColoring_k2t_leading_const`).",
+          text: "Assign each edge a color in $F$ (so we use $q$ colors!) using the sleek algebraic formula $c((x_1, y_1), (x_2, y_2)) = x_1 x_2 + y_1 + y_2$, and give every edge from $\\infty$ to $(x, y)$ the color $x$. Why can NO pair of guests share $2$ common neighbors in the same color $c$? Suppose $(w_1, w_2)$ is a common neighbor of two distinct grid guests $(x_1, y_1)$ and $(x_2, y_2)$ in color $c$. Then:",
+        },
+        {
+          kind: "bullets",
+          items: [
+            "Equation 1: $x_1 w_1 + y_1 + w_2 = c$, and Equation 2: $x_2 w_1 + y_2 + w_2 = c$.",
+            "Subtract Equation 2 from Equation 1! Both $w_2$ and $c$ cancel out completely, leaving the linear equation $(x_1 - x_2) w_1 = y_2 - y_1$.",
+            "If $x_1 = x_2$, then $y_1 \\ne y_2$, so $0 = y_2 - y_1$ has ZERO solutions (though $\\infty$ can contribute 1 common neighbor when $c = x_1$, still at most 1 total!). If $x_1 \\ne x_2$, we can divide by $x_1 - x_2$ in our field $F$, uniquely fixing $w_1$ and therefore uniquely fixing $w_2 = c - y_1 - x_1 w_1$—at most ONE common neighbor!",
+          ],
         },
         {
           kind: "paragraph",
-          text: "Third, for $K_{3,3}$ (`Erdos558/LowerBoundsK33.lean`, `863` lines), we formalize the Alon–Rónyai–Szabó (1999) projective norm-graph coloring using a self-contained explicit quadratic field extension `QuadExt (ZMod p) d` over any odd prime $p$ (finding a non-square $d$ in 3 lines from non-injectivity of $x \\mapsto x^2$ at $\\pm 1$). On $V = E \\times \\mathbb{F}_p^\\times$ ($p^3 - p^2$ vertices), edges with $X + Y \\ne 0$ receive color $N(X + Y) / (ab) \\in \\mathbb{F}_p^\\times$, where $N(a, b) = a^2 - d b^2$. Any three distinct vertices sharing a common neighbor reduce via $Z = (X_1 + Y)^{-1}$ to a non-degenerate quadratic over the field $E$, which admits at most 2 solutions—ruling out $K_{3,3}$. Recoloring $X + Y = 0$ orbits establishes the unconditional cubic sandwich $\\lfloor k / 4 \\rfloor^3 + 1 \\le R_k(K_{3,3}) \\le 2k^3 + 4k + 1$ (`erdos558_k33_theta`), plus $R_3(K_{3,3}) \\in [19, 67]$ at $p = 3$.",
+          text: "At $q = 3$, this gives a 3-coloring of $K_{10}$ avoiding $C_4$, proving $R_3(C_4) \\ge 11$! In general, for every prime power $q$, it proves $q^2 + 2 \\le R_q(C_4) \\le q^2 + q + 1$. And for any $k \\ge 2$ that is not a prime power, Bertrand's postulate (there is always a prime $q$ with $k/2 < q \\le k$) gives $\\lfloor k^2 / 4 \\rfloor + 2 \\le R_k(C_4) \\le k^2 + k + 1$!",
+        },
+        {
+          kind: "paragraph",
+          text: "What about $K_{2,t}$ when $t \\ge 3$? Now we are allowed up to $L = t - 1$ common neighbors per pair, so we want our subtracted equation to have $L$ solutions instead of $1$! In `Erdos558/LowerBoundsK2t.lean` (`1,267` lines), we formalize two ways to do that. First, when $k = p^a$ and $L = p^b$ share a prime base $p$, Lazebnik–Mubayi (2002) replaces $x_1 x_2$ by $\\pi(x_1 x_2)$ where $\\pi$ is a linear map from a bigger vector space $\\mathbb{F}_{p^{a+b}}$ down to $\\mathbb{F}_p^a$ whose kernel (the set of inputs sent to $0$) has exact size $L = p^b$. Subtracting the two color equations puts $(x_1 - x_2)w_1$ in a shifted copy of that kernel—allowing at most $L$ solutions and proving $R_k(K_{2, L+1}) \\ge L k^2 + 1$! That instantly certifies $R_3(K_{2,4}) \\ge 28$, $R_4(K_{2,3}) \\ge 33$, and $R_4(K_{2,5}) \\ge 65$.",
+        },
+        {
+          kind: "paragraph",
+          text: "Second, to handle EVERY integer $t \\ge 2$ (not just prime powers $L = p^b$), we also formalize a Füredi-style quotient coloring: take nonzero 2D vectors over a large finite field $F$, group together vectors that differ by multiplying by an element of a small subgroup $H$ of size $L = t - 1$, and color pairs using the symmetric dot-like product $u_1 v_2 + u_2 v_1$ (mod $H$). Because $H$ has size $L$, each equation has at most $L$ solutions; using Euler's totient theorem (`Nat.ModEq.pow_totient`) to produce arbitrarily large prime powers $q \\equiv 1 \\pmod L$, we prove that $R_k(K_{2,t})$ grows like $(t - 1)k^2$ with the EXACT leading constant $t - 1$ for every $t \\ge 2$!",
+        },
+        {
+          kind: "paragraph",
+          text: "Finally, how do we reach the cubic bound $k^3$ for $K_{3,3}$ (`Erdos558/LowerBoundsK33.lean`, `863` lines)? Remember how complex numbers $\\mathbb{C} = \\{a + bi\\}$ have a multiplicative norm $N(a + bi) = a^2 + b^2$? Over $\\mathbb{Z}_p$ for any odd prime $p$, pick a number $d$ that is not a perfect square mod $p$, and build the exact same 2D number system $E = \\{a + b\\sqrt{d}\\}$ (`QuadExt (ZMod p) d`) with multiplicative norm $N(a + b\\sqrt{d}) = a^2 - d b^2 \\in \\mathbb{Z}_p$! Place $p^3 - p^2$ guests on pairs $(X, a)$ with $X \\in E$ and $a \\in \\mathbb{Z}_p \\setminus \\{0\\}$, and color edges $(X, a) \\leftrightarrow (Y, b)$ by $N(X + Y) / (ab) \\in \\mathbb{Z}_p \\setminus \\{0\\}$ (using $p - 1$ colors). Alon, Rónyai, and Szabó (1999) showed that if three guests share a common neighbor $(Y, b)$, substituting $Z = (X_1 + Y)^{-1}$ turns the norm equations into a single quadratic equation over the field $E$—which has at most $2$ roots, making $K_{3,3}$ impossible! That gives our unconditional cubic sandwich $\\lfloor k/4 \\rfloor^3 + 1 \\le R_k(K_{3,3}) \\le 2k^3 + 4k + 1$.",
         },
         {
           kind: "equation",
           label: "Two-sided asymptotic sandwiches proved in Erdos558.Summary",
           tex: "q^2 + 2 \\le R_q(C_4) \\le q^2 + q + 1, \\qquad R_k(K_{2,t}) = \\Theta_t(k^2)\\text{ (const. }t-1\\text{)}, \\qquad \\left\\lfloor \\frac{k}{4} \\right\\rfloor^3 + 1 \\le R_k(K_{3,3}) \\le 2k^3 + 4k + 1",
           caption:
-            "Every exponent matches the smaller bipartite part $s \\in \\{1, 2, 3\\}$: linear for $K_{1,t}$, quadratic with exact leading constant $t - 1$ for $K_{2,t}$, and cubic for $K_{3,3}$.",
+            "Across $s = 1, 2, 3$, our Lean 4 library pins down the exact polynomial growth rate: linear ($k$) for stars, quadratic with exact constant $(t - 1)k^2$ for $K_{2,t}$, and cubic ($k^3$) for $K_{3,3}$.",
+        },
+        {
+          kind: "paragraph",
+          text: "Explore all seven frontier intervals and compare our lower and upper bounds across $k$ colors in the interactive asymptotics explorer below.",
         },
       ],
     },
@@ -299,29 +378,37 @@ theorem ramseyProp_c4_upper {k : ℕ} (hk : 2 ≤ k) :
       blocks: [
         {
           kind: "paragraph",
-          text: "Comparing our seven spectral upper bounds against Lazebnik–Mubayi (2002) revealed a striking blind spot. Whenever $k = p^a$ and $L = t - 1 = p^b$ share a prime base $p$, Lazebnik–Mubayi immediately gives $R_k(K_{2,L+1}) \\ge L k^2 + 1$—within 3–4 vertices of our spectral upper bound for $R_3(K_{2,4})$, $R_4(K_{2,3})$, and $R_4(K_{2,5})$. Yet in the coprime regimes $(k, L) \\in \\{(3, 4), (4, 3), (5, 2)\\}$, no common prime exists, leaving $R_3(K_{2,5})$, $R_4(K_{2,4})$, and $R_5(K_{2,3})$ without quadratic lower bounds in Radziszowski's Dynamic Survey (DS1.18, April 2026).",
+          text: "When we lined up our seven spectral upper bounds against Lazebnik–Mubayi's finite-field lower bounds, a glaring blind spot jumped out. Lazebnik–Mubayi ONLY works when the color count $k$ and the codegree cap $L = t - 1$ are powers of the EXACT SAME prime $p$—like $(k, L) = (3, 3)$ for $R_3(K_{2,4})$ or $(4, 2)$ for $R_4(K_{2,3})$. Whenever $k$ and $L$ are coprime—like $(k, L) = (3, 4)$, $(4, 3)$, or $(5, 2)$—there is no common prime $p$ to build a finite-field linear map! As a result, $R_3(K_{2,5})$, $R_4(K_{2,4})$, and $R_5(K_{2,3})$ had no matching quadratic lower bounds in Radziszowski's Dynamic Survey (DS1.18, April 2026).",
         },
         {
           kind: "paragraph",
-          text: "The key insight that unlocked all three coprime regimes simultaneously is to abstract away the finite-field multiplication $\\pi(xx')$ in Lazebnik–Mubayi and ask what exact combinatorial property makes $c((x, y), (x', y')) = F_{x,x'} + y + y'$ avoid $K_{2, L+1}$. The answer turns out to be a 15-line theorem about Symmetric Generalized Hadamard (GH) matrices over any finite abelian group $(G, +)$ of order $k$ (`hasAvoidingColoring_of_symmGH` in `Erdos558/Frontier.lean`):",
+          text: "To break through that barrier, we asked a stripped-down, first-principles question: forget finite fields completely! Suppose we simply want to color pairs of vertices $(x, y)$ and $(x', y')$ using the formula $c((x, y), (x', y')) = F_{x, x'} + y + y'$, where $y, y'$ live in ANY finite abelian group $(G, +)$ of size $k$ (for instance, $\\mathbb{Z}_3 = \\{0, 1, 2\\} \\bmod 3$, $\\mathbb{Z}_5$, or 2-bit strings $\\{00, 01, 10, 11\\}$ added by bitwise XOR), and $F$ is an $m \\times m$ table of entries from $G$. What EXACT rule must the table $F$ obey so that the coloring is symmetric and avoids $K_{2, L+1}$?",
+        },
+        {
+          kind: "paragraph",
+          text: "Do the exact same subtraction trick from Section VI! First, to make the color of edge $(u, v)$ equal the color of $(v, u)$, we just need $F$ to be symmetric: $F_{i,j} = F_{j,i}$. Second, suppose $(u, v)$ is a common neighbor of two distinct vertices $(x_1, y_1)$ and $(x_2, y_2)$ in color $c$. Subtracting the two edge equations $F_{x_1, u} + y_1 + v = c$ and $F_{x_2, u} + y_2 + v = c$ cancels both $v$ and $c$, leaving $F_{x_1, u} - F_{x_2, u} = y_2 - y_1$ (and once $u$ is found, $v = c - y_1 - F_{x_1, u}$ is uniquely locked in!).",
+        },
+        {
+          kind: "paragraph",
+          text: "Look at what that means: if $x_1 = x_2$, then $y_1 \\ne y_2$ gives $0 = y_2 - y_1$, which has ZERO solutions! And if $x_1 \\ne x_2$, the number of common neighbors is simply the number of columns $u$ where row $x_1$ minus row $x_2$ equals the target difference $d = y_2 - y_1$! So as long as EVERY pair of distinct rows in $F$ has difference $d$ in at most $L$ columns, the resulting coloring on $km$ vertices is GUARANTEED to avoid $K_{2, L+1}$! Matrices with this exact balanced-difference property are called Symmetric Generalized Hadamard (GH) matrices, and we formalized this 15-line theorem as `hasAvoidingColoring_of_symmGH` in `Erdos558/Frontier.lean`:",
         },
         {
           kind: "equation",
           label: "Symmetric Generalized Hadamard Coloring Lemma (hasAvoidingColoring_of_symmGH)",
           tex: "F = F^\\top \\in G^{m \\times m},\\quad \\forall\\, i \\ne j,\\; \\forall\\, d \\in G,\\; \\bigl|\\{u : F_{i,u} - F_{j,u} = d\\}\\bigr| \\le L \\;\\implies\\; R_k(K_{2, L+1}) \\ge km + 1",
           caption:
-            "Proof in three lines: define $c((x, y), (x', y')) = F_{x,x'} + y + y' \\in G$ on $V = \\operatorname{Fin} m \\times G$. If $(u, v)$ is a common neighbor of $(x_1, y_1) \\ne (x_2, y_2)$ in color $c$, subtracting the two edge equations yields $F_{x_1, u} - F_{x_2, u} = y_2 - y_1$ and uniquely fixes $v = c - y_1 - F_{x_1, u}$. If $x_1 = x_2$ then $y_1 \\ne y_2$ gives $0$ solutions; if $x_1 \\ne x_2$ the GH difference condition permits at most $L$ solutions $u$!",
+            "No finite-field multiplication needed! Any symmetric $m \\times m$ matrix over an abelian group $G$ of order $k$ whose row differences each hit every group element at most $L$ times automatically produces a $K_{2, L+1}$-free $k$-coloring of $K_{km}$.",
         },
         {
           kind: "paragraph",
-          text: "Notice how dramatically this collapses the search space! Instead of searching over $\\binom{48}{2} = 1,128$ arbitrary edge colors on $K_{48}$ or $\\binom{50}{2} = 1,225$ edges on $K_{50}$, finding a Symmetric $\\mathrm{GH}(G, L)$ matrix of order $m = kL$ requires optimizing only $\\binom{m+1}{2} \\le 78$ group entries! Using custom `-O3 -march=native` C search engines (`scripts/search_gh_all.py`) over $\\mathbb{Z}_3$, the Klein four-group $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ (via bitwise XOR), and $\\mathbb{Z}_5$, we discovered explicit symmetric GH matrices hitting the full $m = kL$ Lazebnik–Mubayi density $L k^2$ in all three coprime regimes:",
+          text: "Think about how drastically this compresses the search! Coloring $K_{48}$ directly means choosing $\\binom{48}{2} = 1,128$ edge colors; finding a $12 \\times 12$ symmetric GH matrix requires choosing only $\\binom{12+1}{2} = 78$ entries! Using a fast C search engine (`scripts/search_gh_all.py`) over $\\mathbb{Z}_3$, the 2-bit XOR Klein four-group $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$, and $\\mathbb{Z}_5$, we discovered explicit symmetric GH matrices hitting the full $m = kL$ quadratic density $Lk^2$ in ALL THREE coprime frontier regimes:",
         },
         {
           kind: "bullets",
           items: [
-            "$R_3(K_{2,5}) \\in [37, 40]$ (gap 3, `erdos558_3_2_5_bounds`): A $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_3, 4)$ matrix yields a 3-coloring of $K_{36}$ with 210 edges per color and maximum codegree $4$—jumping 5 vertices past our $\\mathbb{Z}_{31}$ cubic-residue baseline ($32$) and intermediate $K_{32}, K_{33}, K_{34}$ discoveries.",
-            "$R_4(K_{2,4}) \\in [49, 53]$ (gap 4, `erdos558_4_2_4_bounds`): A $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_2 \\times \\mathbb{Z}_2, 3)$ matrix yields a 4-coloring of $K_{48}$ with 282 edges per color and maximum codegree $3$ (note that the Klein four-group succeeds where cyclic $\\mathbb{Z}_4$ faces stronger parity obstructions).",
-            "$R_5(K_{2,3}) \\in [51, 56]$ (gap 5, `erdos558_5_2_3_bounds`): A $10 \\times 10$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_5, 2)$ matrix yields a 5-coloring of $K_{50}$ with 245 edges per color and maximum codegree $2$.",
+            "$R_3(K_{2,5}) \\in [37, 40]$ (gap 3, `erdos558_3_2_5_bounds`): A $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_3, 4)$ matrix builds a 3-coloring of $K_{36}$ with 210 edges per color and maximum codegree $4$—jumping 5 vertices past our $\\mathbb{Z}_{31}$ baseline.",
+            "$R_4(K_{2,4}) \\in [49, 53]$ (gap 4, `erdos558_4_2_4_bounds`): A $12 \\times 12$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_2 \\times \\mathbb{Z}_2, 3)$ matrix builds a 4-coloring of $K_{48}$ with 282 edges per color and maximum codegree $3$. (Crucially, bitwise XOR $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ succeeds where cyclic $\\mathbb{Z}_4$ hits parity walls!)",
+            "$R_5(K_{2,3}) \\in [51, 56]$ (gap 5, `erdos558_5_2_3_bounds`): A $10 \\times 10$ Symmetric $\\mathrm{GH}(\\mathbb{Z}_5, 2)$ matrix builds a 5-coloring of $K_{50}$ with 245 edges per color and maximum codegree $2$.",
           ],
         },
         {
@@ -342,11 +429,11 @@ theorem hasAvoidingColoring_3_2_5_36 : HasAvoidingColoring 3 2 5 36 :=
 theorem erdos558_3_2_5_bounds {R : ℕ → ℕ → ℕ → ℕ} (h : Erdos558Statement R) :
     37 ≤ R 3 2 5 ∧ R 3 2 5 ≤ 40`,
           caption:
-            "Because symmetry and row-difference counts only quantify over `Fin 12` or `Fin 10`, Lean's trusted kernel checks all three witnesses via pure `decide` in fractions of a second—with zero `native_decide` and zero external oracle trust.",
+            "Because checking symmetry and row differences only inspects a $12 \\times 12$ or $10 \\times 10$ table, Lean's trusted kernel checks all three witnesses in fractions of a second via pure `decide`—zero external trust required.",
         },
         {
           kind: "paragraph",
-          text: "Inspect all three discovered Symmetric GH matrices interactively below. Click any two row buttons to compute their group-difference vector live and watch every group element hit multiplicity exactly $L$—visually proving why no monochromatic $K_{2, L+1}$ can ever form.",
+          text: "Inspect all three discovered Symmetric GH matrices interactively below. Click any two row buttons to subtract them live in their group ($\\mathbb{Z}_3$, $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ XOR, or $\\mathbb{Z}_5$) and watch every single group element appear with exact multiplicity $L$—visually proving why no monochromatic $K_{2, L+1}$ can ever form.",
         },
       ],
     },
@@ -357,7 +444,7 @@ theorem erdos558_3_2_5_bounds {R : ℕ → ℕ → ℕ → ℕ} (h : Erdos558Sta
       blocks: [
         {
           kind: "paragraph",
-          text: "Every theorem reported in this paper compiles cleanly in `leanprover/lean4:v4.35.0` with `mathlib` `v4.35.0` via `lake build` with 0 errors, 0 compiler warnings, 0 `sorry`, 0 `admit`, and 0 `native_decide`. An automated axiom audit confirms that all 23 master declarations in `Erdos558.Summary` depend exclusively on Lean's three standard logical axioms (`propext`, `Classical.choice`, `Quot.sound`). In addition, `scripts/verify_all_data.py` independently brute-force verifies every JSON and matrix witness in `data/` with zero violations.",
+          text: "Every single proof in this paper compiles cleanly from scratch in `leanprover/lean4:v4.35.0` with `mathlib` `v4.35.0` via `lake build`, producing 0 errors, 0 compiler warnings, 0 `sorry`, 0 `admit`, and 0 `native_decide`. An automated axiom audit confirms that all 23 master declarations in `Erdos558.Summary` depend exclusively on Lean's three standard mathematical axioms (`propext`, `Classical.choice`, `Quot.sound`), and our standalone Python script `scripts/verify_all_data.py` independently brute-force verifies every matrix in `data/` with zero violations.",
         },
         {
           kind: "example",
@@ -385,23 +472,23 @@ Total (0 sorry, 0 warnings) | 6,593 |      237 |      271 | Strictly standard ax
         },
         {
           kind: "paragraph",
-          text: "Click any module in the interactive dependency DAG below to trace its upstream imports, downstream dependents, key declarations, and jump directly to the live source file on GitHub.",
+          text: "Click any module in the interactive dependency DAG below to trace its upstream imports, downstream dependents, and key theorems, and jump straight to the live source file on GitHub.",
         },
         {
           kind: "paragraph",
-          text: "What remains open—and where are the highest-leverage next attacks? On the lower-bound side, our 24-core `-O3 -march=native` C engines (`~140M moves/s`) exhaustively ruled out Cayley colorings on the remaining tight same-prime gaps and mapped sharp local minima: $E = 56$ violations on $K_{28}$ for $R_3(K_{2,4})$, a striking near-miss of only $E = 16$ violations out of $2,112$ pairs on $K_{33}$ for $R_4(K_{2,3})$, and a rigid $E = 10$ barrier on $K_{27}$ for $R_5(C_4)$.",
+          text: "What remains open—and where are the sharpest next attacks? On the lower-bound side, our 24-core C local-search engines (`~140M moves/s`) ruled out Cayley-graph colorings across the remaining tight same-prime gaps and mapped tantalizing near-misses: $56$ violations on $K_{28}$ for $R_3(K_{2,4})$, just $16$ violations out of $2,112$ pairs on $K_{33}$ for $R_4(K_{2,3})$, and a rigid $10$-violation wall on $K_{27}$ for $R_5(C_4)$.",
         },
         {
           kind: "paragraph",
-          text: "On the upper-bound side, our exact degree-sequence analysis (`scripts/turan_upper_analysis.py`) identifies two prime Kawane-style Turán decoupling targets—and rules out a third:",
+          text: "On the upper-bound side, our degree-sequence pruning script (`scripts/turan_upper_analysis.py`) flags two prime Kawane-style Turán decoupling targets—and proves a third cannot work by decoupling alone:",
         },
         {
           kind: "bullets",
           items: [
-            "Prime target #1 — $R_4(K_{2,3}) \\le 36$ via $\\operatorname{ex}(36, K_{2,3}) \\le 157$: Because $\\binom{36}{2} = 630$ and $4 \\cdot 157 = 628 < 630$, proving $\\operatorname{ex}(36, K_{2,3}) \\le 157$ immediately narrows $R_4(K_{2,3})$ to $[33, 36]$. Exact Erdős–Gallai + KST + Layer-1 neighborhood pruning leaves only 2,051 surviving degree sequences—five times fewer than the 10,354 sequences Kawane refuted to settle $R_3(K_{2,3}) = 20$!",
-            "Prime target #2 — $R_3(K_{2,4}) \\le 30$ via $\\operatorname{ex}(30, K_{2,4}) \\le 144$: Because $\\binom{30}{2} = 435 = 3 \\cdot 145$, proving $\\operatorname{ex}(30, K_{2,4}) \\le 144$ immediately tightens $R_3(K_{2,4})$ to $[28, 30]$; exactly 15,681 degree sequences survive Layer-1 pruning.",
-            "Decoupling ruled out for $R_5(C_4) \\le 28$: Our SA probe constructed a 76-edge $C_4$-free graph on 28 vertices, proving $\\operatorname{ex}(28, C_4) \\ge 76$ and $5 \\cdot 76 = 380 > 378 = \\binom{28}{2}$—meaning any proof of $R_5(C_4) \\le 28$ must exploit genuine multi-color coupling rather than single-color Turán bounds.",
-            "Beyond $s \\le 3$: Determining the true asymptotic growth of $R_k(K_{4,4})$ remains bound to the grand Zarankiewicz conjecture for $\\operatorname{ex}(n, K_{4,4})$, while formalizing Kawane's 495 LRAT proofs and 1,015 integer Farkas duals in Lean 4 offers a clean next benchmark for machine-checked extremal combinatorics.",
+            "Prime target #1 — $R_4(K_{2,3}) \\le 36$ via $\\operatorname{ex}(36, K_{2,3}) \\le 157$: Since $\\binom{36}{2} = 630$ and $4 \\cdot 157 = 628 < 630$, proving $\\operatorname{ex}(36, K_{2,3}) \\le 157$ immediately narrows $R_4(K_{2,3})$ to $[33, 36]$. Exact degree-sequence pruning leaves only 2,051 surviving sequences—five times fewer than the 10,354 sequences Kawane refuted for $R_3(K_{2,3}) = 20$!",
+            "Prime target #2 — $R_3(K_{2,4}) \\le 30$ via $\\operatorname{ex}(30, K_{2,4}) \\le 144$: Since $\\binom{30}{2} = 435 = 3 \\cdot 145$, proving $\\operatorname{ex}(30, K_{2,4}) \\le 144$ immediately tightens $R_3(K_{2,4})$ to $[28, 30]$; exactly 15,681 degree sequences survive Layer-1 pruning.",
+            "Decoupling ruled out for $R_5(C_4) \\le 28$: Our search built a 76-edge $C_4$-free graph on 28 vertices, proving $\\operatorname{ex}(28, C_4) \\ge 76$ and $5 \\cdot 76 = 380 > 378 = \\binom{28}{2}$—so any proof of $R_5(C_4) \\le 28$ must analyze genuine multi-color interactions rather than single-color Turán bounds.",
+            "Beyond $s \\le 3$: Pinning down the growth rate of $R_k(K_{4,4})$ remains tied to the famous Zarankiewicz conjecture for $\\operatorname{ex}(n, K_{4,4})$.",
           ],
         },
       ],

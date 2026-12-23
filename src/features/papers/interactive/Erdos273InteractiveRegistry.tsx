@@ -15,10 +15,10 @@ export function renderErdos273InteractiveAfterBlock(
 ): ReactNode {
   if (slug !== "erdos-273") return null;
 
-  if (sectionId === "repeating-alarms-puzzle" && blockIndex === 6) {
+  if (sectionId === "repeating-alarms-puzzle" && blockIndex === 9) {
     return <CoveringSystemPlayground key="e273-interactive-playground" />;
   }
-  if (sectionId === "covertree-and-pratt-kernel" && blockIndex === 5) {
+  if (sectionId === "covertree-and-pratt-kernel" && blockIndex === 7) {
     return <CoverTreePrattInspector key="e273-interactive-tree-pratt" />;
   }
   if (sectionId === "starvation-and-conservation" && blockIndex === 5) {

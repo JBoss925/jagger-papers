@@ -4,15 +4,15 @@ import erdos195Preview from "../../assets/erdos-195-preview.svg";
 export const erdos195Paper: PaperDocument = {
   slug: "erdos-195",
   title:
-    "Erdős Problem #195 in Lean 4: Continuous Adenwalla Resolution, Mixed-Radix Dichotomy, Ambient-Halo CEGAR, and a 102-Node Langlands Campaign",
+    "Erdős Problem #195 in Lean 4: Continuous Bit-Flip Resolution, Mixed-Radix Dichotomy, Ambient-Halo CEGAR, and a 102-Node Langlands Campaign",
   subtitle:
-    "A 14-module, 14,309-line zero-sorry Lean 4 formalization and 102-node Living Knowledge Graph resolving Continuous Erdős #195 ($3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 4$) and all mixed-radix maps ($k = 4$), proving $C < 15/7$ bounded-ratio impossibility in 7 lines, and certifying $\\limsup T_f(r)/r \\ge 3.4708$ in exact $\\mathbb{Q}$.",
+    "An undergraduate-friendly guide, 102-node Living Knowledge Graph, and 14-module (14,309-line) zero-sorry Lean 4 formalization resolving Continuous Erdős #195 (3 ≤ k_cont ≤ 4) and all mixed-radix digit maps (k = 4), proving C < 15/7 impossibility in 7 lines, and certifying limsup T_f(r)/r ≥ 3.4708 in exact ℚ.",
   authors: ["Jagger Brulato"],
   date: "2026",
   abstract:
-    "Erdős Problem #195 asks for the largest integer $k$ such that every bijection $f : \\mathbb{N} \\simeq \\mathbb{Z}$ (equivalently, every listing of all integers in order type $\\omega$) contains a monotone $k$-term arithmetic progression. Full discrete Erdős #195 remains open and formally bracketed to $k \\in \\{3, 4\\}$, even after Ho's September 2026 resolution of the $\\mathbb{N}$-twin Erdős #196 ($k(\\mathbb{N}) = 3$). We present a self-contained, zero-`sorry`, zero-`native_decide`, zero-`set_option` Lean 4.35.0 and Mathlib formalization (`14` submodules + root `Erdos195.lean`, `14,309` lines, `351` public / `416` total theorems, `451/451` public declarations strictly on `[propext, Classical.choice, Quot.sound]`, `2,874` Lake jobs) matching Google DeepMind's verbatim `FormalConjectures/ErdosProblems/195.lean` specification by `rfl`, paired with a `102`-node, `491`-edge, `12`-domain Living Knowledge Graph (`76.78%` cross-domain bridges, `0` structural holes). Across six cross-pollinated Langlands corridors, we resolve major continuous and structural subproblems: (1) we establish the exact continuous counterpart of Adenwalla (2022) via $h(x) = x \\oplus \\frac{1}{3}$ (base-4 `(1, 0, 3, 2)`) on staggered polarity shells $(R, s) = (4, 2)$, refuting $k_{\\mathrm{cont}} = \\infty$ and proving $3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}}([0, \\infty) \\to \\mathbb{R}) \\le 4$, together with a 10-line Universal Mixed-Radix 4-AP Theorem pinning down $k_{\\mathrm{cont}}^{\\mathrm{mixed\\text{-}radix}}([0, 1)) = 4$ (and all tree automorphisms $\\mathrm{Aut}(T_{(B_k)})$); (2) we map the Archimedean vs. Non-Archimedean dichotomy ($M_{\\mathrm{line}} = 29$, $m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$, sharp aspect ratio $\\rho^* = 2$, Connected-Torus 2-Slice Crossover, Antiferromagnetic Parity Domain-Wall Solitons) and uncover a 5-way spectral unification onto `(1, 0, 3, 2)`; (3) we prove a zero-branching 7-line refutation of `BoundedRatio f C K` for all $C < 15/7$ on $\\mathbb{Z}$ (beating Roma-Shem $\\lambda = 2$), Joint $(2,3)$-scale rigidity ($x \\prec -4x$), the Base-3 Cantor Trap, and the Automatic Pumping Bound; (4) we build the Forced-Precedence Digraph $D^{(\\infty)}(P_n)$ hierarchy, verify the $2\\sqrt{3}\\sqrt{R}$ percolation wall, prove Ambient-Halo Delocalization (`P_16` 4-cycle strictly outside `[-14, 9]`), and launch Sound Ambient-Halo CEGAR slashing extinction radii by `15.6%–29.2%` (DRAT-certified through $c = 3.75$; solver-verified UNSAT through $c = 4.25$ and $1.5r\\log_2(r+2)$); (5) we formally verify Márquez's full iff equivalence, static Ho deadlocks, 3-band Twin-Ray No-Go, $\\omega^* + \\omega$ lag-2 impossibility ($N_{\\mathrm{crit}} = 51$), and `RC2` MaxSAT $\\limsup T_f(r)/r \\ge 2.96552$; and (6) we prove the Single-Cut 2-Adic Escape Barrier (`2.0`), Finitary Szemerédi Atom-Annihilation, and construct a zero-float exact rational ($\\mathbb{Q}$) 40-row prefix flag-algebra certificate proving $\\limsup T_f(r)/r \\ge 3.4708023376$.",
+    "Imagine trying to write down EVERY integer—positive, zero, and negative—in one infinite sequence $f(0), f(1), f(2), \\dots$ without ever repeating or skipping a single number. No matter how cleverly you scramble them, what is the largest length $k$ of an evenly spaced arithmetic progression (like `3, 7, 11, 15` or `20, 14, 8, 2`) that MUST appear in strictly increasing or decreasing order from left to right? That puzzle is Erdős Problem #195. It is known that $k$ is either $3$ or $4$, yet settling $3$ versus $4$ remains genuinely open—even after Ho's September 2026 proof that on the non-negative integers $\\mathbb{N}$ alone you CAN avoid length $4$. Written from the ground up for an undergraduate with calculus, linear algebra, and introductory number theory, this paper presents our 102-node, 491-edge Living Knowledge Graph (`76.78%` cross-domain bridges across `12` fields of math) and our `14`-submodule (+ root), `14,309`-line, zero-`sorry`, zero-`native_decide` Lean 4.35.0 library (`351` public / `416` total theorems, `451/451` public declarations strictly on standard axioms, `2,874` Lake jobs). Highlights include: (1) resolving the continuous real-line twin down to the exact bracket $3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}}([0, \\infty) \\to \\mathbb{R}) \\le 4$ via the binary bit-flip involution $h(x) = x \\oplus \\frac{1}{3}$ on staggered polarity shells $(R, s) = (4, 2)$, together with a 10-line theorem proving $k_{\\mathrm{cont}}^{\\mathrm{mixed\\text{-}radix}}([0, 1)) = 4$ for every mixed-radix digit map; (2) uncovering a 5-way spectral unification onto `(1, 0, 3, 2)` and proving sharp thresholds on smooth circles ($m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$, $M_{\\mathrm{line}} = 29$, aspect ratio $\\rho^* = 2$); (3) a zero-branching 7-line proof ruling out every bounded-ratio ordering with $C < 15/7$ on $\\mathbb{Z}$; (4) our Forced-Precedence Digraph $D^{(\\infty)}(P_n)$ and Sound Ambient-Halo CEGAR solver slashing extinction radii by up to `29.2%` (DRAT-certified through $c = 3.75$; solver-verified UNSAT through $c = 4.25$); and (5) a zero-float exact rational ($\\mathbb{Q}$) prefix flag-algebra certificate proving $\\limsup T_f(r)/r \\ge 3.4708023376$.",
   description:
-    "A research paper and four interactive laboratories presenting our 14-module, 14,309-line Lean 4 formalization and 102-node Living Knowledge Graph for Erdős Problem #195: Continuous Adenwalla resolution ($3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 4$), Universal Mixed-Radix $k = 4$, 7-line $C < 15/7$ impossibility, Sound Ambient-Halo CEGAR $D^{(\\infty)}$, and exact $\\mathbb{Q}$ flag certificate `3.4708`.",
+    "An undergraduate-friendly research paper and four interactive laboratories presenting our 14-module, 14,309-line Lean 4 formalization and 102-node Living Knowledge Graph for Erdős Problem #195: Continuous bit-flip resolution ($3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 4$), Universal Mixed-Radix $k = 4$, 7-line $C < 15/7$ impossibility, Sound Ambient-Halo CEGAR $D^{(\\infty)}$, and exact $\\mathbb{Q}$ flag certificate `3.4708`.",
   categories: ["Formal Verification", "Research Notes", "Systems"],
   tags: [
     "Lean 4",
@@ -56,15 +56,23 @@ export const erdos195Paper: PaperDocument = {
     {
       id: "the-infinite-line-puzzle",
       eyebrow: "I",
-      title: "Shuffling All Integers Without Four in a Row: From Intuition to Erdős Problem #195",
+      title: "Shuffling All Integers Without Four in a Row: What Erdős Problem #195 Asks",
       blocks: [
         {
           kind: "paragraph",
-          text: "Imagine sitting down to write out every single integer—positive, zero, and negative—in one infinite line: $f(0), f(1), f(2), f(3), \\dots$ so that every integer appears once and only once. You are allowed to scramble them in any order you like, as wildly as you want. Now ask a deceptively simple question: no matter how cleverly you shuffle $\\mathbb{Z}$, must there always appear $k$ equally spaced numbers—an arithmetic progression like `3, 7, 11, 15` or `20, 14, 8, 2`—showing up in strictly increasing or strictly decreasing order from left to right?",
+          text: "Grab an infinitely long sheet of paper and try to write down EVERY integer—positive, zero, and negative—in one single line: $f(0), f(1), f(2), f(3), \\dots$ so that every integer appears once and only once (a bijection $f : \\mathbb{N} \\simeq \\mathbb{Z}$). For example, the most obvious listing goes `0, 1, -1, 2, -2, 3, -3, 4, -4, ...`.",
         },
         {
           kind: "paragraph",
-          text: "Paul Erdős posed this exact puzzle (now Erdős Problem #195, listed on `erdosproblems.com/195` and Google DeepMind's `FormalConjectures/ErdosProblems/195.lean`): what is the largest integer $k$ such that EVERY bijection $f : \\mathbb{N} \\simeq \\mathbb{Z}$ contains a monotone $k$-term arithmetic progression? Seeing that $k \\ge 3$ takes only three lines! Look at the very first number you print, say $a = f(0)$. Among the two symmetric neighbors $a - 1$ and $a + 1$, wait—even better, take ANY two future numbers $b$ before $c$ with the right parity, or simply take $f(0) = a$: whichever of $a + d$ or $a - d$ appears later, wait—actually in `Erdos195/Basic.lean` (`unavoidable_three`), take the first element $a = f(0)$, then pick the next available $b = f(1)$; its reflection $2b - a$ has not appeared yet, so $a, b, 2b - a$ appear in that exact order! Every bijection of $\\mathbb{Z}$ automatically contains infinitely many monotone 3-APs!",
+          text: "Now look inside that list for a monotone $k$-term arithmetic progression ($k$-AP): $k$ equally spaced numbers $a, a + d, a + 2d, \\dots, a + (k - 1)d$ (with step $d \\ne 0$) that appear from left to right in your list—they do NOT need to be adjacent, just in order! In our naive list `0, 1, -1, 2, -2, 3, -3, ...`, you immediately spot `0, 1, 2, 3, 4, ...` of arbitrary length! What if you scramble the integers as wildly as you can? Erdős Problem #195 asks: what is the LARGEST $k$ such that EVERY bijection $f : \\mathbb{N} \\simeq \\mathbb{Z}$ is forced to contain a monotone $k$-AP?",
+        },
+        {
+          kind: "paragraph",
+          text: "You can prove $k \\ge 3$ in literally three sentences (`unavoidable_three` in `Erdos195/Basic.lean`)! Look at the very first number you print, $a = f(0)$, and the second number you print, $b = f(1)$. Since $f$ is a bijection, $b \\ne a$, so the third arithmetic-progression partner $c = 2b - a$ is distinct from both $a$ and $b$. Because $c$ has NOT appeared at index $0$ or $1$, it MUST appear at some later index $j > 1$—giving $0 < 1 < j$ with values $(a, b, 2b - a)$, an unavoidable monotone 3-AP!",
+        },
+        {
+          kind: "paragraph",
+          text: "Can you avoid monotone 5-APs? YES! In 2022, Adenwalla built an explicit 5-AP-free bijection of $\\mathbb{Z}$, proving $k \\le 4$! How does it work? Slice $\\mathbb{Z}$ into exponentially growing rings ('annuli') bounded by powers of $8$, and inside consecutive rings alternate the order of remainders modulo $8$ between `(0, 4, 2, 6, 1, 5, 3, 7)` and its reverse `(7, 3, 5, 1, 6, 2, 4, 0)`. That parity-interleaved ordering kills every internal 3-AP and every 2+2 cross-ring 4-AP, making a 5-AP impossible! We formalized Adenwalla's entire construction from scratch in `Erdos195/UpperBound.lean` (`1,107` lines, `49` theorems), machine-checking the exact bracket $k \\in \\{3, 4\\}$.",
         },
         {
           kind: "flow",
@@ -78,18 +86,18 @@ export const erdos195Paper: PaperDocument = {
             "Exact Q 3.4708 Flag Cert",
           ],
           caption:
-            "Six parallel cross-domain corridors connected through a 102-node, 491-edge Living Knowledge Graph (`76.78%` cross-domain bridges) and machine-checked across 14 Lean 4.35.0 submodules (`14,309` LOC, `351` public / `416` total theorems, `0` sorry).",
+            "Six parallel cross-domain research corridors unified through a 102-node, 491-edge Living Knowledge Graph (`76.78%` cross-domain bridges) and machine-checked across 14 Lean 4.35.0 submodules (`14,309` LOC, `351` public / `416` total theorems, `0` sorry).",
         },
         {
           kind: "paragraph",
-          text: "What about $k = 5$? For decades, the upper bound shrank step by step: Davis–Entringer–Graham–Simmons (1977) built permutations avoiding long progressions, Geneson (2019) proved $k \\le 5$, and Adenwalla (2022) constructed an explicit 5-AP-free bijection of $\\mathbb{Z}$, proving $k \\le 4$! We formalized Adenwalla's entire construction from scratch in `Erdos195/UpperBound.lean` (`1,107` lines, `49` theorems), bracketing DeepMind's `Erdos195Answer` cleanly to $k \\in \\{3, 4\\}$. Then, in September 2026, Ho shocked the community by solving the half-line twin Erdős Problem #196—constructing a monotone-4-AP-free bijection of the positive integers $\\mathbb{N}$ ($k(\\mathbb{N}) = 3$).",
+          text: "In September 2026, Boon Suan Ho astonished the math community by solving the non-negative twin (Erdős Problem #196): he built an explicit 4-AP-free bijection of $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$, proving $k(\\mathbb{N}) = 3$. Why did his proof not automatically solve $\\mathbb{Z}$? Because on $\\mathbb{N}$, zero acts as a one-way cliff! If you print $a$ before $b$ with $b < a$, walking backwards $a, b, 2b - a, 3b - 2a$ quickly plunges below $0$ and falls off the universe—so those progressions simply do not exist! On $\\mathbb{Z}$, negative numbers stretch forever, allowing balanced `(-, -, +, +)` progressions to bridge across zero and wreck every static lift of Ho's method.",
         },
         {
           kind: "equation",
           label: "Erdős Problem #195 and Verified Bracket (Erdos195/Statement.lean & UpperBound.lean)",
           tex: "\\operatorname{Erdos195Answer}(k) \\;:\\Longleftrightarrow\\; k = \\sup\\bigl\\{m \\in \\mathbb{N} \\mid \\forall f : \\mathbb{N} \\simeq \\mathbb{Z},\\; \\operatorname{HasMonotoneAP}(f, m)\\bigr\\} \\;\\implies\\; k \\in \\{3, 4\\}",
           caption:
-            "Honest status: full discrete Erdős Problem #195 remains OPEN at $k \\in \\{3, 4\\}$! Why does lifting Ho's bijection from $\\mathbb{N}$ to two-sided $\\mathbb{Z}$ stay so brutally hard? On $\\mathbb{N}$, zero acts as a one-way wall; on $\\mathbb{Z}$, negative and positive rays cross across zero, creating balanced `(-, -, +, +)` arithmetic progressions that destroy every known static construction.",
+            "Honest status: full discrete Erdős Problem #195 remains genuinely OPEN at $k \\in \\{3, 4\\}$. Rather than pushing one narrow heuristic, we built a Living Knowledge Graph and attacked the problem simultaneously from six distant areas of mathematics—solving major continuous and structural subproblems completely in Lean 4.",
         },
         {
           kind: "example",
@@ -108,131 +116,162 @@ def Erdos195Answer (k : ℕ) : Prop :=
 theorem erdos_195_three_or_four :
     Erdos195Answer 3 ∨ Erdos195Answer 4`,
           caption:
-            "Pinned to `leanprover/lean4:v4.35.0` and `mathlib` `v4.35.0`, matching `FormalConjectures/ErdosProblems/195.lean` definitionally via `erdos195Answer_rfl`.",
+            "Pinned to `leanprover/lean4:v4.35.0` and `mathlib` `v4.35.0`, matching Google DeepMind's `FormalConjectures/ErdosProblems/195.lean` definitionally via `erdos195Answer_rfl`.",
         },
       ],
     },
     {
       id: "continuous-bitflip-and-mixed-radix",
       eyebrow: "II",
-      title: "The Continuous Breakthrough: h(x) = x ⊕ 1/3, Staggered Polarity Shells, and Mixed-Radix Resolution",
+      title: "The Continuous Twin: Flipping Every Other Bit Solves Continuous #195 Down to {3, 4}",
       blocks: [
         {
           kind: "paragraph",
-          text: "Before attacking $\\mathbb{N} \\simeq \\mathbb{Z}$ blindly, a classic Langlands strategy is to ask the continuous shadow question: what happens if we replace the discrete half-line $\\mathbb{N}$ by the continuous half-line $[0, \\infty)$ and the two-sided integers $\\mathbb{Z}$ by the real line $\\mathbb{R}$? Specifically, what is the largest $k_{\\mathrm{cont}}$ such that every Lebesgue-measure-preserving bijection $g : [0, \\infty) \\to \\mathbb{R}$ (equivalently $g : \\mathbb{R} \\to [0, \\infty)$) contains a monotone $k$-term arithmetic progression $x_0, x_0 + d, \\dots, x_0 + (k-1)d$ ($d > 0$)?",
+          text: "A great Langlands-style move when stuck on an integer problem is to ask its continuous calculus version! Replace the discrete half-line $\\mathbb{N}$ by the continuous half-line $[0, \\infty)$, and replace the integers $\\mathbb{Z}$ by the entire real line $\\mathbb{R}$. Instead of a bijection counting individual integers, take a length-preserving (Lebesgue-measure-preserving) bijection $g : \\mathbb{R} \\to [0, \\infty)$—a way of cutting up and rearranging the real line so every piece keeps its exact total length. What is the largest $k_{\\mathrm{cont}}$ such that every such rearrangement contains a monotone $k$-term arithmetic progression $x_0, x_0 + d, \\dots, x_0 + (k - 1)d$ ($d > 0$)?",
         },
         {
           kind: "paragraph",
-          text: "It is tempting to guess $k_{\\mathrm{cont}} = \\infty$—the Continuous Divisibility Collapse Hypothesis—because real numbers have no prime factors or parity barriers, and you can zoom in arbitrarily close to any point! Using 1D Brunn–Minkowski, $k_{\\mathrm{cont}} \\ge 3$ follows in five lines. We completely REFUTED $k_{\\mathrm{cont}} = \\infty$ and established the exact continuous counterpart of Adenwalla (2022) in `Erdos195/Continuous.lean` (`4,394` lines, `97` public / `117` total theorems)!",
+          text: "Using 1D calculus alone, it is easy to prove $k_{\\mathrm{cont}} \\ge 3$: let $A$ be the set of points arriving in time $[0, 1)$ (total length $1$) and $B$ be the set of points arriving in time $[1, 3)$ (total length $2$). Passing to compact subsets of Lebesgue density points, the 1D Brunn–Minkowski inequality says that the sumset $X + Y$ has length at least $\\mathrm{len}(X) + \\mathrm{len}(Y)$. Applying this to $2B - A = 2B + (-A)$ gives length at least $\\mathrm{len}(2B) + \\mathrm{len}(-A) = 2(2) + 1 = 5 > 3 = \\mathrm{len}(A \\cup B)$! Therefore, some point $2b - a$ MUST land outside $A \\cup B$ and arrive after time $3$, forming a monotone 3-AP $(a, b, 2b - a)$. Many people guessed $k_{\\mathrm{cont}} = \\infty$, because real numbers have no parity or prime factors to hide behind.",
         },
         {
           kind: "paragraph",
-          text: "The hero of our proof is an astonishingly simple fractal involution on the unit interval $[0, 1) \\setminus \\frac{1}{3}\\mathbb{Z}[\\frac{1}{2}]$: write $x \\in [0, 1)$ in binary and flip every odd-indexed bit ($2^{-2}, 2^{-4}, 2^{-6}, \\dots$). Equivalently, XOR $x$ with $\\frac{1}{3} = 0.010101\\dots_2$, which applies the base-4 digit permutation `(1, 0, 3, 2)` simultaneously at EVERY dyadic scale! This map $h(x) = x \\oplus \\frac{1}{3}$ is a Lebesgue-measure-preserving involution ($h(h(x)) = x$, $h(1 - x) = 1 - h(x)$) with ZERO monotone 5-APs (`continuous_bitflip_five_ap_free`)!",
+          text: "We COMPLETELY REFUTED $k_{\\mathrm{cont}} = \\infty$—and built the exact continuous counterpart of Adenwalla's theorem ($3 \\le k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 4$) inside `Erdos195/Continuous.lean` (`4,394` lines, `97` public / `117` total theorems)! Here is the entire construction from the ground up.",
+        },
+        {
+          kind: "paragraph",
+          text: "Start on the unit interval $[0, 1)$. Write any number $x \\in [0, 1)$ in binary, like $x = 0.b_1 b_2 b_3 b_4 \\dots_2$. Now define $h(x)$ by a dead-simple rule: leave the 1st, 3rd, 5th, ... binary digits alone, and FLIP every 2nd, 4th, 6th, ... binary digit ($0 \\leftrightarrow 1$)! For example, $x = 0.0110\\dots_2$ flips its 2nd and 4th bits to become $h(x) = 0.0011\\dots_2$. Because $\\frac{1}{3} = 0.010101\\dots_2$, this map is literally bitwise XOR with $\\frac{1}{3}$: $h(x) = x \\oplus \\frac{1}{3}$. Equivalently, if you read binary digits two at a time (base 4!), each base-4 digit `(0, 1, 2, 3)` is swapped to `(1, 0, 3, 2)` at EVERY scale simultaneously!",
+        },
+        {
+          kind: "paragraph",
+          text: "Why is $h(x) = x \\oplus \\frac{1}{3}$ so magical? First, flipping the same bits twice brings you right back, so $h(h(x)) = x$ and $h$ preserves length everywhere outside a countable measure-0 set $Q_4$. Second, look at its two halves: $h$ maps the left half $[0, \\frac{1}{2})$ to $[0, \\frac{1}{2})$ and the right half $[\\frac{1}{2}, 1)$ to $[\\frac{1}{2}, 1)$, obeying the exact self-similar equations $h(x) = \\frac{1}{2}(1 - h(2x))$ on $[0, \\frac{1}{2})$ and $h(x) = 1 - \\frac{1}{2}h(2x - 1)$ on $[\\frac{1}{2}, 1)$. In `Continuous.lean`, we prove by scaling induction that $h$ has ZERO monotone 5-APs on $[0, 1) \\setminus Q_4$ (`continuous_bitflip_five_ap_free`)!",
+        },
+        {
+          kind: "paragraph",
+          text: "Even better, look at the mirror image $1 - h(x)$: it swaps the two halves, sending $[0, \\frac{1}{2})$ ABOVE $[\\frac{1}{2}, 1)$! That means NO increasing pair $x < y$ can cross the midpoint $\\frac{1}{2}$ under $1 - h$ (and NO decreasing pair can cross $\\frac{1}{2}$ under $h$). So if an arithmetic progression has step $d$ at least half the width of a shell $[a, b)$, it can place AT MOST ONE point inside that shell (`sharp_half_length_wall`)! Now slice the entire real line $\\mathbb{R}$ into our Magic Staggered Polarity Shells $(R, s) = (4, 2)$: place $h$ on $I_0 = [-1, 2)$ (length $3$) and every negative shell $N_n = [-4^n, -4^{n-1})$ (length $3 \\cdot 4^{n-1}$), and place $1 - h$ on every staggered positive shell $P_n = [2 \\cdot 4^{n-1}, 2 \\cdot 4^n)$ (length $6 \\cdot 4^{n-1}$), in arrival order $I_0 \\prec N_1 \\prec P_1 \\prec N_2 \\prec P_2 \\prec \\dots$. Every single cross-shell progression is capped at length $4$—proving `continuous_staggered_shells_five_ap_free` (ZERO monotone 5-APs on almost all of $\\mathbb{R}$, and $k_{\\mathrm{cont}}^{\\mathrm{everywhere}} \\le 14$ everywhere)!",
         },
         {
           kind: "equation",
           label: "Exact Continuous Adenwalla Counterpart & Full Mixed-Radix Resolution",
           tex: "3 \\;\\le\\; k_{\\mathrm{cont}}^{\\mathrm{a.e.}}([0, \\infty) \\to \\mathbb{R}) \\;\\le\\; 4, \\qquad k_{\\mathrm{cont}}^{\\mathrm{mixed\\text{-}radix}}([0, 1)) \\;=\\; k_{\\mathrm{cont}}^{\\mathrm{Aut}(T_{(B_k)})}([0, 1)) \\;=\\; 4",
           caption:
-            "Left: gluing $h$ on negative shells $N_{n+1} = [-4^{n+1}, -4^n)$ and $1 - h$ on staggered positive shells $P_{n+1} = [2\\cdot 4^n, 2\\cdot 4^{n+1})$ around $I_0 = [-1, 2)$ proves `continuous_staggered_shells_five_ap_free` (zero monotone 5-APs on $\\mathbb{R} \\setminus \\mathbb{Z}[\\frac{1}{2}]$, and $k_{\\mathrm{cont}}^{\\mathrm{everywhere}} \\le 14$). Right: `MixedRadix.lean` proves EVERY mixed-radix digit map has a positive-measure family of monotone 4-APs!",
-        },
-        {
-          kind: "bullets",
-          items: [
-            "Why Staggered Polarity Shells $(R, s) = (4, 2)$ Beat Symmetric Shells ($k \\le 5 \\to 4$): On any affine shell $[a, b)$ carrying $1 - h$ (resp. $h$), our Sharp Half-Length Wall (`sharp_half_length_wall`) proves that NO increasing (resp. decreasing) pair can cross the shell midpoint, so any large-step AP places at most one term inside that shell. Symmetric $R = 4$ shells achieve $k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 5$ (`continuous_polarity_shells_six_ap_free`), whereas staggering the positive shells by factor $s = 2$ eliminates every 5-term cross-shell configuration!",
-            "The 10-Line Universal Mixed-Radix 4-AP Theorem (`Erdos195/MixedRadix.lean`, `1,178` lines): Can ANY digit-scrambling bijection $x = \\sum d_k / (B_0 \\cdots B_k) \\mapsto \\sum \\pi_k(d_k) / (B_0 \\cdots B_k)$ avoid monotone 4-APs? NO! If any level $k$ has a non-monotone permutation $\\pi_k$, pick an adjacent ascent $u \\to u+1$ and descent $v \\to v+1$ and step $d = \\lceil B_{k+1}/2 \\rceil / (B_0 \\cdots B_{k+1})$: depending on the sign of $\\pi_{k+1}(r) - \\pi_{k+1}(0)$, the four cells `(u,0), (u,r), (u+1,0), (u+1,r)` or `(v,0), (v,r), (v+1,0), (v+1,r)` form a strictly monotone 4-AP of positive Lebesgue measure! If every $\\pi_k \\in \\{\\mathrm{id}, \\mathrm{rev}\\}$, four consecutive level-2 or level-3 cells give a full-cell monotone 4-AP. Thus $k_{\\mathrm{cont}}^{\\mathrm{mixed\\text{-}radix}}([0, 1)) = 4$ and $k_{\\mathrm{cont}}^{\\mathrm{Aut}(T_{(B_k)})}([0, 1)) = 4$ EXACTLY!",
-          ],
+            "Left (`Continuous.lean`): staggered $(4, 2)$ shells prove $k_{\\mathrm{cont}}^{\\mathrm{a.e.}} \\le 4$. Right (`MixedRadix.lean`): our 10-line Universal Mixed-Radix 4-AP Theorem proves NO digit-scrambling bijection can ever avoid monotone 4-APs, solving the entire mixed-radix family at $k = 4$!",
         },
         {
           kind: "paragraph",
-          text: "Test both theorems live in the interactive continuous laboratory below: compare $h(x) = x \\oplus \\frac{1}{3}$ and our staggered $(4, 2)$ polarity shells (both capping strictly at max monotone AP length `4`, zero 5-APs!) against arbitrary mixed-radix permutations like Base-3 `(1, 0, 2)` and Base-5 `(2, 4, 1, 3, 0)`.",
+          text: "Could a cleverer digit-scrambling map on $[0, 1)$ beat $h(x) = x \\oplus \\frac{1}{3}$ and avoid monotone 4-APs too? In `Erdos195/MixedRadix.lean` (`1,178` lines), we proved a 10-line theorem saying NO! Take ANY sequence of bases $(B_0, B_1, B_2, \\dots)$ (all $\\ge 2$, even changing at every digit!) and ANY permutation $\\pi_k$ of the digits $\\{0, \\dots, B_k - 1\\}$ at each place value. Suppose at some level $k$, $\\pi_k$ is neither pure increasing nor pure decreasing; then it must contain an adjacent step going UP ($\\pi_k(u) < \\pi_k(u + 1)$) AND an adjacent step going DOWN ($\\pi_k(v) > \\pi_k(v + 1)$). Look one digit deeper at base $B = B_{k+1}$ and pick $r = \\lceil B/2 \\rceil$: the four equally spaced sub-intervals `(u, 0), (u, r), (u+1, 0), (u+1, r)` (if $\\pi_{k+1}(0) < \\pi_{k+1}(r)$) or `(v, 0), (v, r), (v+1, 0), (v+1, r)` (if $\\pi_{k+1}(0) > \\pi_{k+1}(r)$) form a strictly monotone 4-AP on a set of positive length! And if every level is purely increasing or purely reversed, a 3-line check at levels 2 and 3 forces a 4-AP anyway. Together with $h(x) = x \\oplus \\frac{1}{3}$, that pins down $k_{\\mathrm{cont}}^{\\mathrm{mixed\\text{-}radix}}([0, 1)) = 4$—and across all $2^{\\aleph_0}$ non-uniform tree automorphisms $\\mathrm{Aut}(T_{(B_k)})$ too!",
+        },
+        {
+          kind: "paragraph",
+          text: "Test both theorems live in the interactive continuous laboratory below: compare $h(x) = x \\oplus \\frac{1}{3}$ and our staggered $(4, 2)$ polarity shells (both capping strictly at max monotone AP length `4`, zero 5-APs!) against mixed-radix permutations like Base-3 `(1, 0, 2)` and Base-5 `(2, 4, 1, 3, 0)`.",
         },
       ],
     },
     {
       id: "archimedean-dichotomy-and-unification",
       eyebrow: "III",
-      title: "The Archimedean vs. Non-Archimedean Dichotomy and 5-Way (1, 0, 3, 2) Spectral Unification",
+      title: "Smooth Curves Fail, Fractals Survive: Fourier Frequencies, Mod-3 Condensation, and the (1,0,3,2) Unification",
       blocks: [
         {
           kind: "paragraph",
-          text: "Why did a totally disconnected 2-adic fractal $h(x) = x \\oplus \\frac{1}{3}$ succeed at defeating monotone 5-APs while smooth real-valued functions fail? Corridor III (`195/lab/fourier_coset/`, formalized in `Erdos195/WaveTheorems.lean`, `1,604` lines, `40` theorems) uncovered a sharp structural divide across mathematics: the Archimedean vs. Non-Archimedean Dichotomy.",
+          text: "Why did a jagged, fractal bit-flipping map $h(x) = x \\oplus \\frac{1}{3}$ avoid monotone 5-APs, whereas smooth calculus functions fail? Our Fourier and geometric track (`195/lab/fourier_coset/`, formalized in `Erdos195/WaveTheorems.lean`, `1,604` lines, `40` theorems) uncovered a sharp wall splitting mathematics in two: smooth connected shapes (the 'Archimedean' world of calculus) CANNOT avoid monotone progressions, while totally disconnected digit trees (the 'non-Archimedean' world) can!",
         },
         {
           kind: "paragraph",
-          text: "On connected Lie manifolds such as the circle $\\mathbb{T} = \\mathbb{R}/\\mathbb{Z}$ or the 3D Heisenberg nilmanifold $\\mathrm{Heis}_3$, ordering elements by smooth or piecewise-continuous slices hits an absolute wall. Our 6-line Connected-Torus 2-Slice Crossover Obstruction (`connected_torus_crossover`) proves that any connected manifold partitioned into ordered slices is forced into monotone progressions once slice resolution passes an exact threshold!",
+          text: "Picture slicing the unit circle $\\mathbb{T} = [0, 1)$ (with wrap-around) into two measurable pieces $A$ and $B$ of positive length, and decreeing that every point in $A$ arrives before every point in $B$. Can you avoid having $k - 1$ equally spaced points in $A$ followed by a $k$-th point in $B$? Our 6-line Connected-Torus 2-Slice Crossover Theorem (`connected_torus_crossover` in `WaveTheorems.lean`) proves you NEVER can! If no such progression existed for small step $\\beta$, then the set $S_\\beta = A \\cap (A - \\beta) \\cap \\dots \\cap (A - (k-2)\\beta)$ would be invariant under shifting by $\\beta$. By $L^1$-continuity from calculus, $S_\\beta$ has positive length for tiny $\\beta$; pick an irrational tiny $\\beta$, and irrational rotations mix the circle ergodically, forcing $S_\\beta$ to have full length $1$—contradicting that $B$ has positive length!",
         },
         {
-          kind: "bullets",
-          items: [
-            "Universal Archimedean Thresholds (`WaveTheorems.lean`): We prove exact universal bounds for ordered single-arc and interval partitions—$M_{\\mathrm{line}} = 29$ on the line, $m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$ for ALL $m \\ge 5$ on the circle, the 5-line interval 3-AP bound $k_0^{(3),\\mathrm{single}}([0, 1)) = 5$, and the Sharp Aspect-Ratio $\\rho^* = 2$ Universal Continuous 3-AP Theorem (`sharp_aspect_ratio_rho2`), confirming that smooth quadratic/cubic nilsequences hit the exact random $2\\sqrt{3}\\sqrt{R}$ cycle wall.",
-            "Zero-Loss Fourier–Coset Contraction & Spontaneous Mod-3 Condensation: In `Phase2Discoveries.lean`, we prove the zero-loss Fourier–Coset Contraction inequality $q \\mu_{\\min} \\le 1 - |\\hat{\\alpha}(a/q)|$ (strengthening the $L^2$ Parseval bound with zero $q$-loss). Remarkably, unconstrained simulated annealing searching for 4-AP-free permutations on $[-R, R]$ spontaneously condenses onto pure mod-3 (`100%` at $R = 30$, persisting through $R = 80$, never mod-2) because 3-adic ball convexity selectively kills 4-APs while leaving 3-APs alive (`three_adic_ball_convex_no_4AP` in `LanglandsBridges.lean`)!",
-            "Antiferromagnetic Parity Domain-Wall Solitons & Gabor Sideband Lifting: How do `Q = {2..8}` mod-equidistributed finite 4-AP-free permutations escape global Fourier–Coset suppression? By flipping their parity phase by $\\pi$ across $x = 0$! This antiferromagnetic parity domain-wall soliton cancels global $\\hat{\\alpha}(1/2) = 0$ identically while concentrating power into Gabor sidebands $\\xi = \\frac{1}{2} \\pm \\frac{1}{2N}$ and slashing 4-AP counts to `0.487×` random (`Soliton-3D`). Our 4-line Gabor Sideband-to-Local-Coset Lifting Lemma and Domain-Wall Collision Dichotomy (`W = 1` kills 100% of odd-$d$ 4-APs vs. `W >= 2` collision witness) explain this mechanism completely.",
-          ],
+          kind: "paragraph",
+          text: "The exact same barrier shows up when you slice an interval $[0, 1)$ or a circle $\\mathbb{T}$ into $m$ equal sub-intervals and permute their arrival order. On $[0, 1)$, if you slice into $k = 5$ intervals whose lengths have aspect ratio $\\max L_i / \\min L_i < 2$, then 8 of the 10 triples of intervals automatically contain a continuous 3-AP; a 5-line Erdős–Szekeres case check (`sharp_aspect_ratio_rho2` in `WaveTheorems.lean`) proves EVERY ordering has a positive-measure monotone 3-AP (sharp at ratio $\\rho^* = 2$!). For continuous 4-APs, equal-interval permutations on the line survive up to $m = 28$ and DIE AT EXACTLY $M_{\\mathrm{line}} = 29$ (`864` DRAT lines), which also proves the Universal Single-Arc Circle Theorem: $m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$ for ALL $m \\ge 5$ (the unique $m = 4$ survivor is `(0, 1, 3, 2)`!).",
+        },
+        {
+          kind: "paragraph",
+          text: "Now bring Fourier analysis back to the discrete integers $\\mathbb{Z}$! For any finite prefix $P$ of integers, its Fourier coefficient at frequency $a/q$ is $\\hat{\\alpha}(a/q) = \\frac{1}{|P|}\\sum_{x \\in P} e^{2\\pi i a x / q}$, which measures how unevenly $P$ is distributed among the $q$ remainders modulo $q$. In `Phase2Discoveries.lean`, we prove a 4-line Zero-Loss Fourier–Coset Contraction Theorem: $q \\mu_{\\min} \\le 1 - |\\hat{\\alpha}(a/q)|$, where $\\mu_{\\min}$ is the fraction of $P$ in the least-populated remainder mod $q$. If a bijection has linear cover rank (never delaying small numbers too long), this forces every covering prefix to stay nearly balanced mod $q$ for ALL small $q$!",
         },
         {
           kind: "equation",
           label: "Zero-Loss Fourier–Coset Contraction and Sharp Continuous Thresholds",
           tex: "q\\,\\mu_{\\min} \\;\\le\\; 1 - |\\hat{\\alpha}(a/q)|, \\qquad m_0^{\\mathrm{single}}(\\mathbb{T}) = 5, \\qquad M_{\\mathrm{line}} = 29, \\qquad \\rho^* = 2",
           caption:
-            "Every connected Archimedean geometry hits a sharp finite threshold, pushing all surviving 4-AP-free structures into non-Archimedean dyadic/profinite permutations.",
+            "Every connected smooth geometry hits a hard finite threshold, forcing all surviving 4-AP-free structures into fractal digit permutations or local phase-flipping waves.",
+        },
+        {
+          kind: "bullets",
+          items: [
+            "Spontaneous Mod-3 Condensation: When we let unconstrained computer search (simulated annealing) hunt for 4-AP-free permutations on $[-R, R]$ from purely random starting points, something astonishing happened: 100% of runs at $R = 30$ (and through $R = 80$) spontaneously locked onto REMAINDERS MOD 3—never mod 2! Why? Because every 4-AP whose step $d$ is not a multiple of $3$ MUST hit all three remainders `0, 1, 2 mod 3` (returning to its starting remainder on the 4th term). So isolating just ONE remainder mod 3 kills 100% of $3 \\nmid d$ 4-APs while leaving the other two remainders free to form harmless 3-APs (`three_adic_ball_convex_no_4AP` in `LanglandsBridges.lean`)!",
+            "Antiferromagnetic Parity Domain-Wall Solitons: What happens when we FORBID global mod-2 and mod-3 imbalance during search? The permutation pulls off a physics-style trick! It puts evens-before-odds on the positive half $x \\ge 0$ and flips to odds-before-evens on the negative half $x < 0$! Globally, the two halves cancel out so the average mod-2 bias is literally ZERO ($\\hat{\\alpha}(1/2) = 0$), while locally a single parity domain wall at $x = 0$ still kills 100% of odd-step 4-APs! Our 4-line Gabor Sideband Lifting Lemma and Domain-Wall Collision Dichotomy (`WaveTheorems.lean`) catch this disguise by measuring local windowed Fourier frequencies $\\frac{1}{2} \\pm \\frac{1}{2N}$.",
+          ],
         },
         {
           kind: "paragraph",
-          text: "Most remarkably of all, FIVE completely independent mathematical objects across four separate corridors converged on the EXACT SAME base-4 permutation `(1, 0, 3, 2)`: (1) multi-scale SAT survivors at $c = 4.00$ (`R = 31`); (2) the first truly ambient-$D^{(\\infty)}$-consistent CEGAR survivors (`open3 = 0`); (3) superlinear Twin-Ray survivors (`1.5r log2(r+2)` opening `[1, 0, 6, 7, 4, 5, 2, 3, ...]`); (4) our continuous alternating-bit-flip involution $h(x) = x \\oplus \\frac{1}{3}$; and (5) the unique equal-measure $m = 4$ circle partition avoiding monotone 4-APs just below the $m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$ wall!",
+          text: "Most remarkably of all, FIVE completely independent discoveries across four different tracks converged on the EXACT SAME 4-block pattern `(1, 0, 3, 2)`: (1) our continuous bit-flip map $h(x) = x \\oplus \\frac{1}{3}$; (2) the unique 4-arc circle partition `(0, 1, 3, 2)` just below the $m_0^{\\mathrm{single}}(\\mathbb{T}) = 5$ wall; (3) the spatial arrival wave of linear-rank SAT survivors at $c = 4.00$; (4) our first truly ambient-$D^{(\\infty)}$-consistent CEGAR survivors; and (5) the opening `[1, 0, 6, 7, 4, 5, 2, 3, ...]` of superlinear Twin-Ray survivors!",
         },
       ],
     },
     {
       id: "bounded-ratio-and-joint-scale",
       eyebrow: "IV",
-      title: "Zero-Branching C < 15/7 Bounded-Ratio Impossibility, Base-3 Traps, and Joint (2,3)-Scale Rigidity",
+      title: "A 7-Line Proof Beating λ = 2, Finite Automata, and Base-3 Traps",
       blocks: [
         {
           kind: "paragraph",
-          text: "Could there exist a simple, computer-generated or finite-automaton bijection of $\\mathbb{Z}$ avoiding monotone 4-APs—for instance, one decided by a finite-state machine reading negabinary (base $-2$) or balanced-ternary digits? Corridor II (`195/lab/padic_automata/`, formalized across `Obstructions.lean`, `BoundedRatioAndBase3.lean`, and `Joint23AndSharpRatio.lean`) closed off huge swaths of structured bijections with crystal-clear, machine-checked algebraic proofs!",
+          text: "Could a simple computer rule—like a finite-state machine reading digits of $x$ and $y$ in base $-2$ or balanced ternary—produce a 4-AP-free bijection of $\\mathbb{Z}$? Let us define a super intuitive class of orderings called bounded-ratio orderings: for some fixed multiplier $C > 1$, whenever $|y| > C|x|$, the smaller number $x$ MUST be printed before $y$ ($x \\prec y$). In other words, huge numbers are never allowed to sneak arbitrarily far ahead of tiny numbers!",
         },
         {
           kind: "paragraph",
-          text: "First, our Automatic Pumping Bound (`SyncDFA2` in `Obstructions.lean`) proves that ANY $Q$-state $b$-automatic $\\omega$-order on $\\mathbb{Z}$ obeys a bounded multiplicative lag ratio $|y| > C|x| + K \\implies x \\prec y$ (with $C = |b|^{Q+1}$). Previously, Roma-Shem's Theorem C proved bounded-ratio impossibility for $\\lambda = 2$ using heavy case analysis. In `Erdos195/Joint23AndSharpRatio.lean` (`244` lines), we discovered a zero-branching 7-LINE proof refuting `BoundedRatio f C K` for ALL $C < 15/7 \\approx 2.1429$ and arbitrary additive slack $K \\in \\mathbb{R}$ on $\\mathbb{Z}$!",
+          text: "Why do bounded-ratio orderings matter so much? Because our Automatic Pumping Bound (`SyncDFA2` in `Erdos195/Obstructions.lean`) proves by a clean pigeonhole argument on automaton states that EVERY $Q$-state finite-automaton ordering of $\\mathbb{Z}$ automatically obeys a bounded-ratio law with $C = |b|^{Q+1}$! Earlier, Roma-Shem proved that $C = 2$ is impossible using a heavy case split. In `Erdos195/Joint23AndSharpRatio.lean`, we discovered a zero-branching, 7-LINE proof that refutes EVERY $C < 15/7 \\approx 2.1429$ (even with an arbitrary additive cushion $|y| > C|x| + K$) on just TEN integers `{-1, 0, 1, 3, 4, 5, 7, 10, 11, 15}`! Follow every single line in your head—remember any two numbers with ratio $\\ge 15/7$ satisfy $x \\prec y$:",
+        },
+        {
+          kind: "bullets",
+          items: [
+            "1. Look at the 4-AP `(-1, 3, 7, 11)`. Since $3/1, 7/3, 11/3 \\ge 15/7$, we have $-1 \\prec 3$, $3 \\prec 7$, and $3 \\prec 11$. To avoid a monotone 4-AP, $11$ MUST arrive before $7$: $11 \\prec 7$.",
+            "2. Since $11/4 > 15/7$, we have $4 \\prec 11 \\prec 7$, so by transitivity $4 \\prec 7$.",
+            "3. Look at `(1, 4, 7, 10)`. We already have $1 \\prec 4 \\prec 7$ (as $4/1 > 15/7$), so avoiding a 4-AP forces $10 \\prec 7$.",
+            "4. Since $15/7 \\ge 15/7$, we have $7 \\prec 15$, hence $10 \\prec 7 \\prec 15$, giving $10 \\prec 15$.",
+            "5. Look at `(0, 5, 10, 15)`. We have $0 \\prec 5$ and $10 \\prec 15$; avoiding `(0, 5, 10, 15)` forces $10 \\prec 5$!",
+            "6. Since $10/3 > 15/7$, we get $3 \\prec 10 \\prec 5$, so $3 \\prec 5$. And since $11/5 > 15/7$, we get $5 \\prec 11 \\prec 7$, so $5 \\prec 7$!",
+            "7. Put the pieces together: $1 \\prec 3 \\prec 5 \\prec 7$—a forbidden monotone 4-AP! Contradiction!",
+          ],
         },
         {
           kind: "equation",
           label: "Zero-Branching Bounded-Ratio Impossibility & Joint (2,3)-Scale Rigidity",
           tex: "\\forall\\, C < \\frac{15}{7},\\; \\forall\\, K \\in \\mathbb{R},\\; \\neg\\bigl(\\operatorname{BoundedRatio}(f, C, K) \\land \\text{4-AP-free}(f)\\bigr), \\qquad (2,3)\\text{-scale-inv} \\implies x \\prec -4x",
           caption:
-            "Beating Roma-Shem's $\\lambda = 2$ in seven branch-free lines (`bounded_ratio_lt_fifteen_sevenths_impossible`), alongside a 6-element zero-SAT proof of $C < 2$ on $\\mathbb{N}$, a new empirical record $\\lambda = 3$ on $\\mathbb{N}$ ($N^* = 165$), and the quadratic scaling law $N^*(C) \\approx 10(C - 1)^2$ on $\\mathbb{Z}$.",
+            "Formalized as `boundedRatio_lt_fifteen_sevenths_with_slack` in `Joint23AndSharpRatio.lean` (plus a 6-element proof of $C < 2$ on $\\mathbb{N}$, SAT world-record $C = 3$ on $\\mathbb{N}$, and the quadratic extinction law $N^*(C) \\approx 10(C - 1)^2$ on $\\mathbb{Z}$ through $C = 4$).",
         },
         {
-          kind: "bullets",
-          items: [
-            "Non-Automaticity of 2-Scale-Invariant $\\omega$-Orders (`BoundedRatioAndBase3.lean`): While translation-invariant measures on $\\mathcal{L}_\\omega(\\mathbb{Z})$ are impossible (`no_translation_invariant_measure` in `Obstructions.lean`), multiplicative scaling $x \\mapsto 2x$ fixes $0$ and forces $3x \\prec 2x$ for all $x \\ne 0$ (`LanglandsBridges.lean`). Combining this with the Automatic Pumping Bound proves that NO 2-scale-invariant 4-AP-free $\\omega$-order can ever be $b$-automatic!",
-            "Joint $(2, 3)$-Scale Rigidity (`Joint23AndSharpRatio.lean`): Requiring simultaneous invariance under scaling by $2$ and $3$ triggers a rigid cascade: $x \\prec -4x$, $2/3$-contraction, polynomial halo reach $\\Theta(R^{\\log_2 3})$, and 3-divisible extinction verified through $M = 55$.",
-            "The Base-3 Cantor Trap & Universal Coset-Barrier No-Go (`BoundedRatioAndBase3.lean`): Even though unconstrained search condenses onto mod-3 and 3-adic ball convexity kills 4-APs while preserving 3-APs, placing even a SINGLE element of the maximal mod-3 class $c_2$ into a $\\triangleleft_3$-safe prefix creates infinitely many $(1 \\text{ in } P, 3 \\text{ in } U)$ 4-AP traps (`base3_cantor_trap`)! Our 8-line Universal Base-3 Coset-Barrier No-Go Theorem (`universal_base3_coset_barrier_nogo`) rules out ALL radius-monotone single-class mod-3 expansions regardless of growth rate.",
-          ],
+          kind: "paragraph",
+          text: "What about self-similar orderings that look identical when you multiply every integer by $2$ ($x \\prec y \\iff 2x \\prec 2y$)? In `LanglandsBridges.lean` and `BoundedRatioAndBase3.lean`, we prove that any $2$-scale-invariant 4-AP-free ordering MUST satisfy $0 \\prec x \\prec 2x$ AND $3x \\prec 2x$ for every $x \\ne 0$ (otherwise $0, x, 2x, 3x$ is a 4-AP!). Iterating $3x \\prec 2x$ forces $3^n \\prec 2^n$ for all $n$—meaning arbitrarily huge numbers $3^n$ sneak ahead of $2^n$, which violates the Automatic Pumping Bound and proves NO $2$-scale-invariant 4-AP-free ordering can ever be $b$-automatic! Requiring BOTH $2$-scale and $3$-scale invariance triggers the even sharper 3-line law $x \\prec -4x$ (from the unique primitive 4-AP `(-9x, -4x, x, 6x)`!) and forces $\\Theta(R^{\\log_2 3})$ halo reach.",
+        },
+        {
+          kind: "paragraph",
+          text: "Finally, remember how unconstrained search loved remainders mod 3? Could we build a 4-AP-free ordering by using a 3-adic digit tree (sorting integers by their rightmost base-3 digits)? In `BoundedRatioAndBase3.lean`, we prove two crisp obstructions that block naive base-3 designs: our 5-line Base-3 Cantor Trap (`base3_cantor_trap`) proves that any finite prefix safely extendable by a 3-adic tree order can NEVER touch the largest base-3 digit at any level (trapping it inside a zero-density Cantor set!), and our 8-line Universal Base-3 Coset-Barrier No-Go Theorem (`base3_coset_barrier_nogo`) rules out EVERY bijection that expands the three mod-3 classes monotonically in radius, no matter how fast the radii grow!",
         },
       ],
     },
     {
       id: "forced-digraph-and-cegar",
       eyebrow: "V",
-      title: "The Forced-Precedence Digraph D^(∞)(P_n), √R Percolation Wall, and Sound Ambient-Halo CEGAR",
+      title: "The Forced-Precedence Digraph: Seeing Invisible Loops Before You Even Print Them",
       blocks: [
         {
           kind: "paragraph",
-          text: "Suppose you have placed the first $n$ integers of your bijection into a finite prefix $P_n = (f(0), \\dots, f(n-1))$, leaving the unplaced complement $U_n = \\mathbb{Z} \\setminus P_n$. Can you tell RIGHT NOW whether your prefix is already doomed—even if it contains zero monotone 4-APs so far? YES! Every ordered pair $a \\prec b$ already placed in $P_n$ whose two forward extensions $2b - a$ and $3b - 2a$ are still unplaced imposes a hard logical implication: if $2b - a$ ever arrives before $3b - 2a$, then $(a, b, 2b - a, 3b - 2a)$ completes a forbidden monotone 4-AP! Therefore $3b - 2a$ MUST arrive before $2b - a$—giving a directed forced-precedence edge $(3b - 2a) \\to (2b - a)$ in the digraph $D^{(1)}(P_n)$!",
+          text: "Suppose you are trying to build a 4-AP-free listing of $\\mathbb{Z}$ one integer at a time, and you have written down a finite prefix $P_n = (f(0), \\dots, f(n - 1))$ with ZERO 4-APs so far. How can you tell RIGHT NOW that your prefix is already secretly doomed, with no valid continuation anywhere in the infinite future?",
         },
         {
           kind: "paragraph",
-          text: "This single object—formalized in `Erdos195/ForcedDigraph.lean` (`254` lines, `16` theorems), `Phase2Discoveries.lean` (`877` lines), and `WaveTheorems.lean` (`ForcedInf`)—unifies combinatorics, spectral nilpotency, random-graph percolation, and SAT solving:",
+          text: "Watch this tiny logical deduction! Suppose you have ALREADY printed $a$ before $b$ inside your prefix $P_n$, and neither $2b - a$ nor $3b - 2a$ has been printed yet (both sit in the unplaced pool $U_n = \\mathbb{Z} \\setminus P_n$). Ask yourself: which of $2b - a$ or $3b - 2a$ MUST be printed first in the future? If you ever printed $2b - a$ before $3b - 2a$, then $(a, b, 2b - a, 3b - 2a)$ would appear in exact order—a forbidden monotone 4-AP! Therefore, $3b - 2a$ MUST arrive before $2b - a$! Draw a directed arrow $(3b - 2a) \\to (2b - a)$ on the unplaced integers $U_n$. Collecting all such forced arrows gives the Forced-Precedence Digraph $D^{(1)}(P_n)$!",
+        },
+        {
+          kind: "paragraph",
+          text: "Every arrow $u \\to v$ means '$u$ must be printed before $v$.' Therefore, if those arrows EVER form a closed loop (a directed cycle, like $u \\to v \\to u$), you have reached an inescapable logical contradiction—your prefix $P_n$ is DEAD (`forced_digraph_acyclic` in `Erdos195/ForcedDigraph.lean`)! For example, the tiny 6-term Pincer ($a \\prec a + d$ and $a + 5d \\prec a + 4d$ placed before $\\{a + 2d, a + 3d\\}$) immediately fires both arrows $(a + 3d) \\to (a + 2d)$ and $(a + 2d) \\to (a + 3d)$, creating a fatal 2-cycle (`pincer_two_cycle_obstruction`)!",
         },
         {
           kind: "bullets",
           items: [
-            "Strict Acyclicity, 6-Term Pincer 2-Cycle, and Convex-Hull Localization: Any extendable prefix $P_n$ MUST have acyclic $D^{(1)}(P_n)$ (`forced_digraph_acyclic`), with every directed cycle trapped strictly inside the open convex hull $(L, R) \\cap U_n$ (`convex_hull_cycle_localization`)! Even a tiny 6-term Pincer ($a \\prec a+d$ and $a+5d \\prec a+4d$ placed before $\\{a+2d, a+3d\\}$) creates the instant 2-cycle $a+3d \\leftrightarrow a+2d$ (`pincer_two_cycle_obstruction`).",
-            "The Zero-Free-Parameter $\\sqrt{R}$ Percolation Wall: A random prefix of size $n$ on $[-R, R]$ creates $\\Theta(n^2/R)$ forced edges per unplaced vertex, triggering a directed-cycle percolation phase transition at exact zero-parameter threshold $n_{\\mathrm{crit}}(R) = 2\\sqrt{3}\\sqrt{R}$ (verified empirically to `1%` across scales)! Exact 4-Bucket Discharging Accounting reveals how linear-rank SAT survivors dodge this wall: they shrink $D_{\\mathrm{hull}}$ $6\\times\\text{–}8\\times$ (`1.0%–1.5%` vs random `7.9%`) by dumping `52%–62%` of all pairs into the external halo $D_{\\mathrm{halo}}$!",
-            "Strict 3-Level Hierarchy $D^{(1)} \\subsetneq D^{(2)} \\subsetneq D^{(\\infty)}$ & Ambient-Halo Delocalization: Closing the Unified 4-AP Horn Rules (Forward, Backward, Middle) across arbitrary unplaced vertices defines the full fixed point $D^{(\\infty)}(P_n)$ (`ForcedInf`). Our 16-element witness $P_{16} = (9, -5, -10, 3, -6, 8, 2, -11, -4, 5, 4, -8, -13, 0, -14, -2)$ (`conv(P_16) = [-14, 9]`) has ZERO internal 4-APs, ZERO open 3-APs, acyclic $D^{(1)}$, and acyclic $D^{(2)}$ on `[-100, 100]`—yet dies in $D^{(\\infty)}$ via the 4-cycle $-22 \\to -18 \\to -21 \\to -17 \\to -22$ lying 100% OUTSIDE `[-14, 9]` at minimal halo radius $R_W^* = 42 = 3.00 \\times 14$!",
-            "Sound Ambient-Halo CEGAR (`Ghost-Halo SAT + D^(∞)`): Because finite-window $[-R, R]$ SAT was blind to halo cycles (all three tested survivors—`c = 4.00`, `c = 4.50`, and `2r log2(r+2)`—harbored hidden Level-3 halo cycles!), we built a 100% sound CEGAR loop that extracts minimal proof-DAG conflict clauses from $D^{(\\infty)}$ on $[-2R, 2R]$ and injects Ghost-Halo Closed-3-AP budget variables $H^{(r)}_d$. Extinction radii plummeted by `15.6%–29.2%`: `c = 3.50: 18 → 13`, `c = 3.75: 23 → 17`, `c = 4.00: 32 → 27`, `c = 4.25: 40 → 32` (Ghost-Halo-3x), and superlinear `1.5r log2(r+2): 24 → 17`! (DRAT certificates are committed in `195/lab/sat_tworay/` through $c = 3.75$; $c = 4.00, 4.25$ and `1.5r log2(r+2)` are solver-verified UNSAT via CaDiCaL 1.9.5.)",
+            "Convex-Hull Localization & the $\\sqrt{R}$ Percolation Wall: In `Phase2Discoveries.lean`, we prove that EVERY directed cycle in $D^{(1)}(P_n)$ is trapped strictly inside the open interval $(\\min P_n, \\max P_n)$. On $[-R, R]$, a random prefix of size $n$ creates roughly $n^2 / (3R)$ incoming forced arrows per unplaced vertex—so the instant $n$ crosses $n_{\\mathrm{crit}}(R) = 2\\sqrt{3}\\sqrt{R}$ (verified to `1%`!), random prefixes percolate giant directed cycles and die!",
+            "Closing the Full Chain ($D^{(1)} \\subsetneq D^{(2)} \\subsetneq D^{(\\infty)}$) & Invisible Halo Cycles: You do not have to stop at one step! Whenever three vertices satisfy $x_0 \\prec^+ x_1 \\prec^+ x_2$ along chains of already-forced arrows, the 4th AP partner $x_3$ is forced before $x_2$ (`ForcedInf` in `WaveTheorems.lean`). Astonishingly, Level-3 chaining BREAKS convex-hull localization! Our explicit 16-element prefix $P_{16} = (9, -5, -10, 3, -6, 8, 2, -11, -4, 5, 4, -8, -13, 0, -14, -2)$ (living inside `[-14, 9]`) has zero 4-APs, zero open 3-APs, and acyclic $D^{(1)}$ and $D^{(2)}$—yet dies in $D^{(\\infty)}$ via the 4-cycle $-22 \\to -18 \\to -21 \\to -17 \\to -22$ living 100% OUTSIDE `[-14, 9]`!",
+            "Sound Ambient-Halo CEGAR (Crushing Finite-Window SAT by up to 29.2%): A SAT solver is an automated logical search engine that tests whether a finite list of constraints has a solution (and when no solution exists, it can output a step-by-step DRAT proof certificate). Earlier finite-window SAT runs on $[-R, R]$ missed hidden halo cycles outside $[-R, R]$—in fact, ALL THREE tested survivors (`c = 4.00`, `c = 4.50`, and `2r log2(r+2)`) harbored secret Level-3 halo cycles! So we built a 100% sound CEGAR loop ('Counterexample-Guided Abstraction Refinement'): ask the SAT solver for a candidate on $[-R, R]$, run our $D^{(\\infty)}$ engine on the larger halo $[-2R, 2R]$, extract the exact minimal set of prefix pairs causing any halo cycle, feed that forbidden clause back to the solver, and repeat! Combining CEGAR with sound Ghost-Halo 3-AP variables slashed extinction radii across the board: `c = 3.50: 18 → 13`, `c = 3.75: 23 → 17`, `c = 4.00: 32 → 27`, `c = 4.25: 40 → 32`, and superlinear `1.5r log2(r+2): 24 → 17`! (DRAT certificates are committed in `195/lab/sat_tworay/` through $c = 3.75$; $c = 4.00, 4.25$ and `1.5r log2(r+2)` are solver-verified UNSAT via CaDiCaL 1.9.5.)",
           ],
         },
         {
@@ -240,7 +279,7 @@ theorem erdos_195_three_or_four :
           label: "Unified 3-Clause 4-AP Horn Closure D^(∞)(P_n) (WaveTheorems.lean: ForcedInf)",
           tex: "\\begin{aligned} &(\\text{Fwd})\\; x_0 \\prec^+ x_1 \\land x_1 \\prec^+ x_2 \\implies x_3 \\to x_2, \\quad (\\text{Bwd})\\; x_1 \\prec^+ x_2 \\land x_2 \\prec^+ x_3 \\implies x_1 \\to x_0, \\\\ &(\\text{Mid})\\; x_0 \\prec^+ x_1 \\land x_2 \\prec^+ x_3 \\implies x_2 \\to x_1 \\quad \\forall\\, 4\\text{-AP } (x_0, x_1, x_2, x_3) \\subset \\mathbb{Z} \\end{aligned}",
           caption:
-            "Restricting how many terms lie in $P_n$ recovers the entire hierarchy: 3-in-$P_n$ is the Closed-3-AP Prefix Law, 2-in-$P_n$ is $D^{(1)}$, 1-in-$P_n$ is $D^{(2)}$, and 0-in-$P_n$ is pure ambient-halo Level-3 propagation $D^{(\\infty)}$.",
+            "Every single arrow derived by these three simple if-then rules MUST be respected by any valid 4-AP-free continuation (`forcedInf_acyclic` in `WaveTheorems.lean`).",
         },
         {
           kind: "example",
@@ -255,35 +294,35 @@ theorem pincer_two_cycle_obstruction (f : ℕ ≃ ℤ) (hf : ¬ HasMonotoneAP f 
     (h3 : f.symm (a + 5 * d) < f.symm (a + 4 * d)) (h4 : f.symm (a + 4 * d) < n)
     (hu2 : n ≤ f.symm (a + 2 * d)) (hu3 : n ≤ f.symm (a + 3 * d)) : False`,
           caption:
-            "Soundness of every single forced edge in $D^{(1)}$ and full Horn closure `ForcedInf` is machine-checked in Lean 4 with zero `sorry`.",
+            "Both $D^{(1)}$ acyclicity and full Level-3 Horn closure `ForcedInf` are machine-checked in Lean 4 with zero `sorry`.",
         },
         {
           kind: "paragraph",
-          text: "Inspect every derivation step of the `P_16` ambient-halo 4-cycle (`-22 → -18 → -21 → -17 → -22`) and compare the full Base SAT vs. Ghost-Halo vs. CEGAR $D^{(\\infty)}$ extinction cascade in the interactive laboratory below.",
+          text: "Step through every single edge derivation of the `P_16` ambient-halo 4-cycle (`-22 → -18 → -21 → -17 → -22`) and compare the full Base SAT vs. Ghost-Halo vs. CEGAR $D^{(\\infty)}$ extinction cascade in the interactive laboratory below.",
         },
       ],
     },
     {
       id: "two-ray-ho-and-wsw",
       eyebrow: "VI",
-      title: "Márquez Two-Ray Equivalence, Twin-Ray Grammar Refutations, Static Ho Deadlocks, and ω* + ω",
+      title: "Two Rays, Twin Rays, and Why Static Lifts of Ho's Construction Deadlock",
       blocks: [
         {
           kind: "paragraph",
-          text: "After Ho (September 2026) constructed a monotone-4-AP-free bijection of $\\mathbb{N}$, the most natural hope for proving $k = 3$ on $\\mathbb{Z}$ was to splice two clean rays—one for non-negative integers and one for negative integers—together. Ledesma Márquez (December 2026) reduced Erdős #195 to a purely one-sided two-ray predicate `NoCross A B` on pairs of 4-AP-free rays $A, B : \\mathbb{N} \\to \\mathbb{N}$. We formally proved the FULL biconditional equivalence `erdos195Answer_three_iff_noCross`, Twin-Ray sufficiency (`twinRay_sufficiency` for symmetric $A = B$), and Inverse-Coordinate Gap-Collapse (`gap_collapse_rankGrowth`) in `Erdos195/TwoRay.lean` (`551` lines, `25` theorems)!",
+          text: "Once Ho proved that the non-negative integers $\\mathbb{N}$ admit a 4-AP-free listing, everyone's very first instinct was: split $\\mathbb{Z}$ into two separate half-lines—the non-negative ray $A(x) = f^{-1}(x)$ and the negative ray $B(y) = f^{-1}(-1 - y)$—make each ray 4-AP-free on its own (`Clean`), and weave them together! In December 2026, Ledesma Márquez proved that Erdős #195 has answer $k = 3$ if and only if there exist two `Clean` rays $A, B : \\mathbb{N} \\to \\mathbb{N}$ with no forbidden crossing rectangle (`NoCross A B`). In `Erdos195/TwoRay.lean` (`551` lines, `25` theorems), we formalized the full biconditional equivalence `erdos195Answer_three_iff_noCross`, plus the symmetric Twin-Ray case ($A = B$) and Gap-Collapse (showing any injective rank function $p : \\mathbb{Z} \\hookrightarrow \\mathbb{N}$ avoiding 4-APs can be compressed with zero loss to a bijection!).",
         },
         {
           kind: "paragraph",
-          text: "Armed with this exact lens, Corridors IV and VI systematically tested—and decisively refuted—every static lift of Ho's construction and every clean regular Twin-Ray grammar, while pinpointing the exact finite-window non-$\\omega$ trap:",
+          text: "Using this two-ray microscope, we systematically tested—and formally refuted—every static way to glue copies of Ho's $\\mathbb{N}$-bijection together, plus every regular banded Twin-Ray template:",
         },
         {
           kind: "bullets",
           items: [
-            "Global Non-$\\omega$ 2-Adic Twin Rays (`Phase2Discoveries.lean`): Both 2-adic reverse-colex `lt2Colex` and its dual `lt2Dual` satisfy global `Clean A ∧ NoCross A A` on ALL of $\\mathbb{N}$! That formally proves why bare finite-window SAT without an $\\omega$-well-ordering (rank-modulus) constraint can NEVER go UNSAT on Twin Rays alone.",
-            "6-Element 4-Stream Ho Interleaving Deadlock (`ho_four_stream_deadlock`): Partitioning $\\mathbb{Z} = E_+ \\sqcup E_- \\sqcup O_+ \\sqcup O_-$ and populating each ray with Ho's bijection hits a zero-SAT 6-element synchronization deadlock (`25/25` mirror offsets refuted).",
-            "4-Line Purely Balanced `(2+2)` Twin-Ho Deadlock (`ho_twin_ray_pure_22_deadlock`): Taking twin Ho rays on $\\mathbb{Z}_+$ and $\\mathbb{Z}_-$ is killed in four lines by the crossing rectangle `(-16, -5, 6, 17)` vs `(15, 5, -5, -15)`! Likewise, bounded-horizon seam reinsertion into Alex Lopez's density-1 Corollary Z1 hits `0.000s` UNSAT.",
-            "5-Line 3-Band Twin-Ray Obstruction (`three_band_twin_ray_nogo` in `FlagBarriersAndTwinNoGo.lean`) & Twin-Ray CEGAR Extinction: Refuted monolithic skip-1, interleaved, channel-split, and contiguous 3-band Twin-Ray grammars (8-element zero-SAT core), while Twin-Ray CEGAR $D^{(\\infty)}_{\\mathrm{twin}}$ pushed linear Twin-Ray extinction through $c = 3.50$ ($T_{\\mathbb{Z}} \\le 7r$, $N^* = 58$, `-14.7%` vs Halo-3x).",
-            "Doubly-Infinite $\\omega^* + \\omega$ Lag-2 Impossibility & Unconditional `RC2` MaxSAT $\\limsup$: Corridor VI lifted Roma-Shem's $\\lambda = 2$ impossibility to doubly-infinite $\\omega^* + \\omega$ permutations of $\\mathbb{Z}$ ($N_{\\mathrm{crit}} = 51$, `6,905`-line DRAT certificate in `195/lab/geom_order/`), while Corridor IV's coset-averaged minimax `RC2` MaxSAT certified the unconditional lower bound $\\limsup_{r \\to \\infty} T_f(r)/r \\ge 2.96552$ (with zero overhang via `Phase2Discoveries.lean`)!",
+            "Why Finite Windows Alone Cannot Refute Twin Rays (`Phase2Discoveries.lean`): Both 2-adic reverse-lexicographic order (`lt2Colex`) and its dual (`lt2Dual`) satisfy global `Clean A ∧ NoCross A A` on ALL of $\\mathbb{N}$—but they are NOT well-orderings of order type $\\omega$ (some numbers have infinitely many predecessors)! That explains why any finite SAT refutation MUST enforce multi-scale arrival-time bounds.",
+            "6-Element Refutation of 4-Stream Ho Interleaving (`ho_six_element_deadlock`): Splitting $\\mathbb{Z}$ into four streams (even/odd $\\times$ positive/negative) each ordered by Ho's bijection hits an instant 6-integer deadlock! In Ho's listing, $0$ precedes $1$ precedes $2$, so $0 \\prec 2 \\prec 4$ in the positive-even stream and $-2 \\prec -4 \\prec -6$ in the negative-even stream. Now look at $0$ vs. $-2$: if $0 \\prec -2$ you get `(0, -2, -4, -6)`, and if $-2 \\prec 0$ you get `(-2, 0, 2, 4)`! Game over on 6 integers!",
+            "4-Line Purely Balanced `(2+2)` Twin-Ho Deadlock (`ho_twin_ray_pure_22_deadlock`): Even taking just two mirror-image Ho rays on $\\mathbb{Z}_+$ and $\\mathbb{Z}_-$ is killed in four lines using ONLY balanced `(-, -, +, +)` progressions `(-16, -5, 6, 17)` and `(15, 5, -5, -15)`!",
+            "5-Line 3-Band Twin-Ray No-Go (`FlagBarriersAndTwinNoGo.lean`): No Twin Ray $A$ satisfying `NoCross A A` can even obey the simple 3-band order $\\{0, 1, 2\\} \\prec \\{3, 5, 6\\} \\prec \\{8, 10\\}$ (a 4-step proof needing zero SAT and zero injectivity assumptions!), ruling out monolithic skip-1, channel-split, and adjacent-overlap Twin-Ray grammars.",
+            "Doubly-Infinite $\\omega^* + \\omega$ & Unconditional MaxSAT $\\limsup$: What if you are allowed to write integers in a doubly-infinite line $\\dots, f(-2), f(-1), f(0), f(1), f(2), \\dots$ (order type $\\omega^* + \\omega$)? We lifted Roma-Shem's $\\lambda = 2$ impossibility to $\\omega^* + \\omega$ ($N_{\\mathrm{crit}} = 51$, `6,905`-line DRAT certificate in `195/lab/geom_order/`), and used weighted MaxSAT (`RC2`) with zero-overhang coset averaging (`Phase2Discoveries.lean`) to certify the unconditional lower bound $\\limsup_{r \\to \\infty} T_f(r)/r \\ge 2.96552$ on a tiny 32-element box!",
           ],
         },
         {
@@ -291,58 +330,63 @@ theorem pincer_two_cycle_obstruction (f : ℕ ≃ ℤ) (hf : ¬ HasMonotoneAP f 
           label: "Márquez Full Equivalence & Zero-Overhang Coset-Averaged Rank Bound",
           tex: "\\operatorname{Erdos195Answer}(3) \\;\\Longleftrightarrow\\; \\exists\\, A, B : \\mathbb{N} \\simeq \\mathbb{N},\\; \\operatorname{Clean}(A) \\land \\operatorname{Clean}(B) \\land \\operatorname{NoCross}(A, B), \\qquad \\limsup_{r \\to \\infty} \\frac{T_f(r)}{r} \\;\\ge\\; 2.96552 \\;(\\text{RC2 MaxSAT})",
           caption:
-            "Every static Ho lift and 3-band Twin-Ray grammar is dead in Lean 4; meanwhile, superlinear Twin-Ray regimes ($1.5r\\log_2(r+2)$, $2r\\log_2(r+2)$, $r^2$) still survive full ambient CEGAR through $N = 35$, leaving superlinear non-monolithic interleaving as a live open frontier.",
+            "Every static Ho lift and contiguous 3-band Twin-Ray grammar is dead in Lean 4; meanwhile, superlinear Twin-Ray regimes ($1.5r\\log_2(r+2)$, $2r\\log_2(r+2)$, $r^2$) still survive full ambient CEGAR through $N = 35$, marking superlinear non-monolithic interleaving as a live open frontier.",
         },
       ],
     },
     {
       id: "prefix-flag-algebras-and-rational-cert",
       eyebrow: "VII",
-      title: "Affine-Ordered Prefix Flag Algebras, the Single-Cut 2.0 Barrier, and Zero-Float Exact ℚ Certificate (3.4708)",
+      title: "Linear Programming Over Order Statistics: The Single-Cut 2.0 Wall and Exact ℚ Certificate (3.4708)",
       blocks: [
         {
           kind: "paragraph",
-          text: "Recall Martini's cover-rank function $T_f(r) = \\max_{|x| \\le r} f^{-1}(x) + 1$—how far down your infinite list you must read before EVERY integer in $[-r, r]$ has finally appeared. Obviously $T_f(r) \\ge 2r + 1$, so $T_f(r)/r \\ge 2$. Martini (December 2026) pioneered affine-template linear programming to prove $\\limsup T_f(r)/r \\ge 3.4515$ (v1.0.0), later pushing to `3.6563` (Lean 4) and `3.7386` (dual LP). Corridor V (`195/lab/flag_sdp/`, formalized in `Erdos195/FlagBarriersAndTwinNoGo.lean`) asked two fundamental questions: what is the true theoretical ceiling of single-cut prefix flag algebras, and can we certify a strong, 100% zero-float exact rational ($\mathbb{Q}$) multi-scale dual bound?",
+          text: "Define the cover time $T_f(r) = \\max_{|x| \\le r} f^{-1}(x) + 1$: how far down your infinite list you must read before EVERY integer in $[-r, r]$ has finally shown up. Since $[-r, r]$ contains $2r + 1$ integers, obviously $T_f(r) \\ge 2r + 1$, so the ratio $T_f(r)/r$ is always at least $2$. How big MUST $\\limsup_{r \\to \\infty} T_f(r)/r$ be for any hypothetical 4-AP-free bijection of $\\mathbb{Z}$?",
         },
         {
           kind: "paragraph",
-          text: "Our first discovery was a shockingly clean barrier theorem (`precEscape` in `FlagBarriersAndTwinNoGo.lean`): ANY single-cut prefix flag algebra—one that tracks only a single prefix radius $R$ and the relative order inside $[-R, R]$—faces an EXACT mathematical ceiling of `2.0`! Why? Take the 2-adic total order on $\\mathbb{Z} \\setminus [-R, R]$ shifted AFTER an arbitrary 4-AP-free ordering of $[-R, R]$ via our explicit 4-line escape order `precEscape R`: it is 100% monotone-4-AP-free on ALL of $\\mathbb{Z}$ while achieving $T(R)/R = 2 + 1/R \\to 2.0$! Breaking `2.0` is mathematically IMPOSSIBLE without multi-scale coupling across distinct cut radii!",
+          text: "Think of this as an undergraduate linear-programming optimization problem (in combinatorics, this averaging framework is called a prefix flag algebra)! Average the normalized arrival-time ratios $f^{-1}(x)/T_f(r)$ across all scales $r$ to get a probability distribution $\\nu$ on $(0, 1]$. Every forbidden 4-AP or 6-AP configuration creates a linear inequality restricting $\\nu$—for instance, 'too many integers cannot all arrive in the same narrow time band.' Solving the dual linear program produces an exact finite list of positive weights whose sum proves a lower bound on $\\limsup T_f(r)/r$! In December 2026, Martini pioneered this method to prove `3.4515` (v1.0.0), later climbing to `3.6563` (Lean 4) and `3.7386` (LP).",
+        },
+        {
+          kind: "paragraph",
+          text: "In `Erdos195/FlagBarriersAndTwinNoGo.lean` (`381` lines) and `195/lab/flag_sdp/`, we proved two sharp structural laws about this optimization landscape AND constructed a zero-float exact rational ($\\mathbb{Q}$) dual certificate:",
+        },
+        {
+          kind: "bullets",
+          items: [
+            "The Single-Cut 2.0 Escape Barrier (`single_cut_two_adic_escape_fourFree`): What happens if your linear program only looks at ONE prefix radius $R$ at a time? We proved its exact theoretical ceiling is just `2.0`—it can NEVER beat the trivial bound! Why? Define a 4-line total order `precEscape R` on $\\mathbb{Z}$ that puts ALL of $[-R, R]$ first (ordered by $\\triangleleft_2$) and ALL of $\\mathbb{Z} \\setminus [-R, R]$ afterward (ordered by $\\triangleright_2$). It has ZERO monotone 4-APs on all of $\\mathbb{Z}$ while achieving $T(R)/R = (2R + 1)/R \\to 2.0$! Thus any bound $> 2$ MUST couple multiple scales together!",
+            "Finitary Szemerédi Atom-Annihilation (`finitary_atom_annihilation_4AP_free`): Could a hypothetical optimal bijection pile a positive fraction of integers onto one exact arrival-time ratio $c$ (an 'atom' $\\nu(\\{c\\}) > 0$)? NO! If $(K - 1)u < K\\ell$ and all integers in a set $S$ arrive inside the narrow band $(\\ell |z|, u |z|]$, then on any block $\\{t, 2t, \\dots, Kt\\}$, larger multiples arrive strictly later—so $S$ must be 4-AP-free! By Szemerédi's theorem, 4-AP-free sets have density $0$, forcing $\\nu(\\{c\\}) = 0$ and proving that discrete atomic LP ceilings (like Martini's `~3.81`) are non-realizable artifacts!",
+            "Two New Families & Zero-Float Exact $\\mathbb{Q}$ Dual Certificate (`3.4708023376`): On any 6-AP $(-3a-2b, -2a-b, -a, b, a+2b, 2a+3b)t + j$, either $-at + j$ precedes $bt + j$ or vice versa—forbidding BOTH outer 3-chains at once (`outward_sign_pincer_6ap`, exact density bound $\\le 3/2$). Combining our Outward Sign-Pincer 6-AP (`7` active rows) and Union-Tail Fork-3 (`4` active rows) produced a 40-row exact rational certificate (`195/lab/flag_sdp/exact_rational_cert.json`, `473` bins, zero floating-point rounding) proving $\\limsup T_f(r)/r \\ge 3.4708023376$—beating $2 + \\sqrt{2} \\approx 3.4142$ and Martini's v1.0.0 `3.4515` (while honestly remaining below Martini's later `3.6563`/`3.7386` 2D-multiscale records).",
+            "Coupled SDP Diagnosis (`+0.0432` Lift & `v_2(z) mod 3` Escape): Adding semidefinite-programming (PSD) matrix constraints over coupled pairs gave a strict `+0.0432` lift and pinpointed the exact mathematical escape mode (`v_2(z) mod 3` valuation parity) that higher-order $(d, 2d, 3d)$ couplings must kill to push past `3.7386` toward `4.0+`.",
+          ],
         },
         {
           kind: "equation",
           label: "Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP, and Exact ℚ Dual Certificate",
           tex: "\\sup_{\\text{single-cut}} \\frac{T(R)}{R} = 2.0, \\qquad \\text{Outward Sign-Pincer 6-AP} \\le \\frac{3}{2}, \\qquad \\limsup_{r \\to \\infty} \\frac{T_f(r)}{r} \\;\\ge\\; \\frac{25408\\cdots 7523}{73206\\cdots 2000} \\approx 3.4708023376",
           caption:
-            "Verified with zero floating-point rounding in `195/lab/flag_sdp/exact_rational_cert.json`: `40` active exact rational rows across `473` exact rational breakpoints (`1 orig_123 + 28 ap4_3term + 3 fork3_46914 + 1 fork3_gen + 7 sign_pincer_6ap`), beating Martini v1.0.0 (`3.4515`) while transparently remaining below Martini's later `3.6563` Lean / `3.7386` LP records.",
-        },
-        {
-          kind: "bullets",
-          items: [
-            "Finitary Szemerédi Atom-Annihilation Lemma (`szemeredi_atom_annihilation` in `FlagBarriersAndTwinNoGo.lean`): Any weak limit measure $\\nu$ of normalized arrival-rank ratios $f^{-1}(x)/T_f(r)$ must be atomless ($\\nu(\\{c\\}) = 0$)—because any point mass at $c$ creates a positive-density set of integers sharing rank near $c$, which by Szemerédi's theorem contains a $k$-AP whose arrival times cannot all be compressed without forcing a monotone 4-AP!",
-            "Two New Affine Flag Families (`FlagBarriersAndTwinNoGo.lean`): Our Outward Sign-Pincer 6-AP inequality (`outward_sign_pincer_density`, exact `3/2` density ceiling, contributing `7` active rows) and Union-Tail Fork-3 (`4` active rows) lifted our zero-float exact rational dual certificate from scratch to `3.4708023375885344` (`40` active rows, `473` bins, exact 100-digit integer numerator and denominator).",
-            "Coupled Multi-Template SDP Diagnosis (`+0.0432` Lift & `v_2(z) mod 3` Escape): Lifting from LP to Razborov-style positive-semidefinite (SDP) blocks over coupled affine templates yielded a `+0.0432` gain and revealed the exact structural escape mode capping small-template SDPs: the commuting $(2, 3)$-tree diamond and the `v_2(z) mod 3` valuation parity channel, explaining cleanly what higher-order $(d, 2d, 3d)$ couplings future SDP certificates must capture to surpass `3.7386` and push past `4.0+`.",
-          ],
+            "Every single barrier lemma is machine-checked in `FlagBarriersAndTwinNoGo.lean`, and the 40-row exact rational dual certificate checks in 0.68 seconds using pure Python `fractions.Fraction`.",
         },
       ],
     },
     {
       id: "langlands-knowledge-graph",
       eyebrow: "VIII",
-      title: "The 102-Node Living Knowledge Graph and 6-Corridor Langlands Synthesis",
+      title: "How a 102-Node Living Knowledge Graph Connected Six Fields of Math",
       blocks: [
         {
           kind: "paragraph",
-          text: "Why did a single campaign produce breakthroughs simultaneously in Lebesgue measure theory, $p$-adic automata, SAT/CEGAR proof extraction, Fourier solitons, and exact rational flag algebras? Because we treated Erdős Problem #195 as a connected mathematical ecosystem rather than a stack of isolated scripts. Every paper, hypothesis, obstruction, computational experiment, and Lean 4 module lives as a structured Markdown node inside our zero-dependency Living Knowledge Graph (`195/kg/`, built with SQLite FTS5 BM25 search, strict schema validation, structural-hole detection, and an interactive 13-color Obsidian force graph).",
+          text: "How did one research campaign simultaneously produce theorems in Lebesgue measure theory, $p$-adic automata, digraph percolation, Fourier solitons, SAT/CEGAR, and exact rational flag algebras? Instead of running isolated scripts in silos, we first built a Living Knowledge Graph (`195/kg/`)—an Obsidian-compatible vault of structured Markdown notes paired with a fast, zero-dependency Python + SQLite FTS5 graph CLI (`kg.py`) that every parallel research track queried at startup and wrote new findings back into!",
         },
         {
           kind: "paragraph",
-          text: "Across five parallel research waves, the Living Knowledge Graph scaled to `102` nodes spanning all `12` mathematical domains and `491` resolved typed edges—with `377/491` (`76.78%`) acting as genuine cross-domain bridges! Every single validation invariant passes cleanly: `0` dangling links, `0` orphan nodes, `0` schema errors, `0` zero-edge structural holes across all 12 domains, and `10/10` unit tests in `195/kg/tests/test_kg.py`.",
+          text: "Across five parallel waves, the graph grew to `102` nodes spanning all `12` mathematical domains and `491` resolved typed edges—with `377/491` (`76.78%`) acting as genuine cross-domain bridges! Every strict validation check passes cleanly: `0` dangling links, `0` orphan nodes, `0` schema errors, `0` zero-edge structural holes across all 12 domains, and `10/10` unit tests in `195/kg/tests/test_kg.py`.",
         },
         {
           kind: "bullets",
           items: [
-            "How Cross-Domain Bridges Unlocked Real Theorems: Corridor I's ambient-halo delocalization (`P_16`) directly upgraded Corridor IV's multi-scale SAT solver into Sound CEGAR (`-29.2%` extinction drop); Corridor III's Fourier–Coset Contraction predicted the exact mod-2/3/4 equidistribution measured inside Corridor IV's `c = 4.00` SAT survivors; and Corridor VI's continuous base-4 `(1, 0, 3, 2)` map unified four other corridors' empirical survivors into a single spectral signature!",
-            "Anti-Trap Memory: Recording proven walls (`RigidTail`, Sikora Stone-space no-go, naive LLL barrier, Single-Cut `2.0` ceiling, Base-3 Cantor Trap, and `25/25` Ho deadlocks) directly as typed `obstruction` nodes kept all six corridors from rediscovering dead ends.",
+            "Real Cross-Domain Payoffs: Corridor I's ambient-halo 4-cycle (`P_16`) directly upgraded Corridor IV's SAT solver into Sound CEGAR (`-29.2%` extinction drop); Corridor III's Fourier–Coset Contraction predicted the exact mod-2/3/4 equidistribution measured inside Corridor IV's `c = 4.00` SAT survivors; and Corridor VI's continuous `(1, 0, 3, 2)` bit-flip map unified four other corridors' empirical survivors into one geometric signature!",
+            "Anti-Trap Memory: Recording proven dead ends (`RigidTail`, Sikora no-measure theorem, naive LLL barrier, Single-Cut `2.0` ceiling, Base-3 Cantor Trap, and `25/25` Ho deadlocks) directly as typed `obstruction` nodes kept all six tracks from wasting time on already-dead approaches.",
           ],
         },
         {

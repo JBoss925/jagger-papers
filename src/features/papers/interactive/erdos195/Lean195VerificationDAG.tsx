@@ -88,7 +88,7 @@ export default function Lean195VerificationDAG() {
       </div>
 
       <div className="e558-split">
-        <div className="e558-stage">
+        <div className="e558-stage e558-stage--wide">
           <svg
             viewBox="0 0 860 404"
             role="img"

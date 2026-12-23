@@ -522,43 +522,45 @@ export default function CoverTreePrattInspector() {
                 </label>
               </div>
 
-              <table className="e273-pratt-table">
-                <thead>
-                  <tr>
-                    <th>Lucas Check</th>
-                    <th>Exponent</th>
-                    <th>Computed Remainder mod p</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      Fermat: {prattTarget.a}
-                      <sup>p−1</sup> mod p = 1
-                    </td>
-                    <td>{(prattTarget.p - 1).toLocaleString()}</td>
-                    <td>{prattResult.fermatRemainder.toString()}</td>
-                    <td className={prattResult.fermatPassed ? "e273-status-ok" : "e273-status-fail"}>
-                      {prattResult.fermatPassed ? "PASS (= 1)" : "FAIL"}
-                    </td>
-                  </tr>
-                  {prattResult.factorChecks.map((fc) => (
-                    <tr key={fc.prime}>
+              <div className="e558-table-wrap">
+                <table className="e273-pratt-table">
+                  <thead>
+                    <tr>
+                      <th>Lucas Check</th>
+                      <th>Exponent</th>
+                      <th>Computed Remainder mod p</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
                       <td>
-                        Factor r = {fc.prime}
-                        {fc.exponent > 1 ? `^${fc.exponent}` : ""}: {prattTarget.a}
-                        <sup>(p−1)/{fc.prime}</sup> mod p ≠ 1
+                        Fermat: {prattTarget.a}
+                        <sup>p−1</sup> mod p = 1
                       </td>
-                      <td>{fc.quotient.toLocaleString()}</td>
-                      <td>{fc.remainder.toLocaleString()}</td>
-                      <td className={fc.passed ? "e273-status-ok" : "e273-status-fail"}>
-                        {fc.passed ? "PASS (≠ 1)" : "FAIL"}
+                      <td>{(prattTarget.p - 1).toLocaleString()}</td>
+                      <td>{prattResult.fermatRemainder.toString()}</td>
+                      <td className={prattResult.fermatPassed ? "e273-status-ok" : "e273-status-fail"}>
+                        {prattResult.fermatPassed ? "PASS (= 1)" : "FAIL"}
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                    {prattResult.factorChecks.map((fc) => (
+                      <tr key={fc.prime}>
+                        <td>
+                          Factor r = {fc.prime}
+                          {fc.exponent > 1 ? `^${fc.exponent}` : ""}: {prattTarget.a}
+                          <sup>(p−1)/{fc.prime}</sup> mod p ≠ 1
+                        </td>
+                        <td>{fc.quotient.toLocaleString()}</td>
+                        <td>{fc.remainder.toLocaleString()}</td>
+                        <td className={fc.passed ? "e273-status-ok" : "e273-status-fail"}>
+                          {fc.passed ? "PASS (≠ 1)" : "FAIL"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             <div className="e558-inspector">

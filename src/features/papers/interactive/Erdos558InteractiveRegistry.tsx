@@ -16,13 +16,13 @@ export function renderInteractiveAfterBlock(
 ): ReactNode {
   if (slug !== "erdos-558") return null;
 
-  if (sectionId === "party-coloring-puzzle" && blockIndex === 6) {
+  if (sectionId === "party-coloring-puzzle" && blockIndex === 9) {
     return <RamseyColoringExplorer key="e558-interactive-coloring" />;
   }
-  if (sectionId === "algebraic-lower-bounds" && blockIndex === 4) {
+  if (sectionId === "algebraic-lower-bounds" && blockIndex === 9) {
     return <FrontierAsymptoticsExplorer key="e558-interactive-frontier" />;
   }
-  if (sectionId === "symmetric-gh-breakthrough" && blockIndex === 6) {
+  if (sectionId === "symmetric-gh-breakthrough" && blockIndex === 8) {
     return <SymmetricGHVerifier key="e558-interactive-gh" />;
   }
   if (sectionId === "verification-and-open-frontiers" && blockIndex === 2) {

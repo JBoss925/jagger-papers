@@ -15,10 +15,10 @@ export function renderErdos195InteractiveAfterBlock(
 ): ReactNode {
   if (slug !== "erdos-195") return null;
 
-  if (sectionId === "continuous-bitflip-and-mixed-radix" && blockIndex === 5) {
+  if (sectionId === "continuous-bitflip-and-mixed-radix" && blockIndex === 8) {
     return <ContinuousBitflipLab key="e195-interactive-continuous" />;
   }
-  if (sectionId === "forced-digraph-and-cegar" && blockIndex === 5) {
+  if (sectionId === "forced-digraph-and-cegar" && blockIndex === 6) {
     return <DigraphExtinctionLab key="e195-interactive-digraph" />;
   }
   if (sectionId === "langlands-knowledge-graph" && blockIndex === 3) {

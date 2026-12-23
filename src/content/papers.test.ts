@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { parseInlineText } from "@jagger-ui/components/editorial/PaperInlineText";
 import { getPaperBySlug, papers } from "./papers";
 import { docHref } from "./editorial";
+import { renderInteractiveAfterBlock } from "../features/papers/interactive/Erdos558InteractiveRegistry";
+import { renderErdos273InteractiveAfterBlock } from "../features/papers/interactive/Erdos273InteractiveRegistry";
+import { renderErdos195InteractiveAfterBlock } from "../features/papers/interactive/erdos195/Erdos195InteractiveRegistry";
 
 describe("jagger-papers catalog", () => {
   it("builds all 14 project papers with rich sections and Roman eyebrows", () => {
@@ -103,9 +106,34 @@ describe("jagger-papers catalog", () => {
           if (seg.kind === "text") {
             expect(seg.value).not.toContain("`");
             expect(seg.value).not.toContain("$");
+            if (paper.slug.startsWith("erdos-")) {
+              expect(seg.value).not.toContain("**");
+              expect(seg.value).not.toMatch(/(^|\s)\*[A-Za-z0-9]/);
+            }
           }
         }
       }
     }
+  });
+
+  it("mounts all 12 Erdős interactive laboratories at exact existing block indices", () => {
+    const checkCount = (
+      slug: string,
+      fn: (s: string, sec: string, idx: number) => unknown,
+    ) => {
+      const paper = getPaperBySlug(slug);
+      expect(paper).toBeDefined();
+      let mounted = 0;
+      for (const sec of paper!.sections) {
+        for (let i = 0; i < sec.blocks.length; i++) {
+          if (fn(slug, sec.id, i)) mounted += 1;
+        }
+      }
+      expect(mounted).toBe(4);
+    };
+
+    checkCount("erdos-558", renderInteractiveAfterBlock);
+    checkCount("erdos-273", renderErdos273InteractiveAfterBlock);
+    checkCount("erdos-195", renderErdos195InteractiveAfterBlock);
   });
 });
